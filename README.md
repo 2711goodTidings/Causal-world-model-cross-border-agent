@@ -14,6 +14,18 @@ python -m src.smoke_test
 
 预期最后一行：`D1 SMOKE OK`（验证主案例、上下文、世界模型三动作、MockProvider、5 份 schema、Agent 签名）。
 
+### 运行 DeepSeek Agent
+
+在 PowerShell 中设置本机环境变量后运行主案例。不要将 API Key 写进代码、YAML 或提交到 Git：
+
+```powershell
+$env:LLM_PROVIDER = "deepseek"
+$env:DEEPSEEK_API_KEY = "你的 DeepSeek API Key"
+python -m src.run_agent
+```
+
+默认模型为 `deepseek-flash`，接口地址为 `https://api.deepseek.com`。可用 `DEEPSEEK_MODEL`、`DEEPSEEK_BASE_URL`、`LLM_TEMPERATURE` 和 `LLM_MAX_TOKENS` 覆盖默认值。离线运行时，将 `LLM_PROVIDER` 设为 `mock`。
+
 ## 目录
 
 ```text
