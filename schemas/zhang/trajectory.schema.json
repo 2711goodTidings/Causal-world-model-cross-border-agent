@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "处置轨迹记录（张 D2 可选扩展）",
+  "type": "object",
+  "properties": {
+    "rule_results": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          }
+        },
+        "decision_owner": {
+          "enum": [
+            null,
+            "dispatch_manager"
+          ]
+        },
+        "review_after_hours": {
+          "enum": [
+            24,
+            null
+          ]
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "plan": {
+          "enum": [
+            "replan",
+            "request_info",
+            "manual_review"
+          ]
+        },
+        "allowed_before": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "A1",
+              "A2",
+              "A3"
+            ]
+          }
+        },
+        "review_on_observation": {
+          "type": "boolean"
+        },
+        "approval_required_now": {
+          "type": "boolean"
+        },
+        "adoption_requires_approval": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

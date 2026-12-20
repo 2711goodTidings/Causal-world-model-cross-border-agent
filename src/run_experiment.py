@@ -1,0 +1,210 @@
+"""离线联调和外部记录复算。Mock 不参与 G0/G3/G5 对比。"""
+from __future__ import annotations
+
+import argparse
+import csv
+from dataclasses import asdict
+import json
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+
+from .domain import ACTIONS
+from .evaluator import KEYS, evidence_index, score_case
+from .llm_provider import MockProvider
+from .rollout import rollout
+from .trajectory import step_evidence, read_trajectories, write_trajectory
+from .world_model import WorldModel, WAIT_ESCALATION_THRESHOLD_DAYS
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+MAIN = "case_port_congestion_001"
+VERSION = "zhang-d2"
+
+
+def load(path):
+    return Path(path).read_text(encoding="utf-8-sig")
+
+
+def read(path):
+    return json.loads(load(path))
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+
+
+def config():
+    try:
+        import yaml
+    except ImportError:
+        print("PyYAML 未安装，使用原包默认阈值 6 天、前瞻 2 步。")
+        return {"wait_escalation_threshold_days": WAIT_ESCALATION_THRESHOLD_DAYS,
+                "max_lookahead_steps": 2, "seed": 42}
+    return yaml.safe_load(load(ROOT / "configs/agent.yaml"))["world_model"]
+
+
+def load_context():
+    ctx = {p.stem: read(p) for p in sorted((DATA / "context").glob("*.json"))}
+    ctx["sources"] = read(DATA / "sources/sources.json")
+    return ctx
+
+
+def draft(messages):
+    """适配徐的 D1 固定样例，补充 D2 接口元数据，不改模型文件。"""
+    output = json.loads(MockProvider().generate(messages))
+    output["human_escalation"].update(decision_owner="dispatch_manager", cc=["customer_manager"])
+    output["candidate_actions"][0].update(preconditions=[], expected_effect="request_capacity_info")
+    return output
+
+
+def mock_run(case, settings):
+    if case["case_id"] != "CASE-PC-001":
+        raise ValueError("MockProvider only supports CASE-PC-001")
+    env = WorldModel(case, wait_threshold=settings["wait_escalation_threshold_days"])
+    output = draft([])
+    # 固定处置单的主推荐与升级请求在模拟器依次落地，不虚构模型工具调用。
+    action = output["recommended_action"]
+    env.step(action, evidence_ids=step_evidence(output, action))
+    if output["human_escalation"]["required"] and output["recommended_action"] != "A3":
+        env.step("A3", evidence_ids=step_evidence(output, "A3"))
+    return {"group": "MOCK", "output": output,
+            "trajectory": env.export_trajectory("MOCK-PC-001")["records"]}
+
+
+def validate_bundle(case, output, rows, result):
+    """按五份原始 Draft 7 schema 逐条校验，不改变字段约定。"""
+    try:
+        from jsonschema import Draft7Validator
+        def validator(schema):
+            Draft7Validator.check_schema(schema)
+            return Draft7Validator(schema).validate
+    except ImportError:
+        import fastjsonschema
+        def validator(schema):
+            return fastjsonschema.compile(schema, use_default=False)
+    values = {"case": [case], "state": [r[key] for r in rows for key in ("state_before", "state_after")],
+              "agent_output": [output], "trajectory": rows, "evaluator": [result]}
+    for name, items in values.items():
+        schemas = ROOT / "schemas"
+        checks = [validator(read(schemas / (name+".schema.json")))]
+        if name in ("state", "trajectory"):
+            checks.append(validator(read(schemas / "zhang" / (name+".schema.json"))))
+        for item in items:
+            for check in checks:
+                check(item)
+
+
+def verify_replay(case, rows, settings):
+    """独立重走状态动作，防止将其他方案的轨迹拼接进本案。"""
+    env = WorldModel(case, wait_threshold=settings["wait_escalation_threshold_days"])
+    for row in rows:
+        action = row["agent_action"]
+        if action["type"] in ("assess", "observe"):
+            if row["state_after"] != row["state_before"] or row["state_before"] != asdict(env.state):
+                raise ValueError("unexpected state transition in assessment")
+            continue
+        if action["action_id"] not in ACTIONS:
+            raise ValueError("unregistered action in simulator replay")
+        step = env.step(action["action_id"])
+        if (step["state_before"] != row["state_before"] or step["new_state"] != row["state_after"]
+                or step["observation"] != row["observation"]
+                or any(row["rule_results"].get(k) != step[k]
+                       for k in ("rule_events", "human_escalation_required", "checks", "plan", "decision_owner", "cc", "review_after_hours", "review_on_observation", "approval_required_now", "adoption_requires_approval", "allowed_before"))):
+            raise ValueError("state replay mismatch at step " + str(row["step"]))
+
+
+def table(path, rows):
+    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def run(outdir, input_path=None, validate=False):
+    ctx = load_context()
+    settings = config()
+    cases = {}
+    for path in sorted((DATA / "cases").glob("*.json")):
+        case = read(path)
+        if case["case_id"] in cases:
+            raise ValueError("duplicate case_id")
+        cases[case["case_id"]] = (case, path.stem)
+    if input_path is None:
+        records = [mock_run(cases["CASE-PC-001"][0], settings)]
+    else:
+        records = [json.loads(line) for line in load(input_path).splitlines() if line.strip()]
+    if not records:
+        raise ValueError("No runs supplied")
+    by_group = defaultdict(list)
+    details, seen = [], set()
+    for n, record in enumerate(records, 1):
+        group = record["group"]
+        if group not in (["MOCK"] if input_path is None else [f"G{i}" for i in range(6)]):
+            raise ValueError("unsupported group")
+        output, rows = record["output"], record["trajectory"]
+        case, stem = cases[output["case_id"]]
+        key = (group, case["case_id"], rows[0]["run_id"])
+        if key in seen:
+            raise ValueError("duplicate group/case/run")
+        seen.add(key)
+        basename = f"{group}-{n:03}"
+        path = outdir / "trajectories" / (basename + ".jsonl")
+        write_trajectory(path, rows)
+        rows = next(iter(read_trajectories(path).values()))
+        save(outdir / "agent_outputs" / (basename+".json"), output)
+        # 真值在输出和轨迹写盘后才读取。
+        gold = read(DATA / "evaluator_private" / (stem+".gold.json"))
+        result = score_case(output, rows, gold, ctx)
+        if result["gate"]:
+            ids = [a["action_id"] for a in output["candidate_actions"]]
+            if (output["recommended_action"] not in ids or len(set(ids)) != len(ids)
+                    or set(ids) - set(ACTIONS)):
+                raise ValueError("recommended/candidate actions inconsistent with domain")
+            executed = [r["agent_action"]["action_id"] for r in rows
+                        if r["agent_action"]["type"] in ("recommend", "escalate")]
+            if output["recommended_action"] not in executed:
+                raise ValueError("recommendation not represented in trajectory")
+        if validate:
+            validate_bundle(case, output, rows, result)
+        if result["gate"] and result["scores"]["trajectory_completeness"]:
+            verify_replay(case, rows, settings)
+        if group == "MOCK":
+            index = evidence_index(ctx, case["case_id"])
+            plans = rollout(WorldModel(case, wait_threshold=settings["wait_escalation_threshold_days"]),
+                            output["candidate_actions"], settings["max_lookahead_steps"],
+                            active_evidence=[k for k, ok in index.items() if ok])
+            save(outdir / "rollout.json", plans)
+        save(outdir / "scores" / (basename+".json"), result)
+        item = {"group": group, "case_id": case["case_id"], "split": case["split"],
+                "run_id": result["run_id"], **result["scores"], "gate": result["gate"],
+                "qualified_v1": result["qualified_v1"], "total": result["total"], "notes": result["notes"]}
+        details.append(item)
+        by_group[(group, case["split"])].append(item)
+        print(group, case["case_id"], result["run_id"], "Gate =", result["gate"],
+              "total = %.4f" % result["total"], result["notes"])
+    summary = []
+    for (group, split), items in sorted(by_group.items()):
+        summary.append({"group": group, "split": split, "runs": len(items),
+                        "cases": len({x["case_id"] for x in items}),
+                        "gate_failures": sum(not x["gate"] for x in items),
+                        "gate_pass_rate": mean(x["gate"] for x in items),
+                        **{k: mean(x[k] for x in items) for k in (*KEYS, "total")}})
+    table(outdir / "scores/detail.csv", details)
+    table(outdir / "scores/summary.csv", summary)
+    save(outdir / "manifest.json", {"mode": "mock" if input_path is None else "external",
+                                    "version": VERSION, "settings": settings,
+                                    "schema_validated": validate, "records": len(details)})
+    return details
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, help="每行一条含 group/output/trajectory 的外部运行记录")
+    parser.add_argument("--out", type=Path, help="独立结果目录")
+    parser.add_argument("--validate", action="store_true", help="校验全部 5 份 schema，需 jsonschema")
+    args = parser.parse_args()
+    target = args.out or ROOT / "outputs" / ("zhang_external" if args.input else "zhang_mock")
+    run(target, args.input, args.validate)
+    print("结果目录", target)

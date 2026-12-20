@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "世界模型状态（张 D2 可选扩展）",
+  "type": "object",
+  "properties": {
+    "dg_booking_approval_valid": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "doc_consistency_ok": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "evidence_pack_status": {
+      "enum": [
+        "missing",
+        "partial",
+        "complete"
+      ]
+    },
+    "delivery": {
+      "type": "object",
+      "required": [
+        "status",
+        "slack_days",
+        "estimated",
+        "basis"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "watch",
+            "normal",
+            "abnormal"
+          ]
+        },
+        "slack_days": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "estimated": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": "string"
+        }
+      }
+    },
+    "decision_owner": {
+      "enum": [
+        null,
+        "dispatch_manager"
+      ]
+    },
+    "review_after_hours": {
+      "enum": [
+        null,
+        24
+      ]
+    }
+  }
+}
