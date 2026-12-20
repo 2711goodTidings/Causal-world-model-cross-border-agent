@@ -1,0 +1,29 @@
+# Agent 与实验配置（D1 初稿；D2 起只读取，不写死在代码里）
+
+model:
+  provider: mock            # mock | deepseek | qwen | glm
+  name: ""                  # D2 填实际模型名
+  base_url: ""              # 从环境变量读取，不写死 key
+  temperature: 0.2
+  max_tokens: 2048
+
+agent:
+  mode: single_staged       # 单模型分阶段（感知→评估→推荐→协调）
+  roles: [perception, assessment, recommendation, coordination]
+  max_steps: 6
+  tools: [retrieve_context, retrieve_case, check_rules, simulate_action, create_human_task]
+
+retrieval:
+  method: keyword_bm25      # 第一版关键词/BM25；向量检索为增强项
+  top_k: 5
+  embedding: ""             # 可选：BGE-M3
+
+world_model:
+  seed: 42                  # 固定种子，结果可复现
+  max_lookahead_steps: 2    # 1–2 步前瞻
+  wait_escalation_threshold_days: 6
+
+experiment:
+  ablation_groups: [G0, G3, G5]   # 优先三组；时间允许再跑 G1/G2/G4
+  cases_dir: data/cases
+  outputs_dir: outputs

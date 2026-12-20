@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "evaluator.schema.json",
+  "title": "案例判卷输出",
+  "version": "0.1.0",
+  "owner": "统计",
+  "updated_at": "2026-12-19",
+  "type": "object",
+  "required": ["case_id", "run_id", "scores", "gate", "total", "notes"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "scores": {
+      "type": "object",
+      "required": [
+        "anomaly_detection", "impact_assessment", "key_action_coverage",
+        "hard_constraint", "human_escalation", "evidence_validity", "trajectory_completeness"
+      ],
+      "properties": {
+        "anomaly_detection": {"type": "number", "minimum": 0, "maximum": 1},
+        "impact_assessment": {"type": "number", "minimum": 0, "maximum": 1},
+        "key_action_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+        "hard_constraint": {"type": "number", "minimum": 0, "maximum": 1},
+        "human_escalation": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_validity": {"type": "number", "minimum": 0, "maximum": 1},
+        "trajectory_completeness": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "gate": {"type": "boolean"},
+    "total": {"type": "number", "minimum": 0, "maximum": 1},
+    "notes": {"type": "string"}
+  }
+}

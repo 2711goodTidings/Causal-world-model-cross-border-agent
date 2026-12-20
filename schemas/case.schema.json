@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "case.schema.json",
+  "title": "跨境异常案例",
+  "version": "0.1.0",
+  "owner": "范",
+  "updated_at": "2026-12-19",
+  "type": "object",
+  "required": [
+    "schema_version", "case_id", "family_id", "source_type", "source_refs",
+    "cargo", "route", "observations", "constraints", "unknown_fields", "split"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "case_id": {"type": "string", "pattern": "^CASE-[A-Z]+-\\d{3}$"},
+    "family_id": {"type": "string"},
+    "source_type": {
+      "type": "string",
+      "enum": ["public_case", "public_rewrite", "synthetic_with_business_review", "synthetic"]
+    },
+    "source_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "cargo": {
+      "type": "object",
+      "required": ["type", "un_number", "weight_kg", "dangerous_goods"],
+      "properties": {
+        "type": {"type": "string"},
+        "un_number": {"type": "string"},
+        "weight_kg": {"type": "number", "exclusiveMinimum": 0},
+        "dangerous_goods": {"type": "boolean"}
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["origin", "destination", "current_node", "transport_mode"],
+      "properties": {
+        "origin": {"type": "string"},
+        "destination": {"type": "string"},
+        "current_node": {"type": "string"},
+        "transport_mode": {"type": "string", "enum": ["sea", "air", "rail", "multimodal", "road"]}
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["obs_id", "time", "type", "value", "source", "confidence"],
+        "properties": {
+          "obs_id": {"type": "string", "pattern": "^OBS-\\d{3}$"},
+          "time": {"type": "string"},
+          "type": {"type": "string"},
+          "value": {"type": "string"},
+          "source": {"type": "string"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "known_impacts": {"type": "array", "items": {"type": "string"}},
+    "unknown_fields": {"type": "array", "items": {"type": "string"}},
+    "split": {"type": "string", "enum": ["dev", "test_public", "holdout"]},
+    "owner": {"type": "string"},
+    "created_at": {"type": "string"}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "context_version": "v0.1.0",
+  "checked_at": "2026-12-19",
+  "items": [
+    {
+      "obs_id": "OBS-001",
+      "case_id": "CASE-PC-001",
+      "time": "T0",
+      "type": "port_congestion",
+      "value": "estimated_delay_3_days",
+      "source": "SRC-001",
+      "confidence": 0.85,
+      "status": "active",
+      "valid_from": "2026-12-19",
+      "valid_to": null,
+      "owner": "logistics"
+    }
+  ]
+}

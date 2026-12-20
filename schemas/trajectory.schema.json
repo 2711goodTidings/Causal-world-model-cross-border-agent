@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "trajectory.schema.json",
+  "title": "处置轨迹记录",
+  "version": "0.1.0",
+  "owner": "张",
+  "updated_at": "2026-12-19",
+  "type": "object",
+  "required": [
+    "case_id", "run_id", "step", "state_before", "observation", "agent_action",
+    "tool_calls", "state_after", "rule_results", "evidence_ids"
+  ],
+  "properties": {
+    "case_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "step": {"type": "integer", "minimum": 1},
+    "state_before": {"type": "object"},
+    "observation": {"type": "object"},
+    "agent_action": {
+      "type": "object",
+      "required": ["type", "action_id"],
+      "properties": {
+        "type": {"type": "string", "enum": ["observe", "assess", "recommend", "escalate"]},
+        "action_id": {"type": "string"}
+      }
+    },
+    "tool_calls": {"type": "array", "items": {"type": "string"}},
+    "state_after": {"type": "object"},
+    "rule_results": {"type": "object"},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "source_type": "synthetic_with_business_review",
+      "title": "欧洲目的港拥堵主案例（合成，队长已复核场景）",
+      "url_or_doc": "docs/day1_decision.md §1–2；docs/rules_review_notes.md §四、附录 C",
+      "date": "2026-12-19",
+      "retrieved_at": "2026-12-19",
+      "supports": [
+        "OBS-001"
+      ],
+      "facts": [],
+      "assumption": "UN3480、1200 kg、深圳至匈牙利海运和预计延误 3 天均为合成设定。延误类型、更新后 ETA 未给出。SoC 30%、危包证样例、DAP、交付日及付款和前置期来自附录 C，仅供开发。PC-PENDING 代表尚未核实。",
+      "reviewer": "物流队长（同意第一版使用，补充字段按合成示例）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-002",
+      "source_type": "public_regulation",
+      "title": "IATA DGR PI965 / IMDG Code（UN3480 危险品运输公开规则）",
+      "url_or_doc": "IATA Dangerous Goods Regulations, Packing Instruction 965; IMO IMDG Code",
+      "date": "2025",
+      "retrieved_at": "2026-12-19",
+      "supports": [
+        "RULE-001"
+      ],
+      "facts": [
+        "UN3480 属第 9 类危险品",
+        "空运/海运须按规定申报与包装"
+      ],
+      "assumption": "仅作危险品分类与申报背景，需分运输方式核对版本，不能单独证明人员权限或具体空运例外。",
+      "reviewer": "物流队长（危险品分类与申报背景，空运细则改看 SRC-022）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-003",
+      "source_type": "team_assumption",
+      "title": "团队假设：路线审批、升级与人工权限",
+      "url_or_doc": "docs/day1_decision.md §3–4；docs/rules_review_notes.md §一–三",
+      "date": "2026-12-19",
+      "retrieved_at": "2026-12-19",
+      "supports": [
+        "RULE-002"
+      ],
+      "facts": [],
+      "assumption": "分级权限及七条人工红线按项目决议执行。A1 查询与采纳区分。A2 累计延误达到 6 天强制升级，建议每 24 小时或观测更新后重评。A3 调度主管负责决策，客户经理负责对外沟通。6 天为团队假设。",
+      "reviewer": "物流队长（已复核，未获企业内部核实）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-004",
+      "source_type": "team_assumption",
+      "title": "历史假设（已停用）：整票重量与 A99 简化判断",
+      "url_or_doc": "docs/day1_decision.md §2；docs/rules_review_notes.md §一 RULE-004",
+      "date": "2026-12-19",
+      "retrieved_at": "2026-12-19",
+      "supports": [],
+      "facts": [],
+      "assumption": "仅保留旧版记录，不用于检索判定或评分。现行初筛依据见 SRC-022。",
+      "reviewer": "物流队长（原表述有误，已替换）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-014",
+      "source_type": "public_regulation",
+      "title": "交通运输部令2024年第14号《船舶载运危险货物安全监督管理规定》",
+      "url_or_doc": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202501/P020250120400023605829.pdf",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-002"
+      ],
+      "facts": [],
+      "assumption": "申报时限与港口资质，须核对管辖范围，不直接套用到欧洲目的港。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-015",
+      "source_type": "public_regulation",
+      "title": "《进出口商品检验法》第十七条 + 海关\"出口危险货物包装使用鉴定\"办理指南",
+      "url_or_doc": "https://online.chinaport.gov.cn/static/pages/guides/000629010004/000629010004.html",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-001"
+      ],
+      "facts": [],
+      "assumption": "仅支撑适用的出口危险货物包装鉴定，人员字段和授权流程为团队设计。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-016",
+      "source_type": "industry_guideline",
+      "title": "OOCL Customer Guide 2023（危险品订舱、更改重新审批、开船前14天）",
+      "url_or_doc": "https://www.oocl.com/china/eng/localinformation/serviceprofile/shanghai/Documents/OOCL%20Customer%20Guide%202023.pdf",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-002"
+      ],
+      "facts": [],
+      "assumption": "特定船司危险品订舱变更流程，按实际承运人复核。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-017",
+      "source_type": "industry_guideline",
+      "title": "Maersk《危险品货物出口攻略》（DG form + MSDS + 危包证、审批后放舱、信息变更重审）",
+      "url_or_doc": "https://www.maersk.com.cn/~/media_sc9/maersk/local-information/files/asia-pacific/china/overview/business-guide/02/prs-dg-guideline-zhusanjiao-v2.pdf",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-002"
+      ],
+      "facts": [],
+      "assumption": "特定船司危险品信息变更和审批流程，不证明内部权限分级。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-018",
+      "source_type": "public_guideline",
+      "title": "海事局《航运企业运输危险货物安全工作指引》1.0版",
+      "url_or_doc": "https://www.msa.gov.cn/public/cnmsa/aaf/202604/a23cc0ec96884b3eb1ce0fe67c72d6c8_航运企业运输危险货物安全工作指引（1.0 版）.pdf",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-002"
+      ],
+      "facts": [],
+      "assumption": "配载计划变更重审背景，不直接推定全部路线变更适用。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-021",
+      "source_type": "public_official",
+      "title": "海关总署\"海关政策直通车\"锂电池危包答疑（188豁免、危包证、空运备注）",
+      "url_or_doc": "http://www.customs.gov.cn/customs/2026-10/23/article_2026102310020627228.html",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-001",
+        "RULE-004"
+      ],
+      "facts": [],
+      "assumption": "仅作危包证与空运备注背景，不能替代 PI965 的适用版本。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-022",
+      "source_type": "public_standard",
+      "title": "ICAO/IATA 锂电池运输指导文件（PI965 分档、SoC 30%、A201/A331）",
+      "url_or_doc": "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf",
+      "date": null,
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-004"
+      ],
+      "facts": [],
+      "assumption": "队长提供的 PI965 分档、SoC 和机型限制线索。须按实际运输日、法规版本和批准条件复核。",
+      "reviewer": "物流队长（评审笔记列明出处，本次仅录入台账，未独立核验原文）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-024",
+      "source_type": "team_assumption",
+      "title": "团队假设：贸易术语、交付余量及风险分级",
+      "url_or_doc": "docs/rules_review_notes.md",
+      "date": "2026-12-20",
+      "retrieved_at": "2026-12-20",
+      "supports": [
+        "RULE-003"
+      ],
+      "facts": [],
+      "assumption": "交付余量及三档判断属团队设定。前置期为合成参数，缺更新后 ETA 不能判定实际逾期。",
+      "reviewer": "物流队长（团队假设，待标定）",
+      "usable_for_eval": false
+    }
+  ]
+}

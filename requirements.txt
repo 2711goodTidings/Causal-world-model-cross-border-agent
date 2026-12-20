@@ -1,0 +1,8 @@
+# D1 冒烟测试零依赖（只用标准库）
+# D2 起按需安装：
+jsonschema>=4.20
+PyYAML>=6.0
+pandas>=2.0
+# Demo 二选一，D4 再装：
+# gradio>=4.0
+# streamlit>=1.30
