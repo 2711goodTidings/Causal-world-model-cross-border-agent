@@ -13,13 +13,13 @@ from .domain import ACTIONS
 from .evaluator import KEYS, evidence_index, score_case
 from .llm_provider import MockProvider
 from .rollout import rollout
-from .trajectory import step_evidence, read_trajectories, write_trajectory
+from .trajectory import records_of, step_evidence, read_trajectories, write_trajectory
 from .world_model import WorldModel, WAIT_ESCALATION_THRESHOLD_DAYS
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 MAIN = "case_port_congestion_001"
-VERSION = "zhang-d2"
+VERSION = "zhang-d3"
 
 
 def load(path):
@@ -45,9 +45,9 @@ def config():
     return yaml.safe_load(load(ROOT / "configs/agent.yaml"))["world_model"]
 
 
-def load_context():
-    ctx = {p.stem: read(p) for p in sorted((DATA / "context").glob("*.json"))}
-    ctx["sources"] = read(DATA / "sources/sources.json")
+def load_context(data_root=DATA):
+    ctx = {p.stem: read(p) for p in sorted((data_root / "context").glob("*.json"))}
+    ctx["sources"] = read(data_root / "sources/sources.json")
     return ctx
 
 
@@ -122,30 +122,43 @@ def table(path, rows):
         writer.writerows(rows)
 
 
-def run(outdir, input_path=None, validate=False):
-    ctx = load_context()
+def run(outdir, input_path=None, validate=False, *, data_root=DATA):
+    ctx = load_context(data_root)
     settings = config()
     cases = {}
-    for path in sorted((DATA / "cases").glob("*.json")):
+    for path in sorted((data_root / "cases").glob("*.json")):
         case = read(path)
         if case["case_id"] in cases:
             raise ValueError("duplicate case_id")
         cases[case["case_id"]] = (case, path.stem)
+    mode = "mock"
     if input_path is None:
         records = [mock_run(cases["CASE-PC-001"][0], settings)]
     else:
+        # 分组名并不能证明调用了真实模型。只标记已知的 Mock，其余记作外部输入。
+        manifest_path = Path(input_path).with_name("run_manifest.json")
+        source = read(manifest_path) if manifest_path.is_file() else {}
+        if str(source.get("model", "")).lower() != "mock" and source.get("mode") not in ("mock", "offline_fixture"):
+            mode = "external"
         records = [json.loads(line) for line in load(input_path).splitlines() if line.strip()]
     if not records:
         raise ValueError("No runs supplied")
     by_group = defaultdict(list)
     details, seen = [], set()
+    replayed = 0
     for n, record in enumerate(records, 1):
         group = record["group"]
         if group not in (["MOCK"] if input_path is None else [f"G{i}" for i in range(6)]):
             raise ValueError("unsupported group")
-        output, rows = record["output"], record["trajectory"]
-        case, stem = cases[output["case_id"]]
-        key = (group, case["case_id"], rows[0]["run_id"])
+        output, rows = record["output"], records_of(record["trajectory"])
+        case_id = output["case_id"]
+        if case_id not in cases:
+            raise ValueError(f"record {n}: missing case {case_id} in {data_root / 'cases'}")
+        case, stem = cases[case_id]
+        if not (isinstance(rows, list) and rows and isinstance(rows[0], dict)
+                and isinstance(rows[0].get("run_id"), str)):
+            raise ValueError(f"record {n}: empty or invalid trajectory for {group}/{case_id}")
+        key = (group, case_id, rows[0]["run_id"])
         if key in seen:
             raise ValueError("duplicate group/case/run")
         seen.add(key)
@@ -155,7 +168,12 @@ def run(outdir, input_path=None, validate=False):
         rows = next(iter(read_trajectories(path).values()))
         save(outdir / "agent_outputs" / (basename+".json"), output)
         # 真值在输出和轨迹写盘后才读取。
-        gold = read(DATA / "evaluator_private" / (stem+".gold.json"))
+        gold_path = data_root / "evaluator_private" / (stem + ".gold.json")
+        if not gold_path.is_file():
+            raise ValueError(f"{case_id}: missing matching gold {gold_path}")
+        gold = read(gold_path)
+        if gold.get("case_id") != case_id:
+            raise ValueError(f"{gold_path.name}: expected {case_id}, got {gold.get('case_id')}")
         result = score_case(output, rows, gold, ctx)
         if result["gate"]:
             ids = [a["action_id"] for a in output["candidate_actions"]]
@@ -169,7 +187,11 @@ def run(outdir, input_path=None, validate=False):
         if validate:
             validate_bundle(case, output, rows, result)
         if result["gate"] and result["scores"]["trajectory_completeness"]:
-            verify_replay(case, rows, settings)
+            try:
+                verify_replay(case, rows, settings)
+            except ValueError as exc:
+                raise ValueError(f"record {n} {group}/{case_id}/{key[2]}: {exc}") from exc
+            replayed += 1
         if group == "MOCK":
             index = evidence_index(ctx, case["case_id"])
             plans = rollout(WorldModel(case, wait_threshold=settings["wait_escalation_threshold_days"]),
@@ -193,8 +215,8 @@ def run(outdir, input_path=None, validate=False):
                         **{k: mean(x[k] for x in items) for k in (*KEYS, "total")}})
     table(outdir / "scores/detail.csv", details)
     table(outdir / "scores/summary.csv", summary)
-    save(outdir / "manifest.json", {"mode": "mock" if input_path is None else "external",
-                                    "version": VERSION, "settings": settings,
+    save(outdir / "manifest.json", {"mode": mode,
+                                    "version": VERSION, "settings": settings, "replayed": replayed,
                                     "schema_validated": validate, "records": len(details)})
     return details
 
@@ -202,9 +224,11 @@ def run(outdir, input_path=None, validate=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, help="每行一条含 group/output/trajectory 的外部运行记录")
+    parser.add_argument("--data-root", type=Path, default=DATA,
+                        help="案例、Gold 和证据所在的 data 目录，默认使用仓库数据")
     parser.add_argument("--out", type=Path, help="独立结果目录")
     parser.add_argument("--validate", action="store_true", help="校验全部 5 份 schema，需 jsonschema")
     args = parser.parse_args()
     target = args.out or ROOT / "outputs" / ("zhang_external" if args.input else "zhang_mock")
-    run(target, args.input, args.validate)
+    run(target, args.input, args.validate, data_root=args.data_root)
     print("结果目录", target)

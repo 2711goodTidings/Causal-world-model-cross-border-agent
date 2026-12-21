@@ -21,6 +21,21 @@ from .domain import ACTIONS, FORBIDDEN_ACTIONS
 # 触发阈值（团队假设，见 docs/day1_decision.md）
 WAIT_ESCALATION_THRESHOLD_DAYS = 6
 INITIAL_DELAY_DAYS = 3
+MIN_SIGNAL_CONFIDENCE = 0.6
+
+
+def _latest_signal(case):
+    """按送达顺序读取最近一条事件观测。无信号时不从旧记录借用延误。"""
+    for obs in reversed(case.get("observations", [])):
+        kind = obs.get("type")
+        if kind == "no_signal":
+            return None
+        if kind in {"port_congestion", "customs_hold", "route_changed"}:
+            confidence = obs.get("confidence")
+            if type(confidence) in (int, float) and MIN_SIGNAL_CONFIDENCE <= confidence <= 1:
+                return obs
+            return None
+    return None
 
 
 @dataclass
@@ -57,7 +72,7 @@ class WorldModel:
     # ---------- 初始化 ----------
     @staticmethod
     def _build_initial_state(case: Dict[str, Any]) -> SupplyChainState:
-        """R_trigger-001：港口拥堵观测 → 判为异常，延误天数取自观测值。"""
+        """仅在有效异常信号下解析延误和交付风险。"""
         route = case.get("route", {})
         constraints = set(case.get("constraints", []))
         state = SupplyChainState(
@@ -68,11 +83,9 @@ class WorldModel:
         state.doc_consistency_ok = rules.documents(case)
         state.evidence_pack_status = rules.pack(case)
         state.delivery = rules.delivery(case, None)
-        # 输入按送达顺序排列。仅从本次拥堵观测读取天数，未知时不编造 3 天。
-        for obs in reversed(case.get("observations", [])):
-            kind = obs.get("type")
-            if kind not in {"port_congestion", "customs_hold", "route_changed"}:
-                continue
+        obs = _latest_signal(case)
+        if obs is not None:
+            kind = obs["type"]
             match = re.search(r"delay_(\d+)_days", str(obs.get("value", "")))
             state.delay_days = int(match[1]) if match else 0
             near = "customer_delivery_deadline_near" in constraints
@@ -89,7 +102,6 @@ class WorldModel:
                 state.deadline_risk = state.delivery["status"] == "abnormal"
                 if kind == "port_congestion":
                     state.event_status = "port_congested" if state.deadline_risk and state.delay_days >= INITIAL_DELAY_DAYS else "normal"
-            break
         return state
 
     # ---------- 核心接口 ----------
@@ -171,12 +183,15 @@ class WorldModel:
         human_required = False
         self.state.review_after_hours = None
 
+        signal = _latest_signal(self.case)
         if action_id == "A1":
             # 查询替代港口/路线：只进入 checking，结果受 unknown_fields 限制
             self.state.alternative_route_status = "checking"
             human_required = True
             rule_events.append("RULE-002: 查询无需审批，采纳改线方案须另行审批")
             rule_events.append("R_EFFECT-001: 替代港口运力未知，暂不能确认可替代")
+        elif action_id == "A2" and signal is None:
+            rule_events.append("MONITOR: 暂无可信异常信号，维持监测，不累加延误")
         elif action_id == "A2":
             # 继续等待原港口：延误继续累积，超过阈值才升级
             self.state.delay_days += 2
@@ -185,8 +200,8 @@ class WorldModel:
                 self.state.deadline_risk = self.state.delivery["status"] == "abnormal"
             elif "contract" not in self.case:
                 self.state.deadline_risk = True
-            if self.state.deadline_risk and self.state.event_status == "normal" and any(
-                    o.get("type") == "port_congestion" for o in self.case.get("observations", [])):
+            if (self.state.deadline_risk and self.state.event_status == "normal"
+                    and signal["type"] == "port_congestion"):
                 self.state.event_status = "port_congested"
             human_required = self.state.delay_days >= self.wait_threshold
             rule_events.append("R_EFFECT-002: 继续等待 → 延误 +2 天，交付风险上升")
