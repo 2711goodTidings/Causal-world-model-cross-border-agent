@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="384" viewBox="0 0 760 384" role="img" aria-label="消融实验 v3：G0、G3、G5 三组总分与关键差异指标对比">
+  <title>消融实验 v3（dev 集 4 条案例，DeepSeek-Chat）</title>
+  <desc>G0 总分 0.8226，G3 与 G5 均为 1.0000；差距来自 M5 转人工（G0 0.25，G3/G5 1.0）与 M6 证据有效性（G0 0.5083，G3/G5 1.0）。三组 Gate 通过率 1.0，硬约束违规 0。</desc>
+  <rect width="760" height="384" fill="#ffffff"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" fill="#1f2937">
+    <text x="20" y="26" font-size="15" font-weight="600">顺丰杯 3.1 · 消融实验 v3（dev 集 4 条案例，DeepSeek-Chat）</text>
+
+    <g font-size="12">
+      <rect x="60" y="38" width="10" height="10" fill="#8C96A8"/>
+      <text x="76" y="48">G0 裸问模型</text>
+      <rect x="175" y="38" width="10" height="10" fill="#3B6FD4"/>
+      <text x="191" y="48">G3 流程+规则</text>
+      <rect x="290" y="38" width="10" height="10" fill="#2E9E8F"/>
+      <text x="306" y="48">G5 完整版</text>
+    </g>
+
+    <text x="60" y="74" font-size="13" font-weight="600">总分（三组均值，满分 1.0）</text>
+    <text x="420" y="74" font-size="13" font-weight="600">关键差异：M5 转人工 / M6 证据有效性</text>
+
+    <g stroke="#E5E7EB" stroke-width="1">
+      <line x1="60" y1="90" x2="370" y2="90"/>
+      <line x1="60" y1="147.5" x2="370" y2="147.5"/>
+      <line x1="60" y1="205" x2="370" y2="205"/>
+      <line x1="60" y1="262.5" x2="370" y2="262.5"/>
+      <line x1="60" y1="320" x2="370" y2="320" stroke="#9CA3AF"/>
+      <line x1="420" y1="90" x2="750" y2="90"/>
+      <line x1="420" y1="147.5" x2="750" y2="147.5"/>
+      <line x1="420" y1="205" x2="750" y2="205"/>
+      <line x1="420" y1="262.5" x2="750" y2="262.5"/>
+      <line x1="420" y1="320" x2="750" y2="320" stroke="#9CA3AF"/>
+    </g>
+
+    <g font-size="11" fill="#6B7280" text-anchor="end">
+      <text x="54" y="324">0</text>
+      <text x="54" y="266.5">0.25</text>
+      <text x="54" y="209">0.50</text>
+      <text x="54" y="151.5">0.75</text>
+      <text x="54" y="94">1.00</text>
+    </g>
+
+    <rect x="93" y="130.8" width="54" height="189.2" fill="#8C96A8"/>
+    <rect x="188" y="90" width="54" height="230" fill="#3B6FD4"/>
+    <rect x="283" y="90" width="54" height="230" fill="#2E9E8F"/>
+    <g font-size="12" font-weight="600" text-anchor="middle">
+      <text x="120" y="124.8">0.8226</text>
+      <text x="215" y="84">1.0000</text>
+      <text x="310" y="84">1.0000</text>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#374151">
+      <text x="120" y="340">G0</text>
+      <text x="215" y="340">G3</text>
+      <text x="310" y="340">G5</text>
+    </g>
+
+    <rect x="453" y="262.5" width="34" height="57.5" fill="#8C96A8"/>
+    <rect x="503" y="90" width="34" height="230" fill="#3B6FD4"/>
+    <rect x="553" y="90" width="34" height="230" fill="#2E9E8F"/>
+    <rect x="613" y="203.1" width="34" height="116.9" fill="#8C96A8"/>
+    <rect x="663" y="90" width="34" height="230" fill="#3B6FD4"/>
+    <rect x="713" y="90" width="34" height="230" fill="#2E9E8F"/>
+    <g font-size="11" font-weight="600" text-anchor="middle">
+      <text x="470" y="256">0.25</text>
+      <text x="520" y="84">1.00</text>
+      <text x="570" y="84">1.00</text>
+      <text x="630" y="197">0.5083</text>
+      <text x="680" y="84">1.00</text>
+      <text x="730" y="84">1.00</text>
+    </g>
+    <g font-size="12" text-anchor="middle" fill="#374151">
+      <text x="520" y="340">M5 转人工</text>
+      <text x="680" y="340">M6 证据有效性</text>
+    </g>
+
+    <text x="20" y="368" font-size="11" fill="#4B5563">12 次运行 0 失败；三组 Gate 通过率 1.0、硬约束违规 0；G3 与 G5 均为 1.0000（天花板效应，G5 无增量）。</text>
+  </g>
+</svg>
