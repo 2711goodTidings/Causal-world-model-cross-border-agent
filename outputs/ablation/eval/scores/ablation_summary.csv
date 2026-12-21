@@ -1,0 +1,4 @@
+﻿group,n_cases,anomaly_detection_mean,impact_assessment_mean,key_action_coverage_mean,hard_constraint_mean,human_escalation_mean,evidence_validity_mean,trajectory_completeness_mean,gate_pass_rate,total_mean,total_sd,notes
+G0,4,1.0,1.0,1.0,1.0,0.25,0.5083333333333333,1.0,1,0.8226190476190476,0.11954657343460183,dev / deepseek-chat / prar-ablation-v3
+G3,4,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,1.0,0.0,dev / deepseek-chat / prar-ablation-v3
+G5,4,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,1.0,0.0,dev / deepseek-chat / prar-ablation-v3

@@ -1,0 +1,15 @@
+{
+  "mode": "external",
+  "failed_runs": 0,
+  "model": "deepseek-chat",
+  "prompt_version": "prar-ablation-v3",
+  "version": "zhang-d3",
+  "settings": {
+    "seed": 42,
+    "max_lookahead_steps": 2,
+    "wait_escalation_threshold_days": 6
+  },
+  "replayed": 12,
+  "schema_validated": true,
+  "records": 12
+}
