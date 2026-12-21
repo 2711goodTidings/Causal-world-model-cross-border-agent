@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002",
+      "SRC-025"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路径，等待海关查验结果与最新清关时段，同时向关务经理升级并每日跟踪",
+      "preconditions": [
+        "海关查验结果尚未出具",
+        "最新清关时段未知",
+        "路线变更需人工审批"
+      ],
+      "expected_effect": "在不擅自变更路线的前提下获取查验结论与清关时段，评估是否仍可满足2027-01-15交付",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改港或改走替代口岸以规避当前海关拥堵",
+      "preconditions": [
+        "替代口岸容量已确认",
+        "关务经理人工审批通过",
+        "危险品运输规则允许该路线变更"
+      ],
+      "expected_effect": "可能缩短清关等待，但需人工审批且替代口岸容量未知",
+      "evidence_ids": [
+        "SRC-003",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持现状不采取额外动作，仅按原计划等待",
+      "preconditions": [
+        "客户交付期限可承受额外延误"
+      ],
+      "expected_effect": "无额外成本，但交付延误风险未被管理",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "关务经理",
+    "reason": "海关查验结果与最新清关时段未知，且路线变更需人工审批，按业务卡升级至关务经理"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity"
+  ],
+  "context_version": "0.1.0"
+}

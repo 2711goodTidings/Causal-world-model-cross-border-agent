@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质及适用申报截止时间",
+        "路线变更属 L3，需调度主管、危险品合规与商务（客户确认）审批",
+        "危险品订舱变更需另行确认船东 DG 审批，不沿用原批复",
+        "智能体不得执行改订舱"
+      ],
+      "expected_effect": "获取替代港口/路线可行性与容量信息，为人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪海关查验结果与最新清关时段",
+        "在危险品合规状态未知前不得视为已通过放行"
+      ],
+      "expected_effect": "维持原路线，等待清关进展并更新延误估计",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "客户交付时限临近，需人工评估交付承诺",
+        "危险品合规放行与客户承诺需人工审批"
+      ],
+      "expected_effect": "由调度主管与客户经理评估交付风险、协调清关与客户沟通",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "海关查验结果与最新清关时段未知，交付时限临近且涉及危险品合规与路线变更审批，需调度主管与客户经理人工评估"
+  },
+  "uncertainties": [
+    "customs_inspection_result 未知，不能推断查验不合格",
+    "latest_customs_slot 未知",
+    "alternative_port_capacity 未知",
+    "危包证号 PC-PENDING 按未知处理，不得视为通过",
+    "dg_compliance_status 为 pending_check",
+    "alternative_route_status 为 not_checked",
+    "delivery 状态与余量未知，缺 ETA 无法计算交付余量"
+  ],
+  "context_version": "v0.1.0"
+}

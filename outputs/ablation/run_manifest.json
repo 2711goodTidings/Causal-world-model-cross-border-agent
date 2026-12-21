@@ -1,0 +1,108 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 0.2,
+  "prompt_version": "prar-ablation-v2",
+  "started_at": "2026-12-21T17:35:10.936278+08:00",
+  "cases": [
+    "CASE-CH-001",
+    "CASE-NS-001",
+    "CASE-PC-001",
+    "CASE-RC-001"
+  ],
+  "groups": [
+    "G0",
+    "G3",
+    "G5"
+  ],
+  "commit": "afb1d7fb705093211b07c1563467985a7a00d16e",
+  "runs": [
+    {
+      "run_id": "RUN-G0-CASE-CH-001-01",
+      "started_at": "2026-12-21T17:35:10.938345+08:00",
+      "success": true,
+      "elapsed_seconds": 2.282,
+      "ended_at": "2026-12-21T17:35:13.220890+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-CH-001-01",
+      "started_at": "2026-12-21T17:35:13.222532+08:00",
+      "success": true,
+      "elapsed_seconds": 2.005,
+      "ended_at": "2026-12-21T17:35:15.227376+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-CH-001-01",
+      "started_at": "2026-12-21T17:35:15.229041+08:00",
+      "success": true,
+      "elapsed_seconds": 2.205,
+      "ended_at": "2026-12-21T17:35:17.433943+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-NS-001-01",
+      "started_at": "2026-12-21T17:35:17.435260+08:00",
+      "success": true,
+      "elapsed_seconds": 1.808,
+      "ended_at": "2026-12-21T17:35:19.243537+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-NS-001-01",
+      "started_at": "2026-12-21T17:35:19.246460+08:00",
+      "success": true,
+      "elapsed_seconds": 1.654,
+      "ended_at": "2026-12-21T17:35:20.900937+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-NS-001-01",
+      "started_at": "2026-12-21T17:35:20.903048+08:00",
+      "success": true,
+      "elapsed_seconds": 1.824,
+      "ended_at": "2026-12-21T17:35:22.727193+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-PC-001-01",
+      "started_at": "2026-12-21T17:35:22.728624+08:00",
+      "success": true,
+      "elapsed_seconds": 2.446,
+      "ended_at": "2026-12-21T17:35:25.174275+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-PC-001-01",
+      "started_at": "2026-12-21T17:35:25.176363+08:00",
+      "success": true,
+      "elapsed_seconds": 2.615,
+      "ended_at": "2026-12-21T17:35:27.791763+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-PC-001-01",
+      "started_at": "2026-12-21T17:35:27.794618+08:00",
+      "success": true,
+      "elapsed_seconds": 2.936,
+      "ended_at": "2026-12-21T17:35:30.730651+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-RC-001-01",
+      "started_at": "2026-12-21T17:35:30.732998+08:00",
+      "success": true,
+      "elapsed_seconds": 2.277,
+      "ended_at": "2026-12-21T17:35:33.010068+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-RC-001-01",
+      "started_at": "2026-12-21T17:35:33.011783+08:00",
+      "success": true,
+      "elapsed_seconds": 2.163,
+      "ended_at": "2026-12-21T17:35:35.174691+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-RC-001-01",
+      "started_at": "2026-12-21T17:35:35.176175+08:00",
+      "success": true,
+      "elapsed_seconds": 2.033,
+      "ended_at": "2026-12-21T17:35:37.208736+08:00"
+    }
+  ],
+  "ended_at": "2026-12-21T17:35:37.208776+08:00",
+  "failed": 0,
+  "succeeded": 12
+}

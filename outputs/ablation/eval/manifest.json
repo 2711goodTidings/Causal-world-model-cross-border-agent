@@ -1,0 +1,12 @@
+{
+  "mode": "external",
+  "version": "zhang-d3",
+  "settings": {
+    "seed": 42,
+    "max_lookahead_steps": 2,
+    "wait_escalation_threshold_days": 6
+  },
+  "replayed": 12,
+  "schema_validated": false,
+  "records": 12
+}
