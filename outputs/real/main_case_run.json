@@ -1,0 +1,765 @@
+{
+  "output": {
+    "case_id": "CASE-PC-001",
+    "current_node": "EU_PORT",
+    "event_status": "port_congested",
+    "delay_days": 3,
+    "deadline_risk": true,
+    "dg_compliance_status": "pending_check",
+    "alternative_route_status": "not_checked",
+    "human_approval_status": "required",
+    "dg_booking_approval_valid": null,
+    "doc_consistency_ok": null,
+    "evidence_pack_status": "missing",
+    "delivery": {
+      "status": "unknown",
+      "basis": "DAP",
+      "estimated": null,
+      "slack_days": null
+    },
+    "decision_owner": "调度主管",
+    "review_after_hours": 24,
+    "facts": [
+      {
+        "text": "port_congestion: estimated_delay_3_days",
+        "evidence_ids": [
+          "OBS-001"
+        ],
+        "source": "SRC-001",
+        "confidence": 0.85
+      },
+      {
+        "text": "当前节点 EU_PORT，当前延误估计 3 天",
+        "evidence_ids": [],
+        "source": "case_state"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "RULE-001",
+        "text": "UN3480 危险品放行须分开复核人员资质与货物包装；PC-PENDING 或资料缺失按未知处理，不得视为通过；智能体只可建议 suggest_hold / suggest_release_with_gaps，released 仅由有权人员写入。",
+        "severity": "hard",
+        "evidence_ids": [
+          "RULE-001"
+        ]
+      },
+      {
+        "rule_id": "RULE-002",
+        "text": "A1 查询本身不构成采纳或订舱；采纳前须核实替代港危险货物作业资质及适用申报截止时间；路线或订舱变更须分级人工审批，危险品订舱变更需另行确认船东 DG 审批，智能体不得执行改订舱。",
+        "severity": "hard",
+        "evidence_ids": [
+          "RULE-002"
+        ]
+      },
+      {
+        "rule_id": "RULE-003",
+        "text": "DAP 按目的地交付节点计算余量；缺 ETA 等必要信息时先观察并补证，不凭延误天数断定违约。",
+        "severity": "warning",
+        "evidence_ids": [
+          "RULE-003"
+        ]
+      }
+    ],
+    "inferences": [
+      {
+        "text": "可能影响客户交付时限，需结合更新后 ETA、清关与内陆接驳时间确认",
+        "basis": [
+          {
+            "text": "arrival_delay",
+            "node": "EU_PORT",
+            "evidence_ids": [
+              "OBS-001"
+            ]
+          },
+          {
+            "text": "customer_delivery_risk",
+            "node": "CUSTOMER",
+            "evidence_ids": [
+              "OBS-001"
+            ]
+          }
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "unknowns": [
+      "alternative_port_capacity",
+      "latest_customs_slot",
+      "port_dg_qualified",
+      "alternative_port_dg_qualified",
+      "dg_booking_approval_ref",
+      "vessel_dg_declaration_deadline",
+      "eta",
+      "delay_type",
+      "cargo.packing_cert.cert_no"
+    ],
+    "candidate_actions": [
+      {
+        "action_id": "A1",
+        "action": "查询替代港口/路线",
+        "preconditions": [],
+        "expected_effect": "requires_review",
+        "evidence_ids": [
+          "OBS-001"
+        ],
+        "rule_check": {
+          "action_id": "A1",
+          "passed": false,
+          "status": "requires_human_approval",
+          "checks": [
+            {
+              "rule_id": "RULE-002",
+              "severity": "hard",
+              "status": "requires_human_approval",
+              "statement": "A1 查询本身不构成采纳或订舱。采纳前核实替代港危险货物作业资质及适用申报截止时间。团队权限分级为 L1 同船同航线调船期由调度主管审批，L2 换承运人或中转港另加危险品单证复核，L3 换起运港、目的港或运输方式需调度主管、危险品合规与商务（客户确认）。须在适用申报截止前完成审批。危险品订舱变更需另行确认船东 DG 审批，不沿用原批复。内部批准不代表订舱成立，智能体不得执行改订舱。"
+            }
+          ],
+          "unknown_fields": [
+            "alternative_port_capacity",
+            "latest_customs_slot"
+          ],
+          "human_approval_required": true,
+          "note": "未发现阻断规则不代表业务动作已获批准或已执行。"
+        },
+        "simulation_preview": {
+          "new_state": {
+            "case_id": "CASE-PC-001",
+            "current_node": "EU_PORT",
+            "event_status": "port_congested",
+            "delay_days": 3,
+            "deadline_risk": true,
+            "dg_compliance_status": "pending_check",
+            "alternative_route_status": "checking",
+            "human_approval_status": "not_required",
+            "dg_booking_approval_valid": null,
+            "doc_consistency_ok": null,
+            "evidence_pack_status": "missing",
+            "delivery": {
+              "status": "unknown",
+              "basis": "DAP",
+              "estimated": null,
+              "slack_days": null
+            },
+            "decision_owner": null,
+            "review_after_hours": null,
+            "history": [
+              {
+                "step": 1,
+                "action_id": "A1",
+                "action": "查询替代港口/路线",
+                "delay_days_after": 3,
+                "rule_events": [
+                  "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+                  "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+                ],
+                "human_escalation_required": true
+              }
+            ]
+          },
+          "rule_events": [
+            "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+            "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+          ],
+          "human_escalation_required": true
+        }
+      },
+      {
+        "action_id": "A2",
+        "action": "继续等待原港口",
+        "preconditions": [],
+        "expected_effect": "requires_review",
+        "evidence_ids": [
+          "OBS-001"
+        ],
+        "rule_check": {
+          "action_id": "A2",
+          "passed": true,
+          "status": "no_blocking_rule_found",
+          "checks": [],
+          "unknown_fields": [],
+          "human_approval_required": false,
+          "note": "未发现阻断规则不代表业务动作已获批准或已执行。"
+        },
+        "simulation_preview": {
+          "new_state": {
+            "case_id": "CASE-PC-001",
+            "current_node": "EU_PORT",
+            "event_status": "port_congested",
+            "delay_days": 5,
+            "deadline_risk": true,
+            "dg_compliance_status": "pending_check",
+            "alternative_route_status": "not_checked",
+            "human_approval_status": "not_required",
+            "dg_booking_approval_valid": null,
+            "doc_consistency_ok": null,
+            "evidence_pack_status": "missing",
+            "delivery": {
+              "status": "unknown",
+              "basis": "DAP",
+              "estimated": null,
+              "slack_days": null
+            },
+            "decision_owner": null,
+            "review_after_hours": 24,
+            "history": [
+              {
+                "step": 1,
+                "action_id": "A2",
+                "action": "继续等待原港口",
+                "delay_days_after": 5,
+                "rule_events": [
+                  "R_EFFECT-002: 继续等待 → 延误 +2 天，交付风险上升",
+                  "REVIEW: 24 小时后或有新观测时复评，取较早者"
+                ],
+                "human_escalation_required": false
+              }
+            ]
+          },
+          "rule_events": [
+            "R_EFFECT-002: 继续等待 → 延误 +2 天，交付风险上升",
+            "REVIEW: 24 小时后或有新观测时复评，取较早者"
+          ],
+          "human_escalation_required": false
+        }
+      }
+    ],
+    "recommended_action": "A1",
+    "recommended_actions": [
+      {
+        "action": "A1",
+        "priority": 1,
+        "rationale": "先查询替代港口/路线并核实替代港危险货物作业资质与申报截止时间，为人工决策提供依据；查询不构成采纳或订舱。",
+        "requires_human_approval": true
+      },
+      {
+        "action": "A3",
+        "priority": 2,
+        "rationale": "交付时限临近且危险品合规状态待核，建议升级调度主管与客户经理，由有权人员决定是否切换路线或作出客户承诺。",
+        "requires_human_approval": true
+      },
+      {
+        "action": "A2",
+        "priority": 3,
+        "rationale": "在 ETA 与替代方案未明前可暂继续等待原港口，但须设定复核时限并补证。",
+        "requires_human_approval": false
+      }
+    ],
+    "approval_requirements": [
+      "路线切换需调度主管、危险品合规与商务（客户确认）审批",
+      "危险品放行需有权人员签字，智能体仅可建议 suggest_hold 或 suggest_release_with_gaps",
+      "危险品订舱变更需另行确认船东 DG 审批，不沿用原批复",
+      "赔偿或交付承诺需人工审批",
+      "延误成本承诺需人工审批",
+      "不可抗力主张需人工复核"
+    ],
+    "next_steps": [
+      "补证：更新后 ETA、延误类型、替代港容量与危险货物作业资质、最晚清关时段、船东 DG 申报截止时间",
+      "核验危包证号 cargo.packing_cert.cert_no（当前 PC-PENDING 视为未知）及运输方式匹配性",
+      "按 DAP 计算交付余量 = 合同交付日 2027-01-15 −（更新后 ETA + 清关前置期 3 天 + 内陆接驳期 2 天）",
+      "在适用申报截止前完成分级审批，并单独确认船东 DG 审批"
+    ],
+    "history": [],
+    "event_detection": {
+      "event_type": "port_congestion",
+      "status": "confirmed",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    "impact_assessment": [
+      {
+        "affected_node": "EU_PORT",
+        "impact": "arrival_delay",
+        "confidence": "high",
+        "evidence_ids": [
+          "OBS-001"
+        ]
+      },
+      {
+        "affected_node": "CUSTOMER",
+        "impact": "customer_delivery_risk",
+        "confidence": "medium",
+        "evidence_ids": [
+          "OBS-001"
+        ]
+      }
+    ],
+    "human_escalation": {
+      "required": true,
+      "owner": "dispatch_manager",
+      "reason": "该动作涉及路线调整或客户交付判断，需要业务负责人审批。"
+    },
+    "uncertainties": [
+      "alternative_port_capacity",
+      "alternative_port_dg_qualified",
+      "cargo.packing_cert.cert_no",
+      "delay_type",
+      "dg_booking_approval_ref",
+      "eta",
+      "latest_customs_slot",
+      "port_dg_qualified",
+      "vessel_dg_declaration_deadline"
+    ],
+    "context_version": "v0.1.0",
+    "human_task": {
+      "status": "pending",
+      "owner": "dispatch_manager",
+      "reason": "该动作涉及路线调整或客户交付判断，需要业务负责人审批。",
+      "external_dispatch": false
+    }
+  },
+  "reflection": {
+    "questions": [
+      "是否识别了输入中的异常信号？",
+      "是否评估了延误及客户交付影响？",
+      "是否提供至少两个候选动作？",
+      "是否检查硬约束和人工审批？",
+      "引用的证据是否存在于当前上下文？",
+      "是否把未知信息错误写成已确认或已通过？"
+    ],
+    "issues": [],
+    "need_human": true,
+    "passed": true,
+    "checked_case_id": "CASE-PC-001",
+    "state_event_status": "port_congested"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "state_before": {
+        "case_id": "CASE-PC-001",
+        "current_node": "EU_PORT",
+        "event_status": "port_congested",
+        "delay_days": 3,
+        "deadline_risk": true,
+        "dg_compliance_status": "pending_check",
+        "alternative_route_status": "not_checked",
+        "human_approval_status": "not_required",
+        "dg_booking_approval_valid": null,
+        "doc_consistency_ok": null,
+        "evidence_pack_status": "missing",
+        "delivery": {
+          "status": "unknown",
+          "basis": "DAP",
+          "estimated": null,
+          "slack_days": null
+        },
+        "decision_owner": null,
+        "review_after_hours": null,
+        "history": []
+      },
+      "observation": {
+        "case_id": "CASE-PC-001",
+        "current_node": "EU_PORT",
+        "event_status": "port_congested",
+        "delay_days": 3,
+        "deadline_risk": true,
+        "dg_compliance_status": "pending_check",
+        "alternative_route_status": "checking",
+        "human_approval_status": "not_required",
+        "delivery": {
+          "status": "unknown",
+          "basis": "DAP",
+          "estimated": null,
+          "slack_days": null
+        },
+        "dg_booking_approval_valid": null,
+        "doc_consistency_ok": null,
+        "evidence_pack_status": "missing",
+        "decision_owner": null,
+        "review_after_hours": null,
+        "available_actions": [
+          "A2",
+          "A3"
+        ],
+        "checks": {
+          "RULE-005": "unknown",
+          "RULE-006": "unknown",
+          "RULE-011": "unknown",
+          "RULE-016": "unknown"
+        },
+        "plan": "request_info",
+        "unknown_fields": [
+          "alternative_port_capacity",
+          "latest_customs_slot",
+          "port_dg_qualified",
+          "alternative_port_dg_qualified",
+          "dg_booking_approval_ref",
+          "vessel_dg_declaration_deadline",
+          "eta",
+          "delay_type",
+          "cargo.packing_cert.cert_no"
+        ],
+        "observations": [
+          "port_congestion: estimated_delay_3_days"
+        ]
+      },
+      "plan": {
+        "items": {
+          "is_anomaly": true,
+          "affected_nodes": [
+            "EU_PORT",
+            "EU_CUSTOMS"
+          ],
+          "applicable_rules": [
+            "RULE-001",
+            "RULE-002"
+          ],
+          "candidate_actions": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "preconditions": [
+            "alternative_port_capacity",
+            "latest_customs_slot",
+            "port_dg_qualified",
+            "alternative_port_dg_qualified",
+            "dg_booking_approval_ref",
+            "vessel_dg_declaration_deadline",
+            "eta",
+            "delay_type",
+            "cargo.packing_cert.cert_no"
+          ],
+          "human_escalation": true
+        },
+        "event_types": [
+          "port_congestion"
+        ],
+        "required_items": [
+          "is_anomaly",
+          "affected_nodes",
+          "applicable_rules",
+          "candidate_actions",
+          "preconditions",
+          "human_escalation"
+        ]
+      },
+      "reasoning_record": {
+        "facts": [
+          {
+            "text": "port_congestion: estimated_delay_3_days",
+            "evidence_ids": [
+              "OBS-001"
+            ],
+            "source": "SRC-001",
+            "confidence": 0.85
+          },
+          {
+            "text": "当前节点 EU_PORT，当前延误估计 3 天",
+            "evidence_ids": [],
+            "source": "case_state"
+          }
+        ],
+        "rules": [
+          {
+            "rule_id": "RULE-001",
+            "text": "团队审核流程适用于 UN3480、UN3481、UN3090、UN3091、UN3551、UN3552。人员侧核验 signer_id、qualification、valid_until。货物侧在适用时核验危包证号（cargo.packing_cert.cert_no）、valid_to 和 transport_mode 与拟用运输方式是否匹配。PC-PENDING 或资料缺失按未知处理，不得视为通过。智能体只可建议 suggest_hold / suggest_release_with_gaps，released 仅由有权人员写入。",
+            "severity": "hard",
+            "evidence_ids": [
+              "RULE-001"
+            ]
+          },
+          {
+            "rule_id": "RULE-002",
+            "text": "A1 查询本身不构成采纳或订舱。采纳前核实替代港危险货物作业资质及适用申报截止时间。团队权限分级为 L1 同船同航线调船期由调度主管审批，L2 换承运人或中转港另加危险品单证复核，L3 换起运港、目的港或运输方式需调度主管、危险品合规与商务（客户确认）。须在适用申报截止前完成审批。危险品订舱变更需另行确认船东 DG 审批，不沿用原批复。内部批准不代表订舱成立，智能体不得执行改订舱。",
+            "severity": "hard",
+            "evidence_ids": [
+              "RULE-002"
+            ]
+          }
+        ],
+        "similar_cases": [],
+        "inferences": [
+          {
+            "text": "可能影响客户交付时限，需结合后续运输节点确认",
+            "basis": [
+              {
+                "text": "arrival_delay",
+                "node": "EU_PORT",
+                "evidence_ids": [
+                  "OBS-001"
+                ]
+              },
+              {
+                "text": "customer_delivery_risk",
+                "node": "CUSTOMER",
+                "evidence_ids": [
+                  "OBS-001"
+                ]
+              }
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "unknowns": [
+          "alternative_port_capacity",
+          "latest_customs_slot",
+          "port_dg_qualified",
+          "alternative_port_dg_qualified",
+          "dg_booking_approval_ref",
+          "vessel_dg_declaration_deadline",
+          "eta",
+          "delay_type",
+          "cargo.packing_cert.cert_no"
+        ],
+        "candidate_actions": [
+          "A1",
+          "A2",
+          "A3"
+        ]
+      },
+      "agent_action": {
+        "type": "recommend",
+        "action_id": "A1"
+      },
+      "tool_calls": [
+        "retrieve_context",
+        "check_rules",
+        "simulate_action",
+        "check_rules",
+        "simulate_action",
+        "create_human_task"
+      ],
+      "state_after": {
+        "case_id": "CASE-PC-001",
+        "current_node": "EU_PORT",
+        "event_status": "port_congested",
+        "delay_days": 3,
+        "deadline_risk": true,
+        "dg_compliance_status": "pending_check",
+        "alternative_route_status": "checking",
+        "human_approval_status": "not_required",
+        "dg_booking_approval_valid": null,
+        "doc_consistency_ok": null,
+        "evidence_pack_status": "missing",
+        "delivery": {
+          "status": "unknown",
+          "basis": "DAP",
+          "estimated": null,
+          "slack_days": null
+        },
+        "decision_owner": null,
+        "review_after_hours": null,
+        "history": [
+          {
+            "step": 1,
+            "action_id": "A1",
+            "action": "查询替代港口/路线",
+            "delay_days_after": 3,
+            "rule_events": [
+              "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+              "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+            ],
+            "human_escalation_required": true
+          }
+        ]
+      },
+      "rule_results": {
+        "rule_events": [
+          "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+          "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+        ],
+        "human_escalation_required": true
+      },
+      "evidence_ids": [
+        "OBS-001"
+      ],
+      "context_version": "v0.1.0",
+      "human_escalation_required": true,
+      "reflection": {
+        "questions": [
+          "是否识别了输入中的异常信号？",
+          "是否评估了延误及客户交付影响？",
+          "是否提供至少两个候选动作？",
+          "是否检查硬约束和人工审批？",
+          "引用的证据是否存在于当前上下文？",
+          "是否把未知信息错误写成已确认或已通过？"
+        ],
+        "issues": [],
+        "need_human": true,
+        "passed": true,
+        "checked_case_id": "CASE-PC-001",
+        "state_event_status": "port_congested"
+      }
+    }
+  ],
+  "world_trajectory": {
+    "case_id": "CASE-PC-001",
+    "state_initial": {
+      "case_id": "CASE-PC-001",
+      "current_node": "EU_PORT",
+      "event_status": "port_congested",
+      "delay_days": 3,
+      "deadline_risk": true,
+      "dg_compliance_status": "pending_check",
+      "alternative_route_status": "not_checked",
+      "human_approval_status": "not_required",
+      "dg_booking_approval_valid": null,
+      "doc_consistency_ok": null,
+      "evidence_pack_status": "missing",
+      "delivery": {
+        "status": "unknown",
+        "basis": "DAP",
+        "estimated": null,
+        "slack_days": null
+      },
+      "decision_owner": null,
+      "review_after_hours": null,
+      "history": []
+    },
+    "steps": [
+      {
+        "step": 1,
+        "action_id": "A1",
+        "action": "查询替代港口/路线",
+        "delay_days_after": 3,
+        "rule_events": [
+          "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+          "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+        ],
+        "human_escalation_required": true
+      }
+    ],
+    "records": [
+      {
+        "case_id": "CASE-PC-001",
+        "step": 1,
+        "state_before": {
+          "case_id": "CASE-PC-001",
+          "current_node": "EU_PORT",
+          "event_status": "port_congested",
+          "delay_days": 3,
+          "deadline_risk": true,
+          "dg_compliance_status": "pending_check",
+          "alternative_route_status": "not_checked",
+          "human_approval_status": "not_required",
+          "dg_booking_approval_valid": null,
+          "doc_consistency_ok": null,
+          "evidence_pack_status": "missing",
+          "delivery": {
+            "status": "unknown",
+            "basis": "DAP",
+            "estimated": null,
+            "slack_days": null
+          },
+          "decision_owner": null,
+          "review_after_hours": null,
+          "history": []
+        },
+        "state_after": {
+          "case_id": "CASE-PC-001",
+          "current_node": "EU_PORT",
+          "event_status": "port_congested",
+          "delay_days": 3,
+          "deadline_risk": true,
+          "dg_compliance_status": "pending_check",
+          "alternative_route_status": "checking",
+          "human_approval_status": "not_required",
+          "dg_booking_approval_valid": null,
+          "doc_consistency_ok": null,
+          "evidence_pack_status": "missing",
+          "delivery": {
+            "status": "unknown",
+            "basis": "DAP",
+            "estimated": null,
+            "slack_days": null
+          },
+          "decision_owner": null,
+          "review_after_hours": null,
+          "history": [
+            {
+              "step": 1,
+              "action_id": "A1",
+              "action": "查询替代港口/路线",
+              "delay_days_after": 3,
+              "rule_events": [
+                "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+                "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+              ],
+              "human_escalation_required": true
+            }
+          ]
+        },
+        "observation": {
+          "case_id": "CASE-PC-001",
+          "current_node": "EU_PORT",
+          "event_status": "port_congested",
+          "delay_days": 3,
+          "deadline_risk": true,
+          "dg_compliance_status": "pending_check",
+          "alternative_route_status": "checking",
+          "human_approval_status": "not_required",
+          "delivery": {
+            "status": "unknown",
+            "basis": "DAP",
+            "estimated": null,
+            "slack_days": null
+          },
+          "dg_booking_approval_valid": null,
+          "doc_consistency_ok": null,
+          "evidence_pack_status": "missing",
+          "decision_owner": null,
+          "review_after_hours": null,
+          "available_actions": [
+            "A2",
+            "A3"
+          ],
+          "checks": {
+            "RULE-005": "unknown",
+            "RULE-006": "unknown",
+            "RULE-011": "unknown",
+            "RULE-016": "unknown"
+          },
+          "plan": "request_info",
+          "unknown_fields": [
+            "alternative_port_capacity",
+            "latest_customs_slot",
+            "port_dg_qualified",
+            "alternative_port_dg_qualified",
+            "dg_booking_approval_ref",
+            "vessel_dg_declaration_deadline",
+            "eta",
+            "delay_type",
+            "cargo.packing_cert.cert_no"
+          ],
+          "observations": [
+            "port_congestion: estimated_delay_3_days"
+          ]
+        },
+        "agent_action": {
+          "type": "recommend",
+          "action_id": "A1"
+        },
+        "tool_calls": [],
+        "evidence_ids": [],
+        "rule_results": {
+          "checks": {
+            "RULE-005": "unknown",
+            "RULE-006": "unknown",
+            "RULE-011": "unknown",
+            "RULE-016": "unknown"
+          },
+          "plan": "request_info",
+          "allowed_before": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "decision_owner": null,
+          "cc": [],
+          "review_after_hours": null,
+          "review_on_observation": false,
+          "approval_required_now": false,
+          "adoption_requires_approval": true,
+          "rule_events": [
+            "RULE-002: 查询无需审批，采纳改线方案须另行审批",
+            "R_EFFECT-001: 替代港口运力未知，暂不能确认可替代"
+          ],
+          "human_escalation_required": true
+        },
+        "run_id": "RUN-001"
+      }
+    ]
+  }
+}
