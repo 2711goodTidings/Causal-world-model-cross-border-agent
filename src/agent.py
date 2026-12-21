@@ -8,10 +8,14 @@ from __future__ import annotations
 
 import json
 from copy import deepcopy
+from pathlib import Path
+from .rollout import rollout
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
 from .domain import ACTIONS, ESCALATION_OWNERS
 from .procedures import build_default_tools, get_context
+
+OUTPUT_SCHEMA = json.loads((Path(__file__).resolve().parents[1] / 'schemas/agent_output.schema.json').read_text(encoding='utf-8-sig'))
 
 if TYPE_CHECKING:
     from .llm_provider import LLMProvider
@@ -327,9 +331,8 @@ def _normalize_output(
     case_observations = case.get("observations", [])
     default_event = case_observations[0].get("type", "unknown") if case_observations else "unknown"
     detection["event_type"] = default_event
-    detection.setdefault(
-        "status", "confirmed" if state.get("event_status") != "normal" else "suspected"
-    )
+    normal = state.get('event_status') == 'normal' and default_event == 'no_signal'
+    detection.setdefault('status', 'none' if normal else ('confirmed' if state.get('event_status') != 'normal' else 'suspected'))
     detection["evidence_ids"] = [
         item for item in detection.get("evidence_ids", []) if item in valid_evidence
     ]
@@ -362,6 +365,8 @@ def _normalize_output(
         )
     if not impacts:
         impacts = _fallback_output(case, state, context)["impact_assessment"]
+        if normal:
+            impacts[0]['impact'] = 'no_material_impact'
     output["impact_assessment"] = impacts
 
     candidates = []
@@ -443,6 +448,7 @@ def act(
     reason_result: Dict[str, Any],
     tools: Optional[Dict[str, Any]] = None,
     provider: Optional["LLMProvider"] = None,
+    *, previews=None, strict=False,
 ) -> Dict[str, Any]:
     """A：调用上下文/规则/仿真工具，生成结构化异常处置单。"""
     state_data = _state_dict(state)
@@ -461,6 +467,8 @@ def act(
         reason_result = {**reason_result, "retrieved_context": retrieved}
 
     payload = {
+        'output_schema': OUTPUT_SCHEMA,
+        'escalation_owners': list(ESCALATION_OWNERS),
         "case": case,
         "current_state": state_data,
         "reasoning_record": reason_result,
@@ -469,6 +477,7 @@ def act(
         },
         "instructions": [
             "只输出符合处置单 Schema 的 JSON。",
+            "无异常（normal 且 no_signal）时保留首条观测类型，status 用 none，impact 用 no_material_impact，推荐 A2，human_escalation.required=false。未知合规信息不表示已通过。",
             "在 candidate_actions 中逐条列出所有适用候选动作（A1/A2/A3），包括适用的人工升级动作 A3，不要仅写在 recommended_actions 中。",
             "区分观察事实、规则和推断，不编造证据。",
             "未知字段必须保留为不确定，不得当成已通过。",
@@ -476,6 +485,8 @@ def act(
             "路线切换、危险品合规放行和客户承诺需要人工审批。",
         ],
     }
+    if previews is not None:
+        payload['rollout'] = previews
     raw_output: Any = {}
     if provider is not None:
         raw_output = provider.generate(
@@ -486,14 +497,16 @@ def act(
                 },
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
             ],
-            tools=ALLOWED_TOOLS,
+            tools=[name for name in ALLOWED_TOOLS if name in tool_map],
         )
-    try:
-        output = _parse_provider_output(raw_output)
-    except (ValueError, TypeError, json.JSONDecodeError):
-        output = _fallback_output(case, state_data, context)
-
-    output = _normalize_output(output, case, state_data, context)
+    if strict:
+        output = json.loads(raw_output)
+    else:
+        try:
+            output = _parse_provider_output(raw_output)
+        except (ValueError, TypeError):
+            output = _fallback_output(case, state_data, context)
+        output = _normalize_output(output, case, state_data, context)
 
     for candidate in output["candidate_actions"]:
         action_id = candidate["action_id"]
@@ -608,6 +621,7 @@ def run_prar(
     provider: "LLMProvider",
     context: Optional[Dict[str, Any]] = None,
     max_steps: int = 6,
+    *, group='G5', strict=False,
 ) -> Dict[str, Any]:
     """执行一轮 PRAR 决策，应用推荐动作并返回完整轨迹。
 
@@ -620,6 +634,10 @@ def run_prar(
     plan_result = plan(case, state_before, context_data)
     reason_result = reason(case, state_before, context_data, plan_result)
     tools = build_default_tools(case, world_model, context_data)
+    if group not in ('G3', 'G5'):
+        raise ValueError('run_prar only supports G3/G5')
+    if group == 'G3':
+        tools.pop('simulate_action', None)
     output = act(
         case,
         state_before,
@@ -627,6 +645,8 @@ def run_prar(
         reason_result,
         tools=tools,
         provider=provider,
+        previews=rollout(world_model, depth=2) if group == 'G5' else None,
+        strict=strict,
     )
     internal_tool_calls = list(output.pop("_tool_calls", []))
     recommended_action = output["recommended_action"]

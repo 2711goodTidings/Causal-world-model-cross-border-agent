@@ -126,15 +126,12 @@ def main() -> int:
     check(json.dumps(MOCK_AGENT_OUTPUT, ensure_ascii=False) == json.dumps(out, ensure_ascii=False), "Mock 输出不稳定")
     print(f"      OK：Mock 输出字段齐全，引用证据 {len(cited)} 个均真实存在")
 
-    print("[5/6] 检查 Agent 签名（D1 只要求可导入、可调用占位）...")
-    for fn in [agent.plan, agent.reason, agent.act, agent.reflect, agent.run_prar]:
-        check(callable(fn), "Agent 函数缺失")
-        try:
-            fn(None, None, None) if fn is not agent.run_prar else fn(None, None, None)
-        except NotImplementedError:
-            pass
-        except TypeError:
-            pass
+    print("[5/6] 检查 PRAR 单步轨迹与工具隔离...")
+    for group in ('G3', 'G5'):
+        result = agent.run_prar(case, WorldModel(case), MockProvider(), group=group)
+        check(len(result['trajectory']) == 1, '需要单步轨迹')
+        calls = result['trajectory'][0]['tool_calls']
+        check(('simulate_action' in calls) == (group == 'G5'), '仿真工具分组错误')
     check(set(domain.ACTIONS) == {"A1", "A2", "A3"}, "动作词表应固定为 A1/A2/A3")
     check(len(agent.REQUIRED_PLAN_ITEMS) == 6, "Plan 待办应为 6 项")
     check(len(agent.ALLOWED_TOOLS) == 5, "工具白名单应为 5 个")

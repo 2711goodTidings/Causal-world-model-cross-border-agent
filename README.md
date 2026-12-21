@@ -6,13 +6,34 @@
 
 ## 快速开始（零第三方依赖，D1 即可跑）
 
-要求：Python 3.10+。在 `cross_border_agent/` 目录下执行：
+要求：Python 3.10+。在仓库根目录用 CMD 执行：
 
 ```bash
-python -m src.smoke_test
+python d2_check.py
 ```
 
-预期最后一行：`D1 SMOKE OK`（验证主案例、上下文、世界模型三动作、MockProvider、5 份 schema、Agent 签名）。
+### 消融实验（CMD）
+
+先离线联调。G0 仅输入案例和格式，G3 加入上下文和规则，G5 再加入两步前瞻。每组实际只走一步。Mock 是固定样例，不用于效果比较。
+
+```cmd
+set "LLM_PROVIDER=mock"
+python -m src.run_agent
+python -m src.run_ablation --out outputs/ablation_mock
+python -m src.run_experiment --input outputs/ablation_mock/records.jsonl --out outputs/ablation_mock/eval
+```
+
+真实调用会产生费用。先在本机配置 DEEPSEEK_API_KEY，再试跑第一条；确认结果、4 条案例和对应判分数据齐备后才运行全量。
+
+```cmd
+set "LLM_PROVIDER=deepseek"
+set "DEEPSEEK_MODEL=deepseek-chat"
+python -m src.run_ablation --group G5 --case-id CASE-PC-001 --out outputs/ablation_pilot
+python -m src.run_ablation --out outputs/ablation
+python -m src.run_experiment --input outputs/ablation/records.jsonl --out outputs/ablation/eval
+```
+
+每次使用空目录。核对 run_manifest.json 的模型、耗时和成功数，再查看 raw/ 原文和 failed_runs.csv。失败不补答案，不将缺失记录算作成功。
 
 ### 运行 DeepSeek Agent
 
