@@ -1,0 +1,37 @@
+{
+  "_comment": "v2 草案示例（原型未启用）。仅演示结构；evidence 只写编号，不抄观测原文。文件里 4 处占位由徐按 CASE-CH-001 的实际处置填写。",
+  "schema_version": "decision-record-v2-draft",
+  "case_id": "CASE-CH-001",
+  "generated_at": "<<待徐补：ISO 时间，可写 2026-12-21 的 v3 运行时间>>",
+  "recommendation": {
+    "action_id": "A3",
+    "summary": "海关查验确认，延误 2 天且需跟进交期；建议提交关务经理处置，AI 仅整理证据与备选方案"
+  },
+  "evidence": [
+    {
+      "id": "OBS-002",
+      "kind": "observation"
+    },
+    {
+      "id": "RULE-003",
+      "kind": "rule"
+    }
+  ],
+  "accountable_role": "customs_manager",
+  "invalidates_if": [
+    {
+      "condition": "<<待徐补：例如 海关放行 / 查验结论变为无需处理>>",
+      "watch_id": "OBS-002"
+    }
+  ],
+  "rollback": {
+    "action": "<<待徐补：例如 撤回已提交的改配申请，恢复原航线监控>>",
+    "owner": "dispatch_manager",
+    "window_hours": 2
+  },
+  "audit": {
+    "model": "deepseek-chat",
+    "prompt_version": "prar-ablation-v3",
+    "run_id": "<<待徐补：对应 outputs/ablation 中的 run_id>>"
+  }
+}
