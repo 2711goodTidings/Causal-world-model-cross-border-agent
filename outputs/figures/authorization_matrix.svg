@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 480" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)">
+<title>处置授权矩阵：可逆性 × 损失暴露</title>
+<desc>以处置可逆性和损失暴露与时效压力为两轴，把海关查验、港口拥堵、航线变更、无异常四条团队合成案例放进四个授权区间：左上强制人工，右上受限自主，右下自动观察，左下本组无样本。</desc>
+<line x1="95" y1="62" x2="95" y2="335" stroke="var(--muted-foreground)" stroke-width="0.5"/>
+<line x1="95" y1="335" x2="625" y2="335" stroke="var(--muted-foreground)" stroke-width="0.5"/>
+<line x1="360" y1="62" x2="360" y2="335" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 5"/>
+<line x1="95" y1="198" x2="625" y2="198" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 5"/>
+<text x="100" y="50" font-size="12" fill="var(--muted-foreground)">纵轴：损失暴露 × 时效压力（上高下低）</text>
+<text x="625" y="356" font-size="12" text-anchor="end" fill="var(--muted-foreground)">横轴：处置可逆性（左低右高）</text>
+<text x="105" y="80" font-size="12" fill="var(--muted-foreground)">必须人工拍板 · D 级</text>
+<text x="615" y="80" font-size="12" text-anchor="end" fill="var(--muted-foreground)">受限自主 · 先取证后确认 · C 级</text>
+<text x="105" y="324" font-size="12" fill="var(--muted-foreground)">事前审批（本组无样本）· B 级</text>
+<text x="615" y="324" font-size="12" text-anchor="end" fill="var(--muted-foreground)">自动观察 · 免打扰 · A 级</text>
+<circle cx="196" cy="112" r="7" fill="var(--viz-series-3)"/>
+<text x="196" y="131" font-size="12" text-anchor="middle" fill="var(--foreground)">海关查验</text>
+<circle cx="329" cy="127" r="7" fill="var(--viz-series-3)"/>
+<text x="329" y="146" font-size="12" text-anchor="middle" fill="var(--foreground)">港口拥堵</text>
+<circle cx="505" cy="168" r="7" fill="var(--viz-series-2)"/>
+<text x="505" y="187" font-size="12" text-anchor="middle" fill="var(--foreground)">航线变更</text>
+<circle cx="545" cy="292" r="7" fill="var(--viz-series-2)"/>
+<text x="545" y="273" font-size="12" text-anchor="middle" fill="var(--foreground)">无异常</text>
+<circle cx="99" cy="388" r="4" fill="var(--viz-series-3)"/>
+<text x="110" y="392" font-size="12" fill="var(--foreground)">CH 海关查验 → D 强制人工（关务经理）</text>
+<circle cx="369" cy="388" r="4" fill="var(--viz-series-2)"/>
+<text x="380" y="392" font-size="12" fill="var(--foreground)">RC 航线变更 → C 受限自主（单点确认）</text>
+<circle cx="99" cy="410" r="4" fill="var(--viz-series-3)"/>
+<text x="110" y="414" font-size="12" fill="var(--foreground)">PC 港口拥堵 → D 强制人工（调度主管）</text>
+<circle cx="369" cy="410" r="4" fill="var(--viz-series-2)"/>
+<text x="380" y="414" font-size="12" fill="var(--foreground)">NS 无异常 → A 自动观察（免打扰）</text>
+<text x="99" y="440" font-size="12" fill="var(--muted-foreground)">越往右下，可交给 AI 的自主额度越高；越往左上，越必须由人拍板。</text>
+<text x="99" y="462" font-size="11.5" fill="var(--muted-foreground)">注：4 条团队合成案例，本图为设计假设（H1），非实验结果；gold 值取自 data/evaluator_private/*.gold.json。</text>
+</svg>
