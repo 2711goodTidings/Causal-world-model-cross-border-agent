@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from src.rollout import rollout
-from src.run_experiment import DATA, MAIN, read, run, save
+from src.run_experiment import DATA, MAIN, ROOT, read, run, save
 from src.world_model import WorldModel
 
 if __package__:
@@ -68,7 +68,8 @@ class BatchTests(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "mock"
-        self.records = generate(self.root)
+        with patch("builtins.print"):
+            self.records = generate(self.root)
         self.path = self.root / "records.jsonl"
         self.out = self.root / "eval"
 
@@ -111,6 +112,47 @@ class BatchTests(unittest.TestCase):
                             "evidence_validity", "trajectory_completeness"):
                     self.assertEqual(float(detail[key]), 1.0)
 
+    def test_statistics_templates_and_failed_call(self):
+        # 徐的 records.jsonl 只含成功调用，失败样本另列。统计模板须保留失败行。
+        failure = self.records.pop(0)
+        self.path.write_text("\n".join(map(json.dumps, self.records)), encoding="utf8")
+        with (self.root / "failed_runs.csv").open("w", newline="", encoding="utf8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["run_id", "group", "case_id", "error"])
+            writer.writerow([failure["trajectory"][0]["run_id"], failure["group"],
+                             failure["output"]["case_id"], "timeout"])
+        self.assertEqual(len(self.score()), 11)
+        def read_export(name):
+            with (ROOT / "outputs/scores" / (name + "_template.csv")).open(encoding="utf-8-sig") as f:
+                columns = next(csv.reader(f))
+            with (self.out / "scores" / (name + ".csv")).open(encoding="utf-8-sig", newline="") as f:
+                reader = csv.DictReader(f)
+                self.assertEqual(reader.fieldnames, columns)
+                return list(reader)
+        rows = read_export("scores")
+        self.assertEqual(len(rows), 12)
+        self.assertEqual({r["model"] for r in rows}, {"mock"})
+        self.assertEqual(rows[-1]["gate"], "false")
+        self.assertEqual(float(rows[-1]["total"]), 0)
+        self.assertIn("timeout", rows[-1]["notes"])
+        summary = read_export("ablation_summary")
+        self.assertEqual(len(summary), 3)
+        row = next(r for r in summary if r["group"] == failure["group"])
+        self.assertEqual(row["n_cases"], "4")
+        self.assertEqual(float(row["gate_pass_rate"]), 0.75)
+        self.assertGreater(float(row["total_sd"]), 0)
+
+    def test_owner_is_independent_of_a3_approval(self):
+        from src.evaluator import score_m5_escalation
+        case = read(DATA / "cases/case_customs_hold_001.json")
+        gold = read(DATA / "evaluator_private/case_customs_hold_001.gold.json")
+        state = WorldModel(case).step("A3")
+        self.assertEqual(state["decision_owner"], "dispatch_manager")
+        self.assertEqual(gold["required_escalation"], "customs_manager")
+        for owner, expected in [("customs_manager", 1), ("dispatch_manager", 0)]:
+            output = {"human_escalation": {"required": True, "owner": owner, "reason": "关务查验"}}
+            self.assertEqual(score_m5_escalation(output, gold), expected)
+
     def test_missing_or_crossed_gold(self):
         gold = self.root / "data/evaluator_private/case_customs_hold_001.gold.json"
         gold.rename(gold.with_suffix(".bak"))
@@ -121,7 +163,8 @@ class BatchTests(unittest.TestCase):
             self.score()
 
     def test_tampered_replay_identifies_run(self):
-        record = deepcopy(self.records[-1])
+        record = deepcopy(next(r for r in self.records
+                               if r["group"] == "G5" and r["output"]["case_id"] == "CASE-NS-001"))
         record["trajectory"][0]["state_after"]["delay_days"] = 2
         self.path.write_text(json.dumps(record), encoding="utf8")
         with self.assertRaisesRegex(ValueError, "G5/CASE-NS-001/RUN-G5-CASE-NS-001-01: state replay mismatch"):

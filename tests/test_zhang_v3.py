@@ -49,7 +49,13 @@ class EscalationPrompt(unittest.TestCase):
         self.assertIsNone(probe.tools)
 
     def test_wrong_owner_is_not_rewritten(self):
-        # 固定 Mock 仍输出调度主管。严格模式不能替模型纠正角色以提高分数。
+        # 在测试里注入错误角色，避免假定队友的 Mock 一定选错。
+        class WrongOwner(CaseMock):
+            def generate(self, messages, tools=None):
+                output = json.loads(super().generate(messages, tools))
+                output["human_escalation"].update(required=True, owner="dispatch_manager")
+                return json.dumps(output)
+
         for group in ("G3", "G5"):
-            result = run_prar(self.case, WorldModel(self.case), CaseMock(), group=group, strict=True)
+            result = run_prar(self.case, WorldModel(self.case), WrongOwner(), group=group, strict=True)
             self.assertEqual(result["output"]["human_escalation"]["owner"], "dispatch_manager")

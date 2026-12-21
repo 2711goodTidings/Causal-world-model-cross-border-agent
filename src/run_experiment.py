@@ -7,7 +7,7 @@ from dataclasses import asdict
 import json
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, stdev
 
 from .domain import ACTIONS
 from .evaluator import KEYS, evidence_index, score_case
@@ -115,11 +115,60 @@ def verify_replay(case, rows, settings):
             raise ValueError("state replay mismatch at step " + str(row["step"]))
 
 
-def table(path, rows):
+def table(path, rows, *, columns=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=columns or list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+
+
+def export_statistics(outdir, details, source, failures, cases):
+    """统计模板包含失败样本。保留原 detail/summary 供有效轨迹复验和 Demo 导入。"""
+    model = source.get("model") or ("mock" if source.get("provider") == "mock" else "unknown")
+    items = list(details)
+    for row in failures:
+        cid = row["case_id"]
+        items.append(dict(case_id=cid, run_id=row["run_id"], group=row["group"],
+                          split=cases[cid][0]["split"], **dict.fromkeys(KEYS, 0.0),
+                          gate=False, total=0.0, notes="error: " + row["error"]))
+
+    # 同一组若有多个样本划分或重复试验，按组和划分分开，先求每个案例的均值。
+    grouped = defaultdict(lambda: defaultdict(list))
+    seen = set()
+    scores = []
+    for item in items:
+        key = item["case_id"], item["run_id"]
+        if key in seen:
+            raise ValueError(f"duplicate statistics case/run: {key}")
+        seen.add(key)
+        grouped[item["group"], item["split"]][item["case_id"]].append(item)
+        scores.append(dict(case_id=item["case_id"], run_id=item["run_id"], group=item["group"],
+                           model=model, **{k: item[k] for k in KEYS}, gate=str(item["gate"]).lower(),
+                           total=f'{item["total"]:.4f}', notes=item["notes"]))
+
+    summary = []
+    for (group, split), by_case in sorted(grouped.items()):
+        def values(field):
+            return [mean(r[field] for r in rows) for rows in by_case.values()]
+
+        totals = values("total")
+        note = f"{split} / {model} / {source.get('prompt_version', 'unknown')}"
+        count = sum(row["group"] == group and cases[row["case_id"]][0]["split"] == split
+                    for row in failures)
+        if count:
+            note += f" / 失败 {count} 条计零"
+        summary.append(dict(group=group, n_cases=len(by_case),
+                            **{k + "_mean": mean(values(k)) for k in KEYS},
+                            gate_pass_rate=mean(values("gate")), total_mean=mean(totals),
+                            total_sd=stdev(totals) if len(totals) > 1 else "", notes=note))
+
+    for name, rows in (("scores", scores), ("ablation_summary", summary)):
+        template = ROOT / "outputs/scores" / (name + "_template.csv")
+        columns = next(csv.reader(load(template).splitlines()))
+        if set(columns) != set(rows[0]):
+            raise ValueError(f"统计模板字段与导出字段不一致: {template.name}")
+        table(outdir / "scores" / (name + ".csv"), rows, columns=columns)
 
 
 def run(outdir, input_path=None, validate=False, *, data_root=DATA):
@@ -132,6 +181,8 @@ def run(outdir, input_path=None, validate=False, *, data_root=DATA):
             raise ValueError("duplicate case_id")
         cases[case["case_id"]] = (case, path.stem)
     mode = "mock"
+    source = {}
+    failures = []
     if input_path is None:
         records = [mock_run(cases["CASE-PC-001"][0], settings)]
     else:
@@ -141,7 +192,14 @@ def run(outdir, input_path=None, validate=False, *, data_root=DATA):
         if str(source.get("model", "")).lower() != "mock" and source.get("mode") not in ("mock", "offline_fixture"):
             mode = "external"
         records = [json.loads(line) for line in load(input_path).splitlines() if line.strip()]
+        failure_path = Path(input_path).with_name("failed_runs.csv")
+        if Path(input_path).name == "records.jsonl" and failure_path.is_file():
+            with failure_path.open(encoding="utf-8-sig", newline="") as stream:
+                failures = list(csv.DictReader(stream))
     if not records:
+        if failures:
+            export_statistics(outdir, [], source, failures, cases)
+            raise ValueError("No successful runs. Failures retained in statistics exports.")
         raise ValueError("No runs supplied")
     by_group = defaultdict(list)
     details, seen = [], set()
@@ -215,7 +273,11 @@ def run(outdir, input_path=None, validate=False, *, data_root=DATA):
                         **{k: mean(x[k] for x in items) for k in (*KEYS, "total")}})
     table(outdir / "scores/detail.csv", details)
     table(outdir / "scores/summary.csv", summary)
-    save(outdir / "manifest.json", {"mode": mode,
+    if input_path is not None and Path(input_path).name == "records.jsonl":
+        export_statistics(outdir, details, source, failures, cases)
+    save(outdir / "manifest.json", {"mode": mode, "failed_runs": len(failures),
+                                    "model": source.get("model", "mock" if mode == "mock" else "unknown"),
+                                    "prompt_version": source.get("prompt_version"),
                                     "version": VERSION, "settings": settings, "replayed": replayed,
                                     "schema_validated": validate, "records": len(details)})
     return details
