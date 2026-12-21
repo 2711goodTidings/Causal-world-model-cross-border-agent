@@ -1,0 +1,8 @@
+﻿metric_key,suggested_action(keep/change/delete),issue_or_reason,proposed_definition,which_field,how_to_score_0_1,notes
+anomaly_detection,,,,,,
+impact_assessment,,,,,,
+key_action_coverage,,,,,,
+hard_constraint,,,,,,
+human_escalation,,,,,,
+evidence_validity,,,,,,
+trajectory_completeness,,,,,,
