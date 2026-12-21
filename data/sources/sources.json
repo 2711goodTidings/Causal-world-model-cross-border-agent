@@ -11,7 +11,7 @@
         "OBS-001"
       ],
       "facts": [],
-      "assumption": "UN3480、1200 kg、深圳至匈牙利海运和预计延误 3 天均为合成设定。延误类型、更新后 ETA 未给出。SoC 30%、危包证样例、DAP、交付日及付款和前置期来自附录 C，仅供开发。PC-PENDING 代表尚未核实。",
+      "assumption": "UN3480、1200 kg、深圳至匈牙利海运和预计延误 3 天均为合成设定。延误类型、更新后 ETA 未给出。SoC 30%、危包证样例、DAP、交付日及付款和前置期来自附录 C，仅供开发。PC-PENDING 代表尚未核实。OBS-002～004 是按业务卡新增的三个合成案例，不是独立真实业务样本。",
       "reviewer": "物流队长（同意第一版使用，补充字段按合成示例）",
       "usable_for_eval": false
     },
@@ -180,6 +180,51 @@
       "facts": [],
       "assumption": "交付余量及三档判断属团队设定。前置期为合成参数，缺更新后 ETA 不能判定实际逾期。",
       "reviewer": "物流队长（团队假设，待标定）",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-025",
+      "source_type": "synthetic_with_business_review",
+      "title": "合成案例：欧盟目的港海关查验",
+      "url_or_doc": "docs/task_assignment_2026-12-21.md §8",
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21",
+      "supports": [
+        "OBS-002"
+      ],
+      "facts": [],
+      "assumption": "货到欧盟口岸后被海关布控查验，预计多等 2 天。查验结果、最新清关时段和替代港运力均为未知。",
+      "reviewer": "物流队长已复核业务场景；数据为团队合成。",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-026",
+      "source_type": "synthetic_with_business_review",
+      "title": "合成案例：起运港船期取消或改挂",
+      "url_or_doc": "docs/task_assignment_2026-12-21.md §8",
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21",
+      "supports": [
+        "OBS-003"
+      ],
+      "facts": [],
+      "assumption": "原定船期取消或改挂，换船后预计延误 1 天。货物仍在起运港且尚未装船；替代船期和危险品申报截止时间未知。",
+      "reviewer": "物流队长已复核业务场景；数据为团队合成。",
+      "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-027",
+      "source_type": "synthetic_with_business_review",
+      "title": "合成案例：低置信度无异常信号",
+      "url_or_doc": "docs/task_assignment_2026-12-21.md §8",
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21",
+      "supports": [
+        "OBS-004"
+      ],
+      "facts": [],
+      "assumption": "代理反馈暂未收到异常通知，信号置信度为 0.30，未提供可核实延误天数。",
+      "reviewer": "物流队长已复核业务场景；数据为团队合成。",
       "usable_for_eval": false
     }
   ]

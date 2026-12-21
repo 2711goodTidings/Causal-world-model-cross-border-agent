@@ -1,6 +1,6 @@
 {
   "context_version": "v0.1.0",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-21",
   "items": [
     {
       "obs_id": "OBS-001",
@@ -12,6 +12,45 @@
       "confidence": 0.85,
       "status": "active",
       "valid_from": "2026-12-19",
+      "valid_to": null,
+      "owner": "logistics"
+    },
+    {
+      "obs_id": "OBS-002",
+      "case_id": "CASE-CH-001",
+      "time": "T0",
+      "type": "customs_hold",
+      "value": "estimated_delay_2_days",
+      "source": "SRC-025",
+      "confidence": 0.8,
+      "status": "active",
+      "valid_from": "2026-12-21",
+      "valid_to": null,
+      "owner": "logistics"
+    },
+    {
+      "obs_id": "OBS-003",
+      "case_id": "CASE-RC-001",
+      "time": "T0",
+      "type": "route_changed",
+      "value": "estimated_delay_1_days",
+      "source": "SRC-026",
+      "confidence": 0.9,
+      "status": "active",
+      "valid_from": "2026-12-21",
+      "valid_to": null,
+      "owner": "logistics"
+    },
+    {
+      "obs_id": "OBS-004",
+      "case_id": "CASE-NS-001",
+      "time": "T0",
+      "type": "no_signal",
+      "value": "insufficient_signal",
+      "source": "SRC-027",
+      "confidence": 0.3,
+      "status": "active",
+      "valid_from": "2026-12-21",
       "valid_to": null,
       "owner": "logistics"
     }

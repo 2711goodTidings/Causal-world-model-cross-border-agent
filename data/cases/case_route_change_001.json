@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-RC-001",
+  "family_id": "ROUTE-CHANGE-01",
+  "source_type": "synthetic_with_business_review",
+  "source_refs": [
+    "SRC-001",
+    "SRC-026",
+    "SRC-003",
+    "SRC-024"
+  ],
+  "cargo": {
+    "type": "power_battery",
+    "un_number": "UN3480",
+    "weight_kg": 1200,
+    "dangerous_goods": true,
+    "soc_percent": 30,
+    "packing_cert": {
+      "cert_no": "PC-PENDING",
+      "valid_to": "2027-06-30",
+      "transport_mode": "sea"
+    }
+  },
+  "route": {
+    "origin": "Shenzhen",
+    "destination": "Hungary",
+    "current_node": "CN_PORT",
+    "transport_mode": "sea"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-003",
+      "time": "T0",
+      "type": "route_changed",
+      "value": "estimated_delay_1_days",
+      "source": "SRC-026",
+      "confidence": 0.9
+    }
+  ],
+  "constraints": [
+    "customer_delivery_deadline_near",
+    "dangerous_goods_rule_applies",
+    "route_change_requires_human_approval",
+    "dg_release_requires_human_signoff"
+  ],
+  "known_impacts": [],
+  "unknown_fields": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity"
+  ],
+  "split": "dev",
+  "owner": "?",
+  "created_at": "2026-12-21",
+  "contract": {
+    "incoterms": "DAP",
+    "delivery_date": "2027-01-15",
+    "payment_term": "TT",
+    "customs_lead_time_days": 3,
+    "inland_lead_time_days": 2
+  },
+  "scenario_note": "合成船期取消或改挂情景。货物尚未装船；替代船期及危险品申报截止时间未知，查询不等于采纳改订舱。"
+}

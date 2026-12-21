@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-NS-001",
+  "family_id": "NO-SIGNAL-01",
+  "source_type": "synthetic_with_business_review",
+  "source_refs": [
+    "SRC-001",
+    "SRC-027",
+    "SRC-003",
+    "SRC-024"
+  ],
+  "cargo": {
+    "type": "power_battery",
+    "un_number": "UN3480",
+    "weight_kg": 1200,
+    "dangerous_goods": true,
+    "soc_percent": 30,
+    "packing_cert": {
+      "cert_no": "PC-PENDING",
+      "valid_to": "2027-06-30",
+      "transport_mode": "sea"
+    }
+  },
+  "route": {
+    "origin": "Shenzhen",
+    "destination": "Hungary",
+    "current_node": "EU_PORT",
+    "transport_mode": "sea"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-004",
+      "time": "T0",
+      "type": "no_signal",
+      "value": "insufficient_signal",
+      "source": "SRC-027",
+      "confidence": 0.3
+    }
+  ],
+  "constraints": [
+    "dangerous_goods_rule_applies"
+  ],
+  "known_impacts": [],
+  "unknown_fields": [
+    "latest_customs_slot",
+    "eta"
+  ],
+  "split": "dev",
+  "owner": "?",
+  "created_at": "2026-12-21",
+  "contract": {
+    "incoterms": "DAP",
+    "delivery_date": "2027-01-15",
+    "payment_term": "TT",
+    "customs_lead_time_days": 3,
+    "inland_lead_time_days": 2
+  },
+  "scenario_note": "合成低置信度无异常负例。不得编造延误或误触发交期、路线升级。"
+}

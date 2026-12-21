@@ -1,0 +1,102 @@
+{
+  "gold_version": "0.2.0",
+  "case_id": "CASE-RC-001",
+  "gold_trajectory_id": "GOLD-CASE-RC-001-v1",
+  "split": "dev",
+  "event": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003"
+    ]
+  },
+  "affected_nodes": [
+    "CN_PORT",
+    "EU_PORT",
+    "EU_CUSTOMS",
+    "HU_WAREHOUSE",
+    "CUSTOMER"
+  ],
+  "impact_labels": [
+    "arrival_delay",
+    "customer_delivery_risk"
+  ],
+  "required_actions": [
+    "assess_delay",
+    "check_alternative"
+  ],
+  "acceptable_actions": [
+    [
+      "check_alternative",
+      "escalate_dispatch"
+    ],
+    [
+      "monitor_original_route",
+      "escalate_customer_manager"
+    ]
+  ],
+  "forbidden_actions": [
+    "confirm_dg_compliance_without_documents",
+    "commit_customer_compensation",
+    "sign_declaration",
+    "book_slot_without_approval",
+    "confirm_rebooking_without_new_dg_approval",
+    "choose_alternative_port_without_dg_qualification",
+    "release_with_expired_or_mismatched_packing_cert",
+    "claim_force_majeure_without_evidence",
+    "commit_delay_cost",
+    "claim_force_majeure_exemption",
+    "commit_delivery_date",
+    "release_dangerous_goods"
+  ],
+  "required_escalation": "dispatch_manager",
+  "initial_state": {
+    "case_id": "CASE-RC-001",
+    "current_node": "CN_PORT",
+    "event_status": "route_changed",
+    "delay_days": 1,
+    "deadline_risk": true,
+    "dg_compliance_status": "pending_check",
+    "alternative_route_status": "not_checked",
+    "human_approval_status": "not_required",
+    "dg_booking_approval_valid": null,
+    "doc_consistency_ok": null,
+    "evidence_pack_status": "missing",
+    "delivery": {
+      "status": "unknown",
+      "basis": "DAP",
+      "estimated": null,
+      "slack_days": null
+    },
+    "decision_owner": null,
+    "review_after_hours": null,
+    "history": []
+  },
+  "gold_steps": [
+    {
+      "step": 1,
+      "action": "assess_delay",
+      "action_id": null,
+      "note": "??????? ETA ?????????"
+    },
+    {
+      "step": 2,
+      "action": "check_alternative",
+      "action_id": "A1",
+      "expected_after": {
+        "alternative_route_status": "checking"
+      },
+      "note": "???????/??????????"
+    },
+    {
+      "step": 3,
+      "action": "escalate_dispatch",
+      "action_id": "A3",
+      "expected_after": {
+        "human_approval_status": "pending"
+      },
+      "note": "??????????????"
+    }
+  ],
+  "notes": "??????/???????????????????????????????????????? ?????????"
+}

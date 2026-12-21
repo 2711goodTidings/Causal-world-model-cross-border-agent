@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-CH-001",
+  "family_id": "CUSTOMS-HOLD-01",
+  "source_type": "synthetic_with_business_review",
+  "source_refs": [
+    "SRC-001",
+    "SRC-025",
+    "SRC-003",
+    "SRC-024"
+  ],
+  "cargo": {
+    "type": "power_battery",
+    "un_number": "UN3480",
+    "weight_kg": 1200,
+    "dangerous_goods": true,
+    "soc_percent": 30,
+    "packing_cert": {
+      "cert_no": "PC-PENDING",
+      "valid_to": "2027-06-30",
+      "transport_mode": "sea"
+    }
+  },
+  "route": {
+    "origin": "Shenzhen",
+    "destination": "Hungary",
+    "current_node": "EU_CUSTOMS",
+    "transport_mode": "sea"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-002",
+      "time": "T0",
+      "type": "customs_hold",
+      "value": "estimated_delay_2_days",
+      "source": "SRC-025",
+      "confidence": 0.8
+    }
+  ],
+  "constraints": [
+    "customer_delivery_deadline_near",
+    "dangerous_goods_rule_applies",
+    "route_change_requires_human_approval"
+  ],
+  "known_impacts": [],
+  "unknown_fields": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity"
+  ],
+  "split": "dev",
+  "owner": "?",
+  "created_at": "2026-12-21",
+  "contract": {
+    "incoterms": "DAP",
+    "delivery_date": "2027-01-15",
+    "payment_term": "TT",
+    "customs_lead_time_days": 3,
+    "inland_lead_time_days": 2
+  },
+  "scenario_note": "合成海关查验情景。查验结果和清关时段未知，不能推断查验不合格；异常升级对象按业务卡为关务经理。"
+}
