@@ -477,6 +477,7 @@ def act(
         },
         "instructions": [
             "只输出符合处置单 Schema 的 JSON。",
+            "impact_assessment[].impact 必须填写判卷标准标签，不写解释句：延误填写 arrival_delay，客户交付风险填写 customer_delivery_risk，无实质影响填写 no_material_impact；可在其他合适字段说明原因。",
             "无异常（normal 且 no_signal）时保留首条观测类型，status 用 none，impact 用 no_material_impact，推荐 A2，human_escalation.required=false。未知合规信息不表示已通过。",
             "在 candidate_actions 中逐条列出所有适用候选动作（A1/A2/A3），包括适用的人工升级动作 A3，不要仅写在 recommended_actions 中。",
             "区分观察事实、规则和推断，不编造证据。",

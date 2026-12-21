@@ -81,7 +81,7 @@ class Capture:
 
 def run_direct(case, provider, env, run_id):
     payload = {'case': case, 'output_schema': OUTPUT_SCHEMA,
-               'format': '只输出 JSON；候选动作 ID 为 A1/A2/A3，推荐其中一个。'}
+               'format': '只输出 JSON；候选动作 ID 为 A1/A2/A3，推荐其中一个。impact_assessment[].impact 只填写标准标签：arrival_delay、customer_delivery_risk 或 no_material_impact，不写解释句。'}
     output = json.loads(provider.generate([{'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]))
     action = output['recommended_action']
     env.step(action, evidence_ids=step_evidence(output, action))
@@ -111,7 +111,7 @@ def main():
     settings = config()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     manifest = dict(provider=mode, model=getattr(provider, 'model', 'mock'), temperature=0.2,
-                    prompt_version='prar-ablation-v1', started_at=now(), cases=ids, groups=groups,
+                    prompt_version='prar-ablation-v2', started_at=now(), cases=ids, groups=groups,
                     commit=commit, runs=[])
     (out / 'raw').mkdir(parents=True)
     failed = 0
