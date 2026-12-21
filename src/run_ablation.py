@@ -111,7 +111,13 @@ def main():
     settings = config()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     manifest = dict(provider=mode, model=getattr(provider, 'model', 'mock'), temperature=0.2,
-                    prompt_version='prar-ablation-v2', started_at=now(), cases=ids, groups=groups,
+                    prompt_version='prar-ablation-v3', previous_prompt_version='prar-ablation-v2',
+                    prompt_changes=[
+                        'G3/G5 提供英文角色代码与中文角色名对照，要求 owner 仅填英文代码。',
+                        'G3/G5 按异常类型选主责人，海关查验由关务经理负责，港口拥堵和航线变更由调度主管负责。推荐 A3 时仍按异常类型选择。',
+                        'G0 的输入保持不变。原始输出直接判分，不按规则改写模型答案。',
+                    ],
+                    started_at=now(), cases=ids, groups=groups,
                     commit=commit, runs=[])
     (out / 'raw').mkdir(parents=True)
     failed = 0

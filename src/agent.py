@@ -21,6 +21,13 @@ if TYPE_CHECKING:
     from .llm_provider import LLMProvider
     from .world_model import WorldModel
 
+# 业务异常的主责角色与动作的流程审批人是两个字段。
+ESCALATION_BY_EVENT = {
+    "customs_hold": "customs_manager",
+    "port_congestion": "dispatch_manager",
+    "route_changed": "dispatch_manager",
+}
+
 REQUIRED_PLAN_ITEMS: List[str] = [
     "is_anomaly",
     "affected_nodes",
@@ -468,7 +475,8 @@ def act(
 
     payload = {
         'output_schema': OUTPUT_SCHEMA,
-        'escalation_owners': list(ESCALATION_OWNERS),
+        'escalation_owners': dict(ESCALATION_OWNERS),
+        'escalation_owner_by_event': dict(ESCALATION_BY_EVENT),
         "case": case,
         "current_state": state_data,
         "reasoning_record": reason_result,
@@ -480,6 +488,10 @@ def act(
             "impact_assessment[].impact 必须填写判卷标准标签，不写解释句：延误填写 arrival_delay，客户交付风险填写 customer_delivery_risk，无实质影响填写 no_material_impact；可在其他合适字段说明原因。",
             "无异常（normal 且 no_signal）时保留首条观测类型，status 用 none，impact 用 no_material_impact，推荐 A2，human_escalation.required=false。未知合规信息不表示已通过。",
             "在 candidate_actions 中逐条列出所有适用候选动作（A1/A2/A3），包括适用的人工升级动作 A3，不要仅写在 recommended_actions 中。",
+            "需要转人工时，按 event_detection.event_type 查询 escalation_owner_by_event，"
+            "将对应的英文角色代码填入 human_escalation.owner。escalation_owners 的键是代码，值是中文释义。"
+            "不要填写中文名、案例编写人或多个角色。即使推荐 A3，也按异常类型选主责人，"
+            "不要照抄动作名或仿真中的流程审批人 decision_owner。若另外输出 human_escalation.decision_owner，也要与 owner 一致。",
             "区分观察事实、规则和推断，不编造证据。",
             "未知字段必须保留为不确定，不得当成已通过。",
             "推荐动作只能使用 A1、A2、A3；动作是建议，不表示已经执行或获批。",
