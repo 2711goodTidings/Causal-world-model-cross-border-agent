@@ -285,13 +285,13 @@ function experiment(){
  const rows=imported||db.groups.map(g=>({group:g.group,split:'dev',runs:1,gate_pass_rate:Number(g.result.gate),total:g.result.total,...g.result.scores}));
  const names=['实验组','样本划分','运行次数','硬约束通过率',...db.labels,'综合分'];
  const keys=['group','split','runs','gate_pass_rate',...Object.keys(db.groups[0].result.scores),'total'];
- const cells=rows.map(r=>keys.map((k,i)=>i<3?String(r[k]):i===3?(Number(r[k])*100).toFixed(0)+'%':Number(r[k]).toFixed(3)));
- window.exportSummary=()=>csv('消融对比',[names,...cells]);
+ const cells=rows.map(r=>keys.map((k,i)=>i<3?String(r[k]):i===3?(Number(r[k])*100).toFixed(0)+'%':Number(r[k]).toFixed(k==='total'?4:3)));
+ window.exportSummary=()=>csv(imported?'导入结果对比':'接线检查（Mock）',[names,...cells]);
  return headline('消融实验',button('导入汇总表','upload','btn','plus')+button('导出对比','summary','btn primary','download'))+
- `<div class="stack"><section class="box">${heading(imported?'导入结果':'G0 / G3 / G5 · 接口联调',imported?button('返回联调样例','clearImport','text'):tag('固定 Mock · 1 例','grey'))}
- <div class="pad" style="padding-top:0">${imported?'':`<p class="muted">三组使用同一固定处置单，分数仅用于核对调用与判分流程。</p>`}</div>
+ `<div class="stack"><section class="box">${heading(imported?'导入结果':'接线检查（Mock），不是真实实验',imported?button('返回接线检查','clearImport','text'):tag('固定 Mock · 1 例','grey'))}
+ <div class="pad" style="padding-top:0">${imported?'':`<p class="muted">G0、G3、G5 使用同一份预计算处置单，因此三组同分。此表仅用于核对调用与判分流程。</p>`}</div>
  ${table(names,cells.map(row=>'<tr>'+row.map(c=>'<td>'+html(c)+'</td>').join('')+'</tr>').join(''))}</section>
- ${imported?'':`<section class="box">${heading('运行记录',button('下载记录','runs','btn','download'))}${table(['实验组','接入内容','工具调用','轨迹'],db.groups.map((g,i)=>`<tr><td>${g.group}</td><td>${['直接调用','规则与上下文','规则、上下文与前瞻'][i]}</td><td>${g.trajectory[0].tool_calls.join(' · ')||'—'}</td><td>${button('查看','inspect:'+i,'text')}</td></tr>`).join(''))}</section>`}
+ ${imported?'':`<section class="box">${heading('运行记录（Mock）',button('下载记录','runs','btn','download'))}${table(['实验组','接入内容','工具调用','轨迹'],db.groups.map((g,i)=>`<tr><td>${g.group}</td><td>${['直接调用','规则与上下文','规则、上下文与前瞻'][i]}</td><td>${g.trajectory[0].tool_calls.join(' · ')||'—'}</td><td>${button('查看','inspect:'+i,'text')}</td></tr>`).join(''))}</section>`}
  ${timingPanel()}<input hidden type="file" accept=".csv" id="upload"></div>`;
 }
 async function readSummary(file){

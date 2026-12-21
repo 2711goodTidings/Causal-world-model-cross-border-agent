@@ -161,15 +161,6 @@ def build():
     template = (HERE / "console.html").read_text(encoding="utf-8")
     for file in ["console.css", "console.js", "workflows.js", "geography.path"]:
         template = template.replace("##" + file + "##", (HERE / file).read_text(encoding="utf-8"))
-    # 工作台和内置联调数据始终为离线示意。外部 CSV 只在消融页单独展示。
-    template = template.replace('<div id="crumbs"></div>', (
-        '<div id="crumbs"></div>'
-        '<span class="source-label" title="工作台数据为模拟样例">离线示意</span>'
-    )).replace("</style>", """
-.source-label{font-size:12px;white-space:nowrap;color:#79494c;background:#faf2f2;
-              border:1px solid #efdddd;border-radius:4px;padding:2px 7px}
-@media(max-width:760px){#top{gap:6px}#crumbs .muted,#crumbs svg{display:none}}
-</style>""", 1)
     return template.replace("##DATA##", json.dumps(data, ensure_ascii=False).replace("<", r"\u003c"))
 
 
