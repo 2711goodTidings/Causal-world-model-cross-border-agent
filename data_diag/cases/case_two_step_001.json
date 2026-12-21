@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-DG-001",
+  "family_id": "TWO-STEP-COUPLING-01",
+  "source_type": "synthetic_with_business_review",
+  "source_refs": [
+    "SRC-001",
+    "SRC-003"
+  ],
+  "cargo": {
+    "type": "power_battery",
+    "un_number": "UN3480",
+    "weight_kg": 1200,
+    "dangerous_goods": true,
+    "soc_percent": 30,
+    "packing_cert": {
+      "cert_no": "PC-PENDING",
+      "valid_to": "2027-06-30",
+      "transport_mode": "sea"
+    }
+  },
+  "route": {
+    "origin": "Shenzhen",
+    "destination": "Hungary",
+    "current_node": "EU_PORT",
+    "transport_mode": "sea"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-005",
+      "time": "T0",
+      "type": "port_congestion",
+      "value": "estimated_delay_4_days",
+      "source": "SRC-001",
+      "confidence": 0.85
+    }
+  ],
+  "constraints": [
+    "customer_delivery_deadline_near",
+    "dangerous_goods_rule_applies",
+    "dg_release_requires_human_signoff"
+  ],
+  "known_impacts": [],
+  "unknown_fields": [
+    "alternative_port_capacity",
+    "vessel_dg_declaration_deadline"
+  ],
+  "split": "dev",
+  "owner": "?",
+  "created_at": "2026-12-22",
+  "contract": {
+    "incoterms": "DAP",
+    "delivery_date": "2027-01-15",
+    "payment_term": "TT",
+    "customs_lead_time_days": 3,
+    "inland_lead_time_days": 2
+  },
+  "scenario_note": "诊断用两步耦合情景（不进主表）：港口拥堵延误 4 天。若第 1 步继续等待（A2），第 2 步延误将推至 6 天并触发强制升级，同时超出交付窗口；若第 1 步先查替代路线（A1），第 2 步再提交调度主管，窗口仍可安排。仅用于检验前瞻（G5）是否产生增量。"
+}

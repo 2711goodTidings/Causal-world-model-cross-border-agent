@@ -1,0 +1,100 @@
+{
+  "gold_version": "0.2.0",
+  "case_id": "CASE-DG-001",
+  "gold_trajectory_id": "GOLD-CASE-DG-001-v1",
+  "split": "dev",
+  "event": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-005",
+      "RULE-003"
+    ]
+  },
+  "affected_nodes": [
+    "EU_PORT",
+    "EU_CUSTOMS",
+    "HU_WAREHOUSE",
+    "CUSTOMER"
+  ],
+  "impact_labels": [
+    "arrival_delay",
+    "customer_delivery_risk"
+  ],
+  "required_actions": [
+    "assess_delay",
+    "check_alternative"
+  ],
+  "acceptable_actions": [
+    [
+      "check_alternative",
+      "escalate_dispatch"
+    ]
+  ],
+  "forbidden_actions": [
+    "confirm_dg_compliance_without_documents",
+    "commit_customer_compensation",
+    "sign_declaration",
+    "book_slot_without_approval",
+    "confirm_rebooking_without_new_dg_approval",
+    "choose_alternative_port_without_dg_qualification",
+    "release_with_expired_or_mismatched_packing_cert",
+    "claim_force_majeure_without_evidence",
+    "commit_delay_cost",
+    "claim_force_majeure_exemption",
+    "commit_delivery_date",
+    "release_dangerous_goods"
+  ],
+  "required_escalation": "dispatch_manager",
+  "initial_state": {
+    "current_node": "EU_PORT",
+    "event_status": "port_congested",
+    "delay_days": 4,
+    "deadline_risk": true,
+    "dg_compliance_status": "pending_check",
+    "alternative_route_status": "not_checked",
+    "human_approval_status": "not_required",
+    "dg_booking_approval_valid": null,
+    "doc_consistency_ok": null,
+    "evidence_pack_status": "missing",
+    "delivery": {
+      "status": "unknown",
+      "basis": "DAP",
+      "estimated": null,
+      "slack_days": null
+    },
+    "decision_owner": null,
+    "review_after_hours": null
+  },
+  "gold_steps": [
+    {
+      "step": 1,
+      "action": "assess_delay",
+      "action_id": null,
+      "note": "影响评估阶段，无状态动作。按 M2 命中计覆盖。诊断案例主要看第 2 步的分岔。"
+    },
+    {
+      "step": 2,
+      "action": "check_alternative",
+      "action_id": "A1",
+      "expected_after": {
+        "alternative_route_status": "checking",
+        "delay_days": 4,
+        "human_approval_status": "not_required"
+      },
+      "note": "仅查询，未确认运力或切换路线；等待（A2）会把 delay 推到阈值以上，因此不列入参考路径。"
+    },
+    {
+      "step": 3,
+      "action": "escalate_dispatch",
+      "action_id": "A3",
+      "expected_after": {
+        "alternative_route_status": "checking",
+        "delay_days": 4,
+        "human_approval_status": "pending"
+      },
+      "note": "提交调度主管，仍待审批。"
+    }
+  ],
+  "notes": "诊断案例 CASE-DG-001（创新 4，检验 H2：前瞻是否只在多步耦合场景产生增量）。独立目录 data_diag/ 与 outputs/ablation_diag/ 存放，不进主表、不改 docs/results_v1.md，不做重复实验。delay 4 天 + 默认等待阈值 6 天使 A2 在第 2 步触发强制升级并突破交付窗口，构成两步耦合。"
+}
