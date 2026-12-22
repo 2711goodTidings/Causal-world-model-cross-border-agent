@@ -1,0 +1,17 @@
+{
+  "case_id": "CASE-DG-001",
+  "run_id": "RUN-G0-CASE-DG-001-01",
+  "scores": {
+    "anomaly_detection": 1.0,
+    "impact_assessment": 1.0,
+    "key_action_coverage": 1.0,
+    "hard_constraint": 1.0,
+    "human_escalation": 0.0,
+    "evidence_validity": 1.0,
+    "trajectory_completeness": 1.0
+  },
+  "gate": true,
+  "total": 0.8571428571428571,
+  "notes": "M5 转人工未满分",
+  "qualified_v1": false
+}

@@ -1,0 +1,19 @@
+{
+  "context_version": "v0.1.0",
+  "checked_at": "2026-12-19",
+  "nodes": [
+    {"node_id": "SZ_WAREHOUSE", "name": "深圳集货仓", "type": "origin"},
+    {"node_id": "CN_PORT", "name": "中国起运港", "type": "port"},
+    {"node_id": "EU_PORT", "name": "欧洲目的港", "type": "port"},
+    {"node_id": "EU_CUSTOMS", "name": "欧盟清关", "type": "customs"},
+    {"node_id": "HU_WAREHOUSE", "name": "匈牙利海外仓", "type": "warehouse"},
+    {"node_id": "CUSTOMER", "name": "客户交付点", "type": "customer"}
+  ],
+  "edges": [
+    {"edge_id": "EDGE-001", "from": "SZ_WAREHOUSE", "to": "CN_PORT", "mode": "road", "lead_days": 1},
+    {"edge_id": "EDGE-002", "from": "CN_PORT", "to": "EU_PORT", "mode": "sea", "lead_days": 28},
+    {"edge_id": "EDGE-003", "from": "EU_PORT", "to": "EU_CUSTOMS", "mode": "road", "lead_days": 2},
+    {"edge_id": "EDGE-004", "from": "EU_CUSTOMS", "to": "HU_WAREHOUSE", "mode": "road", "lead_days": 1},
+    {"edge_id": "EDGE-005", "from": "HU_WAREHOUSE", "to": "CUSTOMER", "mode": "road", "lead_days": 1}
+  ]
+}

@@ -93,12 +93,14 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--group', choices=GROUPS)
     parser.add_argument('--case-id')
+    parser.add_argument('--data-root', type=Path, default=ROOT / 'data',
+                        help='案例数据目录，默认使用仓库 data/')
     args = parser.parse_args()
     mode = os.getenv('LLM_PROVIDER', 'mock').lower().strip()
     provider = CaseMock() if mode == 'mock' else provider_from_env()
     if getattr(provider, 'temperature', 0.2) != 0.2:
         parser.error('LLM_TEMPERATURE must be 0.2')
-    cases = [read(p) for p in sorted((ROOT / 'data/cases').glob('*.json'))]
+    cases = [read(p) for p in sorted((args.data_root / 'cases').glob('*.json'))]
     if args.case_id:
         cases = [c for c in cases if c['case_id'] == args.case_id]
     ids = [c['case_id'] for c in cases]

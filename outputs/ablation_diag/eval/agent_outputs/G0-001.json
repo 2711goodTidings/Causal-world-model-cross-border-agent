@@ -1,0 +1,76 @@
+{
+  "case_id": "CASE-DG-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-005"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "先核查替代港口/替代路线容量，再提交调度主管决策",
+      "preconditions": [
+        "确认替代港口可接收危险品货物",
+        "核实替代路线对交付窗口的影响"
+      ],
+      "expected_effect": "避免延误扩大至6天，保留在交付窗口内安排的可能",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续在EU_PORT等待拥堵缓解",
+      "preconditions": [
+        "港口拥堵可在4天内缓解"
+      ],
+      "expected_effect": "延误可能推至6天并触发强制升级，存在超出交付窗口风险",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "立即提交调度主管并同步启动危险品放行人工签核",
+      "preconditions": [
+        "调度主管可即时响应",
+        "危险品放行签核人可用"
+      ],
+      "expected_effect": "满足危险品人工签核要求，但未先核查替代路线可能错失窗口安排机会",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "调度主管",
+    "reason": "危险品放行需人工签核，且客户交付期限临近，需主管确认替代路线方案"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "vessel_dg_declaration_deadline"
+  ],
+  "context_version": "0.1.0"
+}

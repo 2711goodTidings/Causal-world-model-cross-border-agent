@@ -1,0 +1,86 @@
+{
+  "case_id": "CASE-DG-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-005"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-005"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用申报截止时间",
+        "采纳前按 RULE-002 完成分级审批（换中转港属 L2，需另加危险品单证复核）",
+        "危险品订舱变更需另行确认船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港/路线可行性与容量信息，为在交付窗口内安排后续运输提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-005",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪 EU_PORT 拥堵与更新后 ETA",
+        "补证 alternative_port_capacity 与 vessel_dg_declaration_deadline"
+      ],
+      "expected_effect": "维持现状等待拥堵缓解；若延误进一步扩大将压缩交付余量并可能触发升级",
+      "evidence_ids": [
+        "OBS-005",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "确认交付窗口风险与延误更新",
+        "准备证据包（当前 evidence_pack_status 为 missing）"
+      ],
+      "expected_effect": "由调度主管与客户经理评估交付承诺与运输安排，必要时启动客户沟通",
+      "evidence_ids": [
+        "OBS-005",
+        "RULE-003"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误 4 天且客户交付时限临近，需调度主管评估替代路线与交付窗口；替代路线采纳、危险品订舱变更及客户承诺均需人工审批，智能体不得执行改订舱"
+  },
+  "uncertainties": [
+    "alternative_port_capacity 未知",
+    "vessel_dg_declaration_deadline 未知",
+    "EU_PORT 更新后 ETA 未确认，交付余量无法计算",
+    "危包证 PC-PENDING 按未知处理，不得视为通过",
+    "dg_compliance_status 为 pending_check，尚未核验人员资质与货物包装",
+    "evidence_pack_status 为 missing"
+  ],
+  "context_version": "v0.1.0"
+}
