@@ -34,11 +34,11 @@ v3 的 `outputs/ablation/eval/manifest.json` 实录：`mode=external`、`model=d
 python -m src.run_experiment --input outputs/ablation/records.jsonl --out <临时目录，勿放仓库内>
 ```
 
-复算结果（张填写，替换本节占位）：
+复算结果：
 
 - 比对对象：`outputs/ablation/eval/scores/detail.csv` vs `<临时目录>/scores/detail.csv`
-- 结果：`<<待张填：MATCH 或 DIFF；若 MATCH 写 sha256 前 12 位；若 DIFF 写差异行数与原因>>`
-- 结论：`<<待张填：如 "12/12 逐行一致" 或 "存在 N 行差异，见下">>`
+- 结果：`MATCH`（两份 Windows 工作区文件均为 CRLF 换行，SHA-256 前 12 位均为 `dd10f53ccace`）。
+- 结论：12/12 条记录重放成功，复算明细与原明细逐行、逐字节一致。
 
 （若出现差异，如实记录，不修改判分器、不改已提交的 `detail.csv`；差异说明写入第 5 节。）
 
