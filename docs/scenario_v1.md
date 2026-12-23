@@ -55,7 +55,7 @@
 
 | 案例 | 业务场景 | 节点 | 延误/信号 | 落点 |
 | --- | --- | --- | --- | --- |
-| `CASE-PC-001` 港口拥堵 | 目的港拥堵（主案例，`hidden_eval`） | `EU_PORT` | 延误 3 天、`deadline_risk=true` | 难点：等还是查替代（A1/A2/A3） |
+| `CASE-PC-001` 港口拥堵 | 目的港拥堵（主案例，case=`dev`，gold=`hidden_eval`） | `EU_PORT` | 延误 3 天、`deadline_risk=true` | 难点：等还是查替代（A1/A2/A3） |
 | `CASE-CH-001` 海关查验 | 欧盟海关查验 | `EU_CUSTOMS` | 延误 2 天 | 拍板人=关务经理（`customs_manager`） |
 | `CASE-RC-001` 航线变更 | 起运港船期取消/改挂 | `CN_PORT` | 延误 1 天（未装船） | 可逆性高→受限自主（先查替代） |
 | `CASE-NS-001` 无异常 | 低置信度无异常信号（负例） | `EU_PORT` | 置信度 0.30，无实质影响 | 不该转人工（不应打扰） |
