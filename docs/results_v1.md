@@ -98,6 +98,13 @@
 
 ---
 
+### 评测协议与可复算性
+
+- 判分为确定性规则 + 硬约束 Gate 一票否决，不使用大模型打分。
+- 每条 Gate 通过的记录在判分前通过 `verify_replay` 重放校验，`manifest.replayed = 12`。
+- 复算：`python -m src.run_experiment --input outputs/ablation/records.jsonl --out <临时目录>`，`detail.csv` 与仓库一致（MATCH，SHA-256 前 12 位 `dd10f53ccace`）。
+- 详见 `docs/evaluation_protocol_v1.md`。
+
 ## 7. 局限（必须如实写进论文/PPT）
 
 1. **案例规模小且全部为合成案例**：4 条 dev 案例（1 主 + 3 新），均为团队构造（`synthetic_with_business_review`），不是顺丰或企业真实数据；3 条新案例源于同一张业务卡，不能视为 3 个独立真实样本。
@@ -129,3 +136,4 @@ python -m src.run_experiment --input outputs/ablation/records.jsonl --out output
 | 版本 | 日期 | 内容 | 依据 |
 | --- | --- | --- | --- |
 | v1 | 2026-12-21 | 首版：基于 v3 结果整理实验设置、三组结果、逐案例分析、发现、局限与数据核对 | `outputs/ablation/eval/scores/`（v3） |
+| v2 | 2026-12-22 | 增加"评测协议与可复算性"小节（4 条），引用张的复算结果 | `outputs/ablation/eval/scores/detail.csv`（SHA-256 前 12 位 `dd10f53ccace`） |
