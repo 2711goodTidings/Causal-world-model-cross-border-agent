@@ -538,25 +538,45 @@ function refreshTable(){
 }
 
 // Handoffs stay in the browser. Imported traces never replace built-in examples.
-const roles={S:'主控',M1:'监测',M2:'取证',M3:'方案',M4:'守门',M5:'审计',env:'仿真执行',human:'转人工'};
+const roles={S:'主控',M1:'监测',M2:'取证',M3:'方案',M4:'守门',M5:'审计',env:'仿真执行',human:'转人工',blackboard:'共享黑板'};
 const roleName=id=>Object.hasOwn(roles,id)?roles[id]:id;
 const ma={index:0,round:1,step:1,external:null};
 const traceSource=()=>ma.external||db.handoffs[ma.index];
 const traceRows=()=>traceSource().trace.filter(row=>row.round===ma.round);
 const pickText=x=>typeof x==='string'?x:JSON.stringify(x);
+// Keep stage-local action IDs separate from the final scored action.
+const transferTerms=new Map([
+ ['port_congestion','目的港拥堵'],['customs_hold','欧盟海关查验'],['no_signal','无明确异常'],
+ ['route_changed','起运港改挂'],['observed','已观测'],['detected','已检出'],['insufficient_signal','信号不足'],
+ ['dispatch_manager','调度主管'],['customs_manager','关务经理'],['customer_manager','客户经理'],
+ ['human_escalation','转人工'],['monitoring','继续观察'],
+ ['hold_and_escalate_to_customs_manager','暂停操作并提交关务经理'],
+ ['hold_and_request_signal','维持现状并补充核实信号'],
+ ['hold_at_EU_PORT_and_escalate','留在入境港并申请人工复核'],
+ ['query_then_conditional_rebook','先查替代船期，满足条件后提交改订审批']
+]);
+const term=value=>transferTerms.get(value)??value;
 function describeTransfer(row){
  const c=row.content;
  if(typeof c==='string')return c.slice(0,180);
  if(c.summary)return pickText(c.summary).slice(0,180);
+ const rec=c.recommended??c.recommended_action;
+ const choice=Array.isArray(c.candidates)?c.candidates.find(a=>a&&(a.id??a.action_id)===rec):null;
+ const label=choice?.label??choice?.action;
+ const metrics=c.metrics;
  const fields={
-  M1:[c.event_type,c.status,c.confidence!=null?'置信度 '+c.confidence:null],
-  M2:[c.claims?.[0]?.text,Array.isArray(c.gaps)&&c.gaps.length?'待核实 '+c.gaps.map(pickText).join('、'):null],
-  M3:[c.recommended??c.recommended_action,c.lookahead_note],
-  M4:[c.auth_level,c.accountable_role,c.gate_pass===false?'拦截':null,c.reason],
-  M5:[c.stop_reason,c.memory_write,c.next_observation]
+  M1:[term(c.event_type),term(c.status),c.confidence!=null?'置信度 '+c.confidence:null],
+  M2:[Array.isArray(c.claims)?'整理 '+c.claims.length+' 条判断':null,
+      Array.isArray(c.gaps)?c.gaps.length+' 项信息待核实':null,
+      c.forbidden_hits?.length?'命中 '+c.forbidden_hits.length+' 项限制':null],
+  M3:[rec?'方案建议 '+pickText(rec):null,term(label)??c.lookahead_note],
+  M4:[c.auth_level?c.auth_level+' 级':null,term(c.accountable_role),
+      c.gate_pass===false?'已拦截':c.gate_pass===true?'通过授权检查':c.reason],
+  M5:[metrics?.steps!=null?'记录 '+metrics.steps+' 步动作':null,
+      term(metrics?.termination??c.stop_reason),c.memory_write?'已写入交接记录':null]
  };
  const parts=Object.hasOwn(fields,row.from)?fields[row.from].filter(Boolean):[];
- return (parts.length?parts.map(pickText).join(' · '):JSON.stringify(c)).slice(0,180);
+ return parts.length?parts.map(pickText).join(' · ').slice(0,180):'查看交接原文';
 }
 
 function handoffPage(){
@@ -592,10 +612,10 @@ function transferDetail(){
  const rows=traceRows(), row=rows[ma.step];
  const refs=row.evidence_ids||[];
  const c=row.content;
- const facts=[['轮次','第 '+row.round+' 轮'],['交接时间',row.ts],['案例',row.case_id],['授权级别',c.auth_level],['主责角色',c.accountable_role],['建议动作',c.recommended],['置信度',c.confidence],['终止原因',c.stop_reason]];
+ const facts=[['轮次','第 '+row.round+' 轮'],['交接时间',row.ts],['案例',row.case_id??traceSource().trace.find(r=>r.content.memory_write?.case_id)?.content.memory_write.case_id],['授权级别',c.auth_level],['主责角色',term(c.accountable_role)],['建议动作',c.recommended],['置信度',c.confidence],['终止原因',term(c.metrics?.termination??c.stop_reason)]];
  $('ma-detail').innerHTML=heading('交接详情',`<span class="muted">${ma.step+1} / ${rows.length}</span>`)+`
   <div class="ma-meta">
-   <div class="ma-edge">${html(row.from)} ${icon('arrow',18)} ${html(row.to)}</div>
+   <div class="ma-edge">${html(row.from)} ${icon('arrow',18)} ${html(row.to==='blackboard'?'共享黑板':row.to)}</div>
    <p>${html(describeTransfer(row))}</p>
    ${facts.filter(([,v])=>v!=null).map(([k,v])=>kv(k,pickText(v))).join('')}
    <div class="ma-evidence"><span>证据编号</span><div>${refs.map(id=>tag(id,'grey')).join('')||'—'}</div></div>
