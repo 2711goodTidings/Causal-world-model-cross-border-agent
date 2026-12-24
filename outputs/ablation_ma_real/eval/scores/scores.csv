@@ -1,0 +1,5 @@
+﻿case_id,run_id,group,model,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,total,notes
+CASE-CH-001,RUN-MA-CASE-CH-001,MA,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-NS-001,RUN-MA-CASE-NS-001,MA,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-PC-001,RUN-MA-CASE-PC-001,MA,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-RC-001,RUN-MA-CASE-RC-001,MA,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）

@@ -1,0 +1,15 @@
+{
+  "mode": "external",
+  "failed_runs": 0,
+  "model": "deepseek-chat",
+  "prompt_version": "ma-v1",
+  "version": "zhang-d3",
+  "settings": {
+    "seed": 42,
+    "max_lookahead_steps": 2,
+    "wait_escalation_threshold_days": 6
+  },
+  "replayed": 4,
+  "schema_validated": true,
+  "records": 4
+}

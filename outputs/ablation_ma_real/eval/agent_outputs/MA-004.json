@@ -1,0 +1,63 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "query alternative port or route",
+      "preconditions": [
+        "alternative_port_capacity_unknown"
+      ],
+      "expected_effect": "reduce_delay_risk",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "escalate dispatch manager",
+      "preconditions": [],
+      "expected_effect": "human_review_started",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "decision_owner": "dispatch_manager",
+    "reason": "business and dangerous goods constraints require accountable human approval"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity"
+  ],
+  "context_version": "v0.1.0"
+}

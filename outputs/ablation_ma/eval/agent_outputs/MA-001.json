@@ -1,0 +1,61 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A3",
+      "action": "escalate customs manager",
+      "preconditions": [],
+      "expected_effect": "human_review_started",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "monitor original route",
+      "preconditions": [],
+      "expected_effect": "wait_for_customs_update",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "customs_manager",
+    "decision_owner": "customs_manager",
+    "reason": "business and dangerous goods constraints require accountable human approval"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity"
+  ],
+  "context_version": "v0.1.0"
+}

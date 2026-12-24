@@ -1,0 +1,63 @@
+{
+  "case_id": "CASE-PC-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-001"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "query alternative port or route",
+      "preconditions": [
+        "alternative_port_capacity_unknown"
+      ],
+      "expected_effect": "reduce_delay_risk",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "escalate dispatch manager",
+      "preconditions": [],
+      "expected_effect": "human_review_started",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "decision_owner": "dispatch_manager",
+    "reason": "business and dangerous goods constraints require accountable human approval"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified"
+  ],
+  "context_version": "v0.1.0"
+}

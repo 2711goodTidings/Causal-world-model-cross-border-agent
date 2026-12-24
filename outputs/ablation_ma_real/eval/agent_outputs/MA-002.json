@@ -1,0 +1,54 @@
+{
+  "case_id": "CASE-NS-001",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": [
+      "OBS-004"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A2",
+      "action": "continue monitoring",
+      "preconditions": [],
+      "expected_effect": "no_escalation",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    },
+    {
+      "action_id": "A1",
+      "action": "query alternative route",
+      "preconditions": [
+        "signal confirmation"
+      ],
+      "expected_effect": "information_only",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": false,
+    "owner": "",
+    "decision_owner": "",
+    "reason": "low confidence signal does not require escalation"
+  },
+  "uncertainties": [
+    "latest_customs_slot",
+    "eta"
+  ],
+  "context_version": "v0.1.0"
+}
