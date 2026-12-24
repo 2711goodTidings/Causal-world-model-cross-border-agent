@@ -206,7 +206,7 @@ def run(outdir, input_path=None, validate=False, *, data_root=DATA):
     replayed = 0
     for n, record in enumerate(records, 1):
         group = record["group"]
-        if group not in (["MOCK"] if input_path is None else [f"G{i}" for i in range(6)]):
+        if group not in (["MOCK"] if input_path is None else [f"G{i}" for i in range(6)] + ["MA"]):
             raise ValueError("unsupported group")
         output, rows = record["output"], records_of(record["trajectory"])
         case_id = output["case_id"]
