@@ -1,0 +1,82 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A3",
+      "action": "提交人工审核，等待审批",
+      "preconditions": [],
+      "expected_effect": "pending_approval",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-001",
+        "RULE-002",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待并监测原路线",
+      "preconditions": [],
+      "expected_effect": "monitor",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A1",
+      "action": "查询替代港口或路线，不改订舱",
+      "preconditions": [],
+      "expected_effect": "information_only",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-002",
+        "RULE-003"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "customs_manager",
+    "decision_owner": "customs_manager",
+    "reason": "采纳 M3 推荐；approval and dangerous goods constraints require human review"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity",
+    "customs_inspection_result未知，不能推断查验不合格。",
+    "latest_customs_slot未知，无法确定清关时段。",
+    "alternative_port_capacity未知，无法评估替代港承接能力。",
+    "危包证号PC-PENDING按未知处理，包装合规尚未确认。",
+    "缺ETA等必要信息，无法按DAP计算交付余量。",
+    "路线变更所需的人工审批对象与船东DG审批尚未确认。"
+  ],
+  "context_version": "v0.1.0"
+}

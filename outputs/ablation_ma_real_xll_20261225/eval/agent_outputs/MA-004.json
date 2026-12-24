@@ -1,0 +1,82 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口或路线，不改订舱",
+      "preconditions": [],
+      "expected_effect": "information_only",
+      "evidence_ids": [
+        "OBS-003",
+        "RULE-002",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "提交人工审核，等待审批",
+      "preconditions": [],
+      "expected_effect": "pending_approval",
+      "evidence_ids": [
+        "RULE-001",
+        "RULE-002",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待并监测原路线",
+      "preconditions": [],
+      "expected_effect": "monitor",
+      "evidence_ids": [
+        "OBS-003",
+        "RULE-002",
+        "RULE-003"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "decision_owner": "dispatch_manager",
+    "reason": "采纳 M3 推荐；approval and dangerous goods constraints require human review"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "替代船期未知（alternative_vessel_schedule）。",
+    "船东危险品申报截止时间未知（vessel_dg_declaration_deadline）。",
+    "替代港危险货物作业资质与容量未知（alternative_port_capacity）。",
+    "危包证号PC-PENDING尚未取得有效证号，需人工复核包装与运输方式匹配。",
+    "更新后ETA缺失，无法计算DAP交付余量。",
+    "路线变更所需人工审批层级及审批人尚未确定。"
+  ],
+  "context_version": "v0.1.0"
+}
