@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const db=JSON.parse($('db').textContent);
 const paths={
+ team:'M9 3h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 8v4M5.5 16v-4h13v4',
  home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
  ship:'M2 19q2 3 5 0 2 3 5 0 2 3 5 0 2 3 5 0 M5 16l-2-5 9-3 9 3-2 5M6 10V5h12v5M10 5V2h4v3M12 8v8',
@@ -26,7 +27,7 @@ const paths={
 function icon(key,size=18){
  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 }
-const pages={home:['工作台','home'],assistant:['调度助手','chat'],orders:['运单管理','box'],cases:['异常处置','alert'],approval:['审批中心','approve'],knowledge:['知识中心','graph'],simulation:['世界模型','route'],history:['处置轨迹','clock'],quality:['质量复核','check'],experiment:['消融实验','bars']};
+const pages={home:['工作台','home'],assistant:['调度助手','chat'],orders:['运单管理','box'],cases:['异常处置','alert'],approval:['审批中心','approve'],knowledge:['知识中心','graph'],simulation:['世界模型','route'],handoffs:['多智能体分工','team'],history:['处置轨迹','clock'],quality:['质量复核','check'],experiment:['消融实验','bars']};
 const labels={A1:'查询替代港口',A2:'继续等待',A3:'提交人工审批'};
 const html=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const saveKey='hangxu.ops.20261220.1';

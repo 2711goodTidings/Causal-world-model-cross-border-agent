@@ -301,7 +301,7 @@ async function readSummary(file){
   const keys=first.split(',');
   const rows=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[keys[i],v])));
   const scores=['total','gate_pass_rate',...Object.keys(db.groups[0].result.scores)];
-  if(!rows.length||rows.some(r=>!/^G[0-5]$/.test(r.group)||!['dev','test_public','holdout'].includes(r.split)||!/^[1-9]\d*$/.test(r.runs)||scores.some(k=>!r[k]||!(Number(r[k])>=0&&Number(r[k])<=1))))throw Error();
+  if(!rows.length||rows.some(r=>!/^(G[0-5]|MA)$/.test(r.group)||!['dev','test_public','holdout'].includes(r.split)||!/^[1-9]\d*$/.test(r.runs)||scores.some(k=>!r[k]||!(Number(r[k])>=0&&Number(r[k])<=1))))throw Error();
   imported=rows;render();
  }catch{notify('请选用实验脚本生成的 summary.csv')}
 }
@@ -369,7 +369,7 @@ function render(){
  menu(page);
  const views={home:dashboard,assistant,orders:()=>selected?orderDetail(selected):listPage(page,arg),
   cases:()=>selected?.case?ticket(selected):listPage(page,arg),approval:approvalPage,knowledge:()=>knowledge(o),
-  history:()=>historyPage(o),quality:()=>quality(arg),experiment,simulation:()=>simulation(o)};
+  history:()=>historyPage(o),quality:()=>quality(arg),experiment,handoffs:handoffPage,simulation:()=>simulation(o)};
  $('main').innerHTML=views[page]();
  if($('choice'))$('choice').onchange=e=>go(page+'/'+e.target.value);
  if($('query')){$('query').oninput=refreshTable;$('filter').onchange=refreshTable;refreshTable()}
@@ -377,10 +377,12 @@ function render(){
  if($('keywords')){focusGraph('core');$('keywords').oninput=()=>{lookup();$('knowledgeResults').scrollTop=0};lookup()}
  if($('chat')&&messages.length)requestAnimationFrame(()=>{$('question')?.focus();$('question')?.scrollIntoView({block:'nearest'})});
  if($('chat'))$('chat').onsubmit=e=>{e.preventDefault();respond($('question').value)};
+ if(page==='handoffs')bindHandoffs();
  if($('upload'))$('upload').onchange=e=>readSummary(e.target.files[0]);
  window.scrollTo(0,0);
 }
 const actions={
+ traceImport:()=>$('ma-file').click(),traceExport:exportTrace,
  kgnode:focusGraph,
  kgfind:q=>{$('keywords').value=q;lookup();$('knowledgeResults').scrollTop=0;$('keywords').focus();},
  kgfull:()=>{

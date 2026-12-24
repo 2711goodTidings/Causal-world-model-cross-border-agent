@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" width="1320" height="800" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif"><title id="title">从人工跟单到分工处置</title><desc id="desc">左列是四个现状瓶颈，右列列出监测、取证、方案、授权和审计环节及人工职责。</desc>
+<defs>
+<marker id="red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b72032"/></marker>
+<marker id="grey" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#69717e"/></marker>
+</defs>
+<rect x="0" y="0" width="1320" height="800" rx="0" fill="white" stroke="none"/>
+<rect x="48" y="41" width="6" height="35" rx="3" fill="#b72032" stroke="none"/>
+<text x="70" y="71" fill="#22262c" font-size="35" font-weight="700" text-anchor="start">从人工跟单到分工处置</text>
+<text x="1270" y="67" fill="#505968" font-size="19" font-weight="500" text-anchor="end">中匈锂电池运输    /    中断风险处置     01</text>
+<path d="M48 103H1272" fill="none" stroke="#d6dbe0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="132" width="481" height="60" rx="7" fill="#22262c" stroke="none"/>
+<rect x="598" y="132" width="674" height="60" rx="7" fill="#b72032" stroke="none"/>
+<text x="72" y="171" fill="white" font-size="24" font-weight="700" text-anchor="start">现状  ·  人工跟单</text>
+<text x="622" y="171" fill="white" font-size="24" font-weight="700" text-anchor="start">重构  ·  五个角色协作，按授权交接</text>
+<path d="M94 260V336" fill="none" stroke="#d6dbe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="221" width="48" height="34" rx="6" fill="#f4f6f8" stroke="none"/>
+<text x="94.0" y="245" fill="#505968" font-size="19" font-weight="700" text-anchor="middle">P1</text>
+<text x="137" y="245" fill="#22262c" font-size="24" font-weight="700" text-anchor="start">发现慢</text>
+<text x="137" y="281" fill="#505968" font-size="20" font-weight="400" text-anchor="start">船司邮件、代理电话和船期公告分散。</text>
+<text x="137" y="311" fill="#505968" font-size="20" font-weight="400" text-anchor="start">调度逐项查找，容易错过变化。</text>
+<path d="M94 386V462" fill="none" stroke="#d6dbe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="347" width="48" height="34" rx="6" fill="#f4f6f8" stroke="none"/>
+<text x="94.0" y="371" fill="#505968" font-size="19" font-weight="700" text-anchor="middle">P2</text>
+<text x="137" y="371" fill="#22262c" font-size="24" font-weight="700" text-anchor="start">判断标准不一</text>
+<text x="137" y="407" fill="#505968" font-size="20" font-weight="400" text-anchor="start">调度靠经验估算延误，再翻查合同。</text>
+<text x="137" y="437" fill="#505968" font-size="20" font-weight="400" text-anchor="start">交期风险与证据缺口难以同时核实。</text>
+<path d="M94 512V588" fill="none" stroke="#d6dbe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="473" width="48" height="34" rx="6" fill="#f4f6f8" stroke="none"/>
+<text x="94.0" y="497" fill="#505968" font-size="19" font-weight="700" text-anchor="middle">P3</text>
+<text x="137" y="497" fill="#22262c" font-size="24" font-weight="700" text-anchor="start">审批责任不清</text>
+<text x="137" y="533" fill="#505968" font-size="20" font-weight="400" text-anchor="start">调度、关务和客户经理反复沟通。</text>
+<text x="137" y="563" fill="#505968" font-size="20" font-weight="400" text-anchor="start">谁能查询、谁能改订舱缺少明确边界。</text>
+<rect x="70" y="599" width="48" height="34" rx="6" fill="#f4f6f8" stroke="none"/>
+<text x="94.0" y="623" fill="#505968" font-size="19" font-weight="700" text-anchor="middle">P4</text>
+<text x="137" y="623" fill="#22262c" font-size="24" font-weight="700" text-anchor="start">留痕分散</text>
+<text x="137" y="659" fill="#505968" font-size="20" font-weight="400" text-anchor="start">申请、查验资料和客户回复分开保存。</text>
+<text x="137" y="689" fill="#505968" font-size="20" font-weight="400" text-anchor="start">复盘时难以还原决策依据。</text>
+<path d="M649 262V315" fill="none" stroke="#edb3b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="221" width="54" height="34" rx="6" fill="#fff5f3" stroke="none"/>
+<text x="649.0" y="245" fill="#b72032" font-size="19" font-weight="700" text-anchor="middle">M1</text>
+<text x="696" y="246" fill="#22262c" font-size="23" font-weight="700" text-anchor="start">监测</text>
+<text x="696" y="280" fill="#505968" font-size="21" font-weight="400" text-anchor="start">汇总节点观测，识别事件并报告置信度。</text>
+<path d="M649 359V412" fill="none" stroke="#edb3b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="318" width="54" height="34" rx="6" fill="#fff5f3" stroke="none"/>
+<text x="649.0" y="342" fill="#b72032" font-size="19" font-weight="700" text-anchor="middle">M2</text>
+<text x="696" y="343" fill="#22262c" font-size="23" font-weight="700" text-anchor="start">取证</text>
+<text x="696" y="377" fill="#505968" font-size="21" font-weight="400" text-anchor="start">核对观测与规则，列出缺失资料。</text>
+<path d="M649 456V509" fill="none" stroke="#edb3b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="415" width="54" height="34" rx="6" fill="#fff5f3" stroke="none"/>
+<text x="649.0" y="439" fill="#b72032" font-size="19" font-weight="700" text-anchor="middle">M3</text>
+<text x="696" y="440" fill="#22262c" font-size="23" font-weight="700" text-anchor="start">方案</text>
+<text x="696" y="474" fill="#505968" font-size="21" font-weight="400" text-anchor="start">推演查替代路线、等待、升级三种选择。</text>
+<path d="M649 553V642" fill="none" stroke="#edb3b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="622" y="512" width="54" height="34" rx="6" fill="#fff5f3" stroke="none"/>
+<text x="649.0" y="536" fill="#b72032" font-size="19" font-weight="700" text-anchor="middle">M4</text>
+<text x="696" y="537" fill="#22262c" font-size="23" font-weight="700" text-anchor="start">守门</text>
+<text x="696" y="571" fill="#505968" font-size="21" font-weight="400" text-anchor="start">按权限拦截禁用动作，明确审批责任人。</text>
+<rect x="622" y="647" width="54" height="34" rx="6" fill="#fff5f3" stroke="none"/>
+<text x="649.0" y="671" fill="#b72032" font-size="19" font-weight="700" text-anchor="middle">M5</text>
+<text x="696" y="672" fill="#22262c" font-size="23" font-weight="700" text-anchor="start">审计</text>
+<text x="696" y="706" fill="#505968" font-size="21" font-weight="400" text-anchor="start">重放轨迹，关联证据与责任人，回写结果。</text>
+<path d="M523 265C554 265 564 250 596 250" fill="none" stroke="#69717e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<path d="M523 391C554 391 564 347 596 347" fill="none" stroke="#69717e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<path d="M523 517C554 517 564 530 596 530" fill="none" stroke="#69717e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<path d="M523 643C554 643 564 674 596 674" fill="none" stroke="#69717e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<rect x="697" y="588" width="546" height="40" rx="6" fill="#fff5f3" stroke="none"/>
+<text x="710" y="615" fill="#b72032" font-size="20" font-weight="600" text-anchor="start">人工拍板    D 级须由责任人决定，改订舱须审批。</text>
+<path d="M48 733H1272" fill="none" stroke="#d6dbe0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="776" fill="#505968" font-size="19" font-weight="400" text-anchor="start">流程设计    /    深圳起运港 → 欧盟入境口岸 → 布达佩斯仓库。现状为团队场景假设，实际流程待试点核实。</text>
+</svg>

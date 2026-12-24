@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" width="1320" height="800" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, Arial, sans-serif"><title id="title">一轮处置与再评时序</title><desc id="desc">从监测到取证、方案和守门，授权后执行或转人工，审计结果回写主控。满足条件才开始第二轮。</desc>
+<defs>
+<marker id="red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b72032"/></marker>
+<marker id="grey" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#69717e"/></marker>
+</defs>
+<rect x="0" y="0" width="1320" height="800" rx="0" fill="white" stroke="none"/>
+<rect x="48" y="41" width="6" height="35" rx="3" fill="#b72032" stroke="none"/>
+<text x="70" y="71" fill="#22262c" font-size="35" font-weight="700" text-anchor="start">一轮处置与再评时序</text>
+<text x="1270" y="67" fill="#505968" font-size="19" font-weight="500" text-anchor="end">中匈锂电池运输    /    中断风险处置     03</text>
+<path d="M48 103H1272" fill="none" stroke="#d6dbe0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="41" y="136" width="140" height="54" rx="7" fill="#22262c" stroke="none"/>
+<text x="111" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">S  主控</text>
+<path d="M111 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="212" y="136" width="140" height="54" rx="7" fill="#22262c" stroke="none"/>
+<text x="282" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">M1  监测</text>
+<path d="M282 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="383" y="136" width="140" height="54" rx="7" fill="#22262c" stroke="none"/>
+<text x="453" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">M2  取证</text>
+<path d="M453 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="554" y="136" width="140" height="54" rx="7" fill="#22262c" stroke="none"/>
+<text x="624" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">M3  方案</text>
+<path d="M624 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="725" y="136" width="140" height="54" rx="7" fill="#22262c" stroke="none"/>
+<text x="795" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">M4  守门</text>
+<path d="M795 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="926" y="136" width="140" height="54" rx="7" fill="#b72032" stroke="none"/>
+<text x="996" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">执行 / 人工</text>
+<path d="M996 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="1127" y="136" width="140" height="54" rx="7" fill="#22262c" stroke="none"/>
+<text x="1197" y="171" fill="white" font-size="21" font-weight="600" text-anchor="middle">M5  审计</text>
+<path d="M1197 192V644" fill="none" stroke="#b7bec6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<rect x="106" y="233" width="10" height="34" rx="3" fill="#69717e" stroke="none"/>
+<path d="M117 250H276" fill="none" stroke="#69717e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<text x="196.5" y="237" fill="#22262c" font-size="19" font-weight="600" text-anchor="middle">调度任务</text>
+<rect x="277" y="291" width="10" height="34" rx="3" fill="#69717e" stroke="none"/>
+<path d="M288 308H447" fill="none" stroke="#69717e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<text x="367.5" y="295" fill="#22262c" font-size="19" font-weight="600" text-anchor="middle">事件与置信度</text>
+<rect x="448" y="349" width="10" height="34" rx="3" fill="#69717e" stroke="none"/>
+<path d="M459 366H618" fill="none" stroke="#69717e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<text x="538.5" y="353" fill="#22262c" font-size="19" font-weight="600" text-anchor="middle">证据及缺口</text>
+<rect x="619" y="407" width="10" height="34" rx="3" fill="#69717e" stroke="none"/>
+<path d="M630 424H789" fill="none" stroke="#69717e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)"/>
+<text x="709.5" y="411" fill="#22262c" font-size="19" font-weight="600" text-anchor="middle">候选与建议</text>
+<rect x="790" y="465" width="10" height="34" rx="3" fill="#b72032" stroke="none"/>
+<path d="M801 482H990" fill="none" stroke="#b72032" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="895.5" y="469" fill="#22262c" font-size="19" font-weight="600" text-anchor="middle">授权与限制</text>
+<rect x="991" y="523" width="10" height="34" rx="3" fill="#b72032" stroke="none"/>
+<path d="M1002 540H1191" fill="none" stroke="#b72032" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="1096.5" y="527" fill="#22262c" font-size="19" font-weight="600" text-anchor="middle">处置回执</text>
+<rect x="864" y="224" width="388" height="139" rx="9" fill="#fff5f3" stroke="none"/>
+<text x="887" y="261" fill="#b72032" font-size="22" font-weight="700" text-anchor="start">M4 授权分流</text>
+<text x="887" y="299" fill="#22262c" font-size="19" font-weight="400" text-anchor="start">可执行    仅仿真授权范围内的动作</text>
+<text x="887" y="333" fill="#22262c" font-size="19" font-weight="400" text-anchor="start">须审批    移交责任人，暂停处置</text>
+<rect x="148" y="453" width="422" height="82" rx="8" fill="#f4f6f8" stroke="none"/>
+<text x="169" y="487" fill="#22262c" font-size="21" font-weight="600" text-anchor="start">M5 复核决策与证据</text>
+<text x="169" y="518" fill="#505968" font-size="19" font-weight="400" text-anchor="start">逐步重放轨迹，记录指标与下一次观测。</text>
+<path d="M1197 552V620H117" fill="none" stroke="#b72032" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<rect x="454" y="567" width="411" height="43" rx="6" fill="white" stroke="none"/>
+<text x="660" y="597" fill="#b72032" font-size="20" font-weight="600" text-anchor="middle">回写审计结果、下一次观测与终止原因</text>
+<path d="M111 628V684H282V651" fill="none" stroke="#69717e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#grey)" stroke-dasharray="8 7"/>
+<text x="307" y="684" fill="#22262c" font-size="20" font-weight="600" text-anchor="start">有新观测且允许继续    →    M1 启动第 2 轮</text>
+<text x="1249" y="684" fill="#b72032" font-size="20" font-weight="600" text-anchor="end">转人工、无新观测或轮次用尽    →    结束</text>
+<path d="M48 733H1272" fill="none" stroke="#d6dbe0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="776" fill="#505968" font-size="19" font-weight="400" text-anchor="start">时序设计    /    时间自上而下。实线为本轮消息，虚线回路表示条件触发的再评。一次两步前瞻不等于执行两轮。</text>
+</svg>

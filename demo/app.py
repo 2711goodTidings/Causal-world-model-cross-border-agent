@@ -15,7 +15,7 @@ from src.evaluator import LABELS, score_case
 from src.run_experiment import draft
 from src.rollout import rollout
 from src.trajectory import step_evidence
-from src.run_experiment import DATA, MAIN, config, load_context, mock_run, read
+from src.run_experiment import DATA, MAIN, config, load_context, mock_run, read, verify_replay
 from src.world_model import WorldModel
 from src.d2_report import NEGATIVES, alternatives, demo_case
 
@@ -124,6 +124,77 @@ def demo_rules(context):
     return list(items.values())
 
 
+def mock_handoffs(settings):
+    """Project the four synthetic cases into offline handoffs, separate from MA runs."""
+    profiles = {
+        # Event label, authorization, business owner, proposed action, evidence gap
+        "port_congestion": ("目的港拥堵", "D", "dispatch_manager", "A3", "到港时间和替代港运力待核实。"),
+        "customs_hold": ("欧盟海关查验", "D", "customs_manager", "A3", "查验结果与下一清关时段尚未确认。"),
+        "route_changed": ("起运港改挂", "C", "dispatch_manager", "A1", "需核对替代船期与危险品申报截止时间。"),
+        "no_signal": ("低置信信号", "A", None, "A2", "现有观测不足以确认异常，保留后续核验。"),
+    }
+    owners = {"dispatch_manager": "调度主管", "customs_manager": "关务经理"}
+    cases = [read(path) for path in sorted((DATA / "cases").glob("*.json"))]
+    samples = []
+    for case in cases:
+        obs = case["observations"][0]
+        kind = obs["type"]
+        if kind not in profiles:
+            continue
+        title, level, owner, action, gap = profiles[kind]
+        env = WorldModel(case, wait_threshold=settings["wait_escalation_threshold_days"])
+        initial = env.reset()
+        options = rollout(env, depth=2)
+        waiting = next(row for row in options if row["action_id"] == "A2")
+        previews = [{"sequence": row["sequence"], "delay_days": row["state"]["delay_days"]}
+                    for row in options]
+        signal = f"预计延误 {initial['delay_days']} 天" if owner else "继续观察"
+        if level == "D":
+            plan = f"若连续等待两次，预计延误达 {waiting['state']['delay_days']} 天，建议转人工。"
+            reason = f"由{owners[owner]}决定后续处置，暂停自动操作。"
+            stop = "待人工决策"
+        elif level == "C":
+            plan = "先查替代路线，保留原订舱。"
+            reason = "允许查询，改订舱前须交调度主管确认。"
+            stop = "待查询回执"
+        else:
+            plan = "沿用原路线，等待下一次有效观测。"
+            reason = "允许自动观察，无需转人工。"
+            stop = "无新观测"
+        obs_ids = [obs["obs_id"]]
+        refs = obs_ids + (["RULE-003"] if kind == "port_congestion" else
+                          ["RULE-002"] if kind == "route_changed" else [])
+        allowed = env.available_actions()
+        blocked = [] if action in allowed else [action]
+        if blocked:
+            raise ValueError(f"Mock action {action} is unavailable for {case['case_id']}")
+        env.step(action, evidence_ids=refs)
+        trace_id = "MOCK-" + case["case_id"]
+        rows = env.export_trajectory(trace_id)["records"]
+        verify_replay(case, rows, settings)
+        trace = []
+
+        def handoff(sender, target, summary, evidence, **content):
+            # T0 is a logical observation time. No fabricated model or API timestamps.
+            trace.append({"case_id": case["case_id"], "round": 1, "from": sender, "to": target,
+                          "ts": f"T{len(trace)}", "content": {"summary": summary, **content},
+                          "evidence_ids": evidence})
+
+        handoff("S", "M1", f"核对{title}，按授权范围分派处置。", obs_ids, max_rounds=2)
+        handoff("M1", "M2", f"{title}，{signal}。", obs_ids, event_type=kind,
+                status="confirmed" if owner else "none", confidence=obs["confidence"])
+        handoff("M2", "M3", gap, refs, gaps=case.get("unknown_fields", []))
+        handoff("M3", "M4", plan, refs, recommended=action, previews=previews)
+        target = "human" if level == "D" else "env"
+        handoff("M4", target, reason, refs, auth_level=level, accountable_role=owner,
+                gate_pass=not blocked, blocked=blocked, reason=reason)
+        handoff(target, "M5", stop, refs, action_id=action, mode="simulation")
+        handoff("M5", "S", f"已重放 {len(rows)} 步，记录本轮结果并回写主控。", refs,
+                verify_replay=True, memory_write=stop, stop_reason=stop)
+        samples.append({"label": title + " · " + case["case_id"], "trace": trace})
+    return sorted(samples, key=lambda sample: sample["trace"][0]["case_id"] != "CASE-PC-001")
+
+
 def build():
     main = demo_case(read(DATA / "cases" / (MAIN + ".json")))
     settings = config()
@@ -143,6 +214,7 @@ def build():
             case["observations"][0].update(obs_id=order["obs"], value=f'estimated_delay_{order["delay"]}_days')
         order["tree"] = scenarios(case, threshold)
     data = {
+        "handoffs": mock_handoffs(settings),
         "orders": shipments, "threshold": threshold, "labels": LABELS,
         "audit": audit_cases(main, settings, context),
         "rules": demo_rules(context), "sources": context["sources"]["sources"],
@@ -159,7 +231,7 @@ def build():
     for tree in data["variants"].values():
         grade_paths(tree, gold, context, data["audit"][0]["output"])
     template = (HERE / "console.html").read_text(encoding="utf-8")
-    for file in ["console.css", "console.js", "workflows.js", "geography.path"]:
+    for file in ["console.css", "console.js", "handoffs.js", "workflows.js", "geography.path"]:
         template = template.replace("##" + file + "##", (HERE / file).read_text(encoding="utf-8"))
     return template.replace("##DATA##", json.dumps(data, ensure_ascii=False).replace("<", r"\u003c"))
 
