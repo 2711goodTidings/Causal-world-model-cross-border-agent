@@ -1,0 +1,16 @@
+Windows / Python 3.14.7 / 683e25c681d65e43
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 1.627s
+
+OK
+PRAR MOCK CASE-PC-001 steps 1 gate True total 1.0
+MOCK CASE-PC-001 MOCK-PC-001 Gate = True total = 1.0000 七项通过（v1）
+结果目录 C:\Users\34484\Desktop\sf\Causal-world-model-cross-border-agent\outputs\zhang_mock
+D2 checks: 9 rule scenarios: 6 {'mode': 'offline_mock', 'runs': 30, 'median': {'setup_ms': 0.045899999999999996, 'lookup_ms': 0.0011, 'preview_ms': 0.4617, 'mock_generation_ms': 0.0752, 'to_draft_ms': 0.5799000000000001, 'total_ms': 0.8001499999999999, 'steps': 2.0, 'human_requests': 1.0}}
+C:\Users\34484\Desktop\sf\Causal-world-model-cross-border-agent\outputs\zhang_mock\demo.html
+A1 checking not_required 3 True
+A2 not_checked not_required 5 False
+A3 not_checked pending 3 True
+PRAR MOCK CASE-PC-001 steps 1 gate True total 1.0
+D2 CHECK PASSED outputs\D2-receipt-20261225-151039-638940.txt

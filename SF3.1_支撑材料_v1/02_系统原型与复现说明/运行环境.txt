@@ -6,7 +6,7 @@ Python：3.14.7
 关键依赖：PyYAML 6.0.3；openai 3.19.2；pydantic 2.13.5；numpy 2.5.4
 基线命令：python d2_check.py
 基线结果：56 项测试通过；D2 CHECK PASSED
-基线回执：outputs/D2-receipt-20261225-110301-327938.txt
+基线回执：outputs/D2-receipt-20261225-151039-638940.txt
 真实模型：DeepSeek deepseek-chat；API Key 仅通过本机环境变量提供
 真实 MA 批次：outputs/ablation_ma_real_xll_20261225/
 真实批次结果：4 案成功，0 案失败，耗时 21.669 秒
