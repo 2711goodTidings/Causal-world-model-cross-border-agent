@@ -1,0 +1,6 @@
+case_id,中文名称,split,当前节点,事件类型,延误天数,关键约束,gold转人工角色,数据性质,是否进入主表,对应证据文件
+CASE-PC-001,港口拥堵,hidden_eval,EU_PORT,port_congestion,3,UN3480；DAP；危险品审批；改港需人工,dispatch_manager,团队合成,是,data/cases/case_port_congestion_001.json;data/evaluator_private/case_port_congestion_001.gold.json
+CASE-CH-001,海关查验,dev,EU_CUSTOMS,customs_hold,2,UN3480；查验结果未知；关务审批,customs_manager,团队合成,是,data/cases/case_customs_hold_001.json;data/evaluator_private/case_customs_hold_001.gold.json
+CASE-RC-001,航线变更,dev,CN_PORT,route_changed,1,UN3480；未装船；新船期和危品截止未知,dispatch_manager,团队合成,是,data/cases/case_route_change_001.json;data/evaluator_private/case_route_change_001.gold.json
+CASE-NS-001,无异常负例,dev,EU_PORT,no_signal,0,低置信度；不得制造延误,null,团队合成,是,data/cases/case_no_signal_001.json;data/evaluator_private/case_no_signal_001.gold.json
+CASE-DG-001,两步耦合诊断案例,diagnostic,EU_PORT,port_congestion,4,A2后注入新观测；只检验前瞻边界,按诊断 gold,团队合成,否,docs/diagnostic_case_v1.md
