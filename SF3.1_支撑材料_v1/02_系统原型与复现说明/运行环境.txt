@@ -1,14 +1,15 @@
 项目：跨境供应链异常处置多智能体原型
 记录日期：2026-12-25
 操作系统：Windows
-Python：3.14.7
-当前仓库提交：ccd1d21（已同步远程 main）
+Python：3.14.7（开发机）；交叉验收另在 Windows / Python 3.10.4 通过同样 56 项检查
 关键依赖：PyYAML 6.0.3；openai 3.19.2；pydantic 2.13.5；numpy 2.5.4
 基线命令：python d2_check.py
 基线结果：56 项测试通过；D2 CHECK PASSED
-基线回执：outputs/D2-receipt-20261225-151039-638940.txt
+基线检查留证：SF3.1_支撑材料_v1/02_系统原型与复现说明/一键检查结果.txt（完整 16 行控制台输出；d2_check.py 运行生成的带时间戳 D2-receipt-*.txt 为本机文件，未推送仓库）
 真实模型：DeepSeek deepseek-chat；API Key 仅通过本机环境变量提供
-真实 MA 批次：outputs/ablation_ma_real_xll_20261225/
-真实批次结果：4 案成功，0 案失败，耗时 21.669 秒
+真实 MA 批次：outputs/ablation_ma_real_xll_20261225/（prompt ma-v3，temperature 0.2）
+真实批次结果：4 案成功，0 案失败，耗时 21.669 秒；Gate 4/4，重放 4/4，总分 1.0000（与 G3 同分）
+模型调用口径：单轮每案 3 个模型角色（M1/M2/M3）+ 2 个规则角色（M4/M5 不计 token）；运行日志未记录 token usage，成本表 token 数为估算假设
+闭环边界：真实模型证据为单轮（转人工/满足停止条件即停）；第二轮为离线合成观测注入接口验证，非真实业务双轮
 数据性质：主案例与诊断案例均为团队合成数据，不是顺丰内部真实数据
 系统边界：未接入丰语、丰知、丰智云或顺丰内部系统

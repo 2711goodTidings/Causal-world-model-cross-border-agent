@@ -6,11 +6,13 @@ Ran 56 tests in 1.627s
 OK
 PRAR MOCK CASE-PC-001 steps 1 gate True total 1.0
 MOCK CASE-PC-001 MOCK-PC-001 Gate = True total = 1.0000 七项通过（v1）
-结果目录 C:\Users\34484\Desktop\sf\Causal-world-model-cross-border-agent\outputs\zhang_mock
+结果目录 <REPO_ROOT>\outputs\zhang_mock
 D2 checks: 9 rule scenarios: 6 {'mode': 'offline_mock', 'runs': 30, 'median': {'setup_ms': 0.045899999999999996, 'lookup_ms': 0.0011, 'preview_ms': 0.4617, 'mock_generation_ms': 0.0752, 'to_draft_ms': 0.5799000000000001, 'total_ms': 0.8001499999999999, 'steps': 2.0, 'human_requests': 1.0}}
-C:\Users\34484\Desktop\sf\Causal-world-model-cross-border-agent\outputs\zhang_mock\demo.html
+<REPO_ROOT>\outputs\zhang_mock\demo.html
 A1 checking not_required 3 True
 A2 not_checked not_required 5 False
 A3 not_checked pending 3 True
 PRAR MOCK CASE-PC-001 steps 1 gate True total 1.0
 D2 CHECK PASSED outputs\D2-receipt-20261225-151039-638940.txt
+
+注：本文件为 d2_check.py 控制台输出原样留证；仅将第 9、11 行的本机绝对路径前缀替换为 <REPO_ROOT>（按交叉验收建议清理个人目录标识），测试数字、耗时与 PASS 结果未做任何改动。末行所示带时间戳的回执 txt 为运行时本机产物，未随仓库分发。
