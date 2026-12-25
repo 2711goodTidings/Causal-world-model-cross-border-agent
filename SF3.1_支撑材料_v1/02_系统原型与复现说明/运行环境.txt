@@ -1,0 +1,14 @@
+项目：跨境供应链异常处置多智能体原型
+记录日期：2026-12-25
+操作系统：Windows
+Python：3.14.7
+当前仓库提交：1e015daebbcb8175119022104977e9bdceb00e22
+关键依赖：PyYAML 6.0.3；openai 3.19.2；pydantic 2.13.5；numpy 2.5.4
+基线命令：python d2_check.py
+基线结果：56 项测试通过；D2 CHECK PASSED
+基线回执：outputs/D2-receipt-20261225-110301-327938.txt
+真实模型：DeepSeek deepseek-chat；API Key 仅通过本机环境变量提供
+真实 MA 批次：outputs/ablation_ma_real_xll_20261225/
+真实批次结果：4 案成功，0 案失败，耗时 21.669 秒
+数据性质：主案例与诊断案例均为团队合成数据，不是顺丰内部真实数据
+系统边界：未接入丰语、丰知、丰智云或顺丰内部系统
