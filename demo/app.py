@@ -195,7 +195,7 @@ def mock_handoffs(settings):
     return sorted(samples, key=lambda sample: sample["trace"][0]["case_id"] != "CASE-PC-001")
 
 
-def build():
+def console_data(*, include_timing=True):
     main = demo_case(read(DATA / "cases" / (MAIN + ".json")))
     settings = config()
     context = load_context()
@@ -225,11 +225,16 @@ def build():
         "day": main["as_of"][:10],
         "contract": main["contract"], "baseline_eta": main["route"]["planned_eta"],
         "matrix": alternatives(main),
-        "timing": read(ROOT / "outputs/zhang_mock/timing.json") if (ROOT / "outputs/zhang_mock/timing.json").exists() else None,
+        "timing": read(ROOT / "outputs/zhang_mock/timing.json") if include_timing and (ROOT / "outputs/zhang_mock/timing.json").exists() else None,
     }
     gold = read(DATA / "evaluator_private" / (MAIN + ".gold.json"))
     for tree in data["variants"].values():
         grade_paths(tree, gold, context, data["audit"][0]["output"])
+    return data
+
+
+def build():
+    data = console_data()
     template = (HERE / "console.html").read_text(encoding="utf-8")
     for file in ["console.css", "console.js", "handoffs.js", "workflows.js", "geography.path"]:
         template = template.replace("##" + file + "##", (HERE / file).read_text(encoding="utf-8"))
@@ -237,6 +242,10 @@ def build():
 
 
 if __name__ == "__main__":
+    if "--support" in sys.argv:
+        from demo.support import build_review
+        build_review(console_data(include_timing=False))
+        raise SystemExit(0)
     page = build()
     if "streamlit" in sys.modules:
         import streamlit as st

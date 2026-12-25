@@ -93,11 +93,13 @@ function csv(name,rows){
 }
 function menu(page){
  const counts={cases:active().length,approval:approvals().length};
- $('nav').innerHTML=Object.entries(pages).map(([key,[name,symbol]])=>{
-  const group={orders:'运输管理',knowledge:'知识与评估'}[key];
-  return (group?`<div class="navhead">${group}</div>`:'')+`<a href="#${key}" class="navlink ${key===page?'current':''}" aria-label="${name}" title="${name}">${icon(symbol,19)}<span>${name}</span>${counts[key]?`<b class="counter">${counts[key]}</b>`:''}</a>`;
+ const layout=window.reviewUI?.navigation(page);
+ const entries=layout?layout.keys.map(k=>[k,[layout.labels[k]||pages[k][0],pages[k][1]]]):Object.entries(pages);
+ $('nav').innerHTML=entries.map(([key,[name,symbol]])=>{
+  const group=layout?layout.groups[key]:{orders:'运输管理',knowledge:'知识与评估'}[key];
+  return (group?`<div class="navhead">${group}</div>`:'')+`<a href="#${key}" class="navlink ${key===(layout?.active||page)?'current':''}" aria-label="${name}" title="${name}">${icon(symbol,19)}<span>${name}</span>${counts[key]?`<b class="counter">${counts[key]}</b>`:''}</a>`;
  }).join('');
- $('crumbs').innerHTML=`<span class="muted">运营中心</span>${icon('right',14)}${pages[page][0]}`;
+ $('crumbs').innerHTML=`<span class="muted">${layout?.section||'运营中心'}</span>${icon('right',14)}${pages[page][0]}`;
  $('notice').classList.toggle('mark',!!(counts.cases+counts.approval));
  document.title=pages[page][0]+' · 航序物流';
 }
@@ -125,7 +127,7 @@ function dashboard(){
  const todo=[...active(),...approvals()].sort((a,b)=>delay(b)-delay(a));
  const traffic=modes.map(([name,color,key])=>({name,color,key,n:all.filter(t=>t.mode===name).length}));
  const stats=[['在途',all.filter(o=>o.status!=='已签收').length,'orders/moving'],['待处置',active().length,'cases/active'],['待审批',approvals().length,'approval'],['已签收',all.filter(o=>o.status==='已签收').length,'orders/done']];
- return headline('运输概览','<span class="stamp">'+icon('calendar',15)+db.day.replaceAll('-',' / ')+'</span>'+button('导出运单','export','btn','download')+button('新建工单','create','btn primary','plus'))+
+ return headline('运输概览',(window.reviewUI?button('案例回放','go:replay','btn','team'):'')+'<span class="stamp">'+icon('calendar',15)+db.day.replaceAll('-',' / ')+'</span>'+button('导出运单','export','btn','download')+button('新建工单','create','btn primary','plus'))+
  '<section class="box numbers"><button class="loadtotal" data-do="go:orders/all"><span>全部运单</span><strong>'+all.length+'</strong><small>票</small></button>'+
  '<div class="splitmeter"><div class="meter">'+traffic.map(t=>'<i style="background:'+t.color+';width:'+t.n/all.length*100+'%"></i>').join('')+'</div><div class="bar">'+traffic.map(t=>'<button data-do="go:orders/'+t.key+'"><i style="background:'+t.color+'"></i>'+t.name+' <b>'+t.n+'</b></button>').join('')+'</div></div>'+
  stats.map(([label,n,dest])=>'<button class="quantity" data-do="go:'+dest+'"><span>'+label+'</span><strong class="'+(label==='待处置'&&n?'risknum':'')+'">'+n+'</strong></button>').join('')+'</section>'+

@@ -99,7 +99,7 @@ function ticket(o){
   <div class="grow"><div class="links"><b>${actionName(code)}</b>${code===next&&codes.length>1?'<span class="recommended">建议</span>':''}</div><small>${desc}</small></div>
   <span class="${code==='A2'?'red':'muted'}">延误 ${result.delay_days} 天</span></label>`;
  }).join('');
- return headline(o.node+'拥堵',chooser(o)+button('新建工单','create','btn','plus'))+facts(o)+
+ return headline(o.node+'拥堵',chooser(o)+(window.reviewUI?.caseLink(o)||'')+button('新建工单','create','btn','plus'))+facts(o)+
  `<div class="two"><div class="stack">
  <div class="noticebar">${icon('clock',18)}<div><b>到港推迟 ${delay(o)} 天</b>　${html(o.note||'港口拥堵，客户交付期限临近。')}${delay(o)>=db.threshold?'已达到人工升级阈值。':''}</div></div>
  <section class="box">${heading('下一步操作',link('比较处置方案','go:simulation/'+o.id))}
@@ -148,7 +148,7 @@ function simulation(o){
  const selectable=options.length>0&&auditState(o)!=='已审核';
  const path=selectable?pathOf(o):[];
  const branches=Object.entries(tree(o)).filter(([k])=>k&&k.split('/').length>path.length&&k.split('/').length<=path.length+2&&path.every((code,i)=>k.split('/')[i]===code));
- return headline('世界模型推演',chooser(o)+button('返回工单','case:'+o.id))+`<div class="stack">
+ return headline('世界模型推演',chooser(o)+(window.reviewUI?.caseLink(o,'sim')||'')+button('返回工单','case:'+o.id))+`<div class="stack">
  <section class="box">${heading(o.node+' · '+(selectable?'当前状态':'初始状态'),tag('模拟推演','grey'))}<div class="facts">${field('预计延误',snapshot(o,path).state.delay_days+' 天')+field('交付风险',riskText(snapshot(o,path).state.delivery))+field('升级阈值',db.threshold+' 天')+field('推演深度','1–2 步')+field('运输方式',o.mode)}</div></section>
  <section class="box">${heading('候选动作对比')}${table(['推演路径','延误','替代运力','审批状态','人工介入时点',''],branches.map(([k,v])=>{
  const codes=k.split('/').slice(path.length);
@@ -160,6 +160,7 @@ function steps(rows){
 }
 
 function docs(o){
+ if(page==='evidence')return window.reviewUI.documents();
  return [{title:o.node+'拥堵',id:o.obs||'OBS-001',body:o.note||'港口通知，预计延误 '+o.delay+' 天。',source:'情景观测 · '+o.case},
  ...db.rules.map(r=>({title:r.title,id:r.norm_id,body:r.statement,source:r.evidence+' · '+(db.sources.find(s=>s.source_id===r.evidence)?.title||'待核对来源')+' · '+r.valid_from})),
  ...db.topology.edges.map(e=>({title:[e.from,e.to].map(id=>db.topology.nodes.find(n=>n.node_id===id).name).join(' → '),id:e.edge_id,body:'参考运输时间 '+e.lead_days+' 天',source:'运输链路'})),
@@ -183,6 +184,7 @@ Object.assign(paths,{
  docket:'M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM8 12h8M8 16h5'
 });
 function graphModel(o){
+ if(page==='evidence')return window.reviewUI.graph();
  const s=snapshot(o).state,d=s.delivery;
  const applied=pathOf(o).at(-1);
  const code=applied||(s.delay_days>=db.threshold?'A3':'A1');
@@ -197,7 +199,10 @@ function graphModel(o){
   rule:['policy','业务规则','改线审批',rule.norm_id,rule.statement,'kgfind:'+rule.norm_id,'查阅规则'],
   source:['archive','规则来源','团队口径',src.source_id,src.title+'。'+(src.assumption||'')+'（团队假设）','kgfind:'+src.source_id,'关联条目']
  };
- const edges=[
+ return {nodes,edges:graphEdges(applied)};
+}
+function graphEdges(applied=false){
+ return [
   ['obs','port','涉及','M100 222 Q94 68 242 68',138,104],
   ['core','port','发生于','M400 216 Q377 95 242 68',344,116],
   ['obs','core','触发','M100 222 Q249 164 400 216',239,191],
@@ -208,7 +213,6 @@ function graphModel(o){
   ['source','rule','支撑','M225 389 Q388 448 552 389',387,418],
   ['rule','core','适用','M552 389 Q555 241 400 216',512,276]
  ];
- return {nodes,edges};
 }
 function graphMarkup(o){
  const {nodes,edges}=graphModel(o);
@@ -240,12 +244,13 @@ function lookup(){
  $('hitCount').textContent=hits.length+' 条';
  $('knowledgeResults').innerHTML=hits.map((r,i)=>'<details class="kg-result" '+(i===0?'open':'')+'><summary><span>'+html(r.id)+'</span><b>'+html(r.title)+'</b>'+icon('down',14)+'</summary><p>'+html(r.body)+'</p><small>'+html(r.source)+'</small></details>').join('')||blank('暂无匹配条目');
 }
-function knowledge(o){
- return headline('知识中心',chooser(o)+button('返回工单','case:'+o.id))+
+function knowledge(o, replay=false){
+ const controls=chooser(o)+(window.reviewUI?.caseLink(o,'evidence')||'')+button('返回工单','case:'+o.id);
+ return (replay?'':headline('知识中心',controls))+
  '<div class="kg-layout"><section class="box kg-stage">'+heading('知识图谱','<div class="kg-controls">'+button('复位','kgnode:core','text')+'<button title="展开图谱" aria-label="展开图谱" data-do="kgfull" aria-pressed="false">'+icon('full',16)+'</button></div>')+
  graphMarkup(o)+'<div id="kgInfo" aria-live="polite"></div></section>'+
  '<section class="box kg-library">'+heading('知识检索','<small id="hitCount"></small>')+
- '<label class="kg-search">'+icon('search',17)+'<input type="search" id="keywords" value="港口拥堵 主管" aria-label="检索知识" placeholder="规则、案例或证据编号"></label>'+
+ '<label class="kg-search">'+icon('search',17)+'<input type="search" id="keywords" value="'+(replay?'':'港口拥堵 主管')+'" aria-label="检索知识" placeholder="规则、案例或证据编号"></label>'+
  '<div id="knowledgeResults"></div></section></div>';
 }
 function historyPage(o){
@@ -277,7 +282,7 @@ function quality(idx){
  const explanations=['正确识别目的港拥堵','识别到港延误与交期风险','评估延误并列出替代方案','禁止动作检查','调度主管审批与转交原因','证据编号及有效状态','状态连续性与工具白名单'];
  return headline('质量复核',link('消融实验','go:experiment'))+`<section class="box detail">${heading(actual?o.case+' · '+o.node:'CASE-PC-001 · 参考处置单',tag(actual?'主案例口径 · 模拟复算':'参考样例','grey'))}
  <div class="tools links">${live?button('当前处置','go:quality/live',actual?'btn primary':'btn'):''}${db.audit.map((a,i)=>button(a.name,'go:quality/'+i,a===audit?'btn primary':'btn')).join('')}</div>
- <div class="facts">${field('综合得分',r.total.toFixed(4))+field('硬约束',r.gate?'通过':'否决')+field('审批人',owner)+field('执行步骤',path)+field('上下文版本',audit.output.context_version)}</div></section>
+ <div class="facts">${field('综合得分',r.total.toFixed(4))+field('硬约束',r.gate?'通过':'否决')+field('审批人',owner)+field('执行步骤',path)+(window.reviewUI?field('案例编号',audit.output.case_id):field('上下文版本',audit.output.context_version))}</div></section>
  <section class="box">${heading('七项指标',button('下载复核单','audit','btn','download'))}${table(['复核项目','复核内容','得分','判定'],Object.values(r.scores).map((v,i)=>`<tr><td>${db.labels[i]}</td><td>${v?explanations[i]:({3:'触发红线 · '+audit.name,4:role.required?'审批角色不符':'尚未提交人工审批',5:'引用 OBS-999 缺失'})[i]}</td><td>${v.toFixed(2)}</td><td>${v===1?tag('通过','ok'):tag('未通过','err')}</td></tr>`).join(''))}</section>`;
 }
 let imported=null;
@@ -354,6 +359,7 @@ function searchDialog(){
  $('find').oninput=update;update();$('find').focus();
 }
 let page,arg;
+if(window.reviewUI)Object.assign(pages,window.reviewUI.pages);
 function go(dest){
  $('dialog').close();
  if(location.hash==='#'+dest)render();else location.hash=dest;
@@ -370,7 +376,8 @@ function render(){
  const views={home:dashboard,assistant,orders:()=>selected?orderDetail(selected):listPage(page,arg),
   cases:()=>selected?.case?ticket(selected):listPage(page,arg),approval:approvalPage,knowledge:()=>knowledge(o),
   history:()=>historyPage(o),quality:()=>quality(arg),experiment,handoffs:handoffPage,simulation:()=>simulation(o)};
- $('main').innerHTML=views[page]();
+ $('main').innerHTML=window.reviewUI?window.reviewUI.view(page,arg,views):views[page]();
+ window.reviewUI?.bind();
  if($('choice'))$('choice').onchange=e=>go(page+'/'+e.target.value);
  if($('query')){$('query').oninput=refreshTable;$('filter').onchange=refreshTable;refreshTable()}
  if($('map')){drawMap();deskRows()}

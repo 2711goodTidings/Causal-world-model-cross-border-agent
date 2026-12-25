@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>航序物流 · 运营工作台</title>
+<style>##console.css##
+##review.css##</style>
+</head>
+<body>
+<aside id="rail">
+<a href="#home" class="brand" aria-label="航序物流首页">
+<b>航序物流</b></a>
+<nav id="nav"></nav>
+<div class="bottom">
+<button data-do="environment" class="env"><span class="dot"></span><span>工作区设置</span><span id="options"></span></button>
+</div>
+</aside>
+<div id="shade" data-do="menu"></div>
+<div id="body">
+<header id="top">
+<button class="icon" data-do="menu" id="menu" aria-label="切换导航"></button>
+<div id="crumbs"></div><span id="mode"></span>
+<div class="grow"></div>
+<button id="search" data-do="search"></button>
+<button class="icon" data-do="notice" id="notice" aria-label="待办提醒"></button>
+<button class="profile" data-do="environment"><span class="avatar">调</span><span>调度员</span><span id="down"></span></button>
+</header>
+<main id="main"></main>
+</div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<template id="coast"><svg><path d="##geography.path##" fill-rule="nonzero"></path></svg></template>
+<script id="db" type="application/json">##DATA##</script>
+<script>##console.js##
+##handoffs.js##
+##review.js##
+##workflows.js##</script>
+</body></html>

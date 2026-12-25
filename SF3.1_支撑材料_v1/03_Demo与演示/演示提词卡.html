@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>港口晚三天，客户会晚几天？ · 演示提词卡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191b1f;color:#f4f3f0;font:16px/1.6 "Microsoft YaHei",sans-serif}main{max-width:920px;margin:auto;padding:clamp(16px,4vw,42px);min-height:100dvh;display:flex;flex-direction:column;gap:22px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{color:#c7cacf;font-size:14px;letter-spacing:.06em}strong{color:#ff888a;font-variant-numeric:tabular-nums}nav{gap:6px}button{cursor:pointer;border:none;border-radius:6px;background:#33363e;color:white;font:inherit;padding:10px 18px}button:disabled{opacity:.45}nav button{flex:1;font-size:14px;padding:6px 0}button[aria-current=true],#next{background:#bb283a}h1{font-size:clamp(19px,3vw,26px);margin:0}aside{border-left:3px solid #ce5360;color:#c6c9d2;background:#23262c;padding:12px 16px;font-size:clamp(15px,1.9vw,18px)}article{font-size:clamp(22px,3.3vw,34px);line-height:1.76;letter-spacing:.02em}footer{margin-top:auto}small{color:#b7bbc5}button:focus-visible{outline:2px solid #fff}
+@media(max-width:520px){main{gap:14px}small{font-size:12px}footer button{padding:10px 13px}aside{padding:9px 12px}}
+</style>
+<main><header><span id="num"></span><strong id="time"></strong></header><nav aria-label="选段"></nav><h1></h1><aside></aside><article aria-live="polite"></article><footer><button id="prev">上一段</button><small>← / →　空格翻页</small><button id="next">下一段</button></footer></main>
+<script>
+const cards=[["00:00–00:20","港口晚三天，客户会晚几天？","从工作台右侧「优先跟进」点「鹿特丹港拥堵」，指向货物、总重和“到港推迟 3 天”。","一批重一点二吨的动力电池，从深圳运往布达佩斯。鹿特丹港突然拥堵，预计到港晚三天。客户打来电话问，收货也会晚三天吗？"],["00:20–00:48","先把交期算清楚","点「查看交期计算」。依次指向原计划到港、预计送达、合同交付日，停两秒后点右上角 ×。","这票货原计划一月八日到港，清关三天，内陆运输两天，原本十三日就能送到。合同约定十五日交付，留了两天余量。现在到港晚三天，预计十六日送达。也就是说，我们要为客户争取的是一天。"],["00:48–01:15","能不能直接改港？","在「待核资料」点「查询规则」。进入知识中心后，点图谱右下方「改线审批」，再点「查阅规则」。指向右侧 RULE-002。","那能不能直接换个港口？打开知识图谱，点一下改线审批。按这条规则，调度可以先查替代港的运力。真要改港，还得核实危险品作业资质、申报时限，另外取得船东审批。"],["01:15–01:55","谁提出方案，谁来把关？","点「返回工单」→「原始案例回放」。依次点 M1、M2、M3，停在 M3 的证据台账，指向 RULE-002。再点 M4、M5，最后指向上方 A1 → A3。","现在看模型运行时留下的记录。M1 确认港口拥堵，M2 整理证据，列出九项待核实信息。M3 比较了三个方案，建议先查替代路线。它引用的，正是刚才那条审批规则。前三个角色由 DeepSeek 做判断。接下来，程序按规则把关。M4 允许先查，M5 则重放并记录了两步动作，先查询，再转人工。"],["01:55–02:18","新消息来了，会重新判断吗？","点顶部「双轮验证」。先指左侧“低置信信号”，再指右侧“收到新观测”。","刚才的两步发生在同一轮。收到新消息后，系统会改主意吗？看这个离线测试。第一轮信号太弱，系统继续观察。测试程序加入一条预计拥堵四天的新消息后，系统重新评估，转交人工。真实模型目前只有单轮记录。"],["02:18–02:53","在同一起点比较两种选择","点「方案前瞻」，确认右上角为「目的港拥堵」。点「重置仿真」→「模拟 A2」，停在顶部的 5 天。再点「重置仿真」→「模拟 A1」→「模拟 A3」，停在“待审批”。","回到鹿特丹这票货。继续等，累计延误从三天增至五天。现在重置，改成先查替代路线。注意，延误仍是三天。查询能补充信息，但不会让船提前到港。再提交审核，系统就停在待审批。这是世界模型按固定规则做的推演，不能当成真实船期预测。"],["02:53–03:33","把决定交给谁？","点「授权与 Gate」，指向“处置单主责”和禁止清单。点「关联工单」。选「查询替代港口」→「确认操作」→「确认提交」。再选「提交人工审批」→「确认操作」→「确认提交」。点左侧「审批中心」，停在“待审批”，不点通过。","谁来决定要不要改港？看这里，处置单主责是调度主管。系统能准备方案，但不能自行改订舱，也不能向客户承诺新的交付日期。现在回到模拟工单，先查替代港口，保留原订舱，再提交人工审批。打开主管的待办，运单号、预计延误和处置路径都在这里，下一步由主管决定。"],["03:33–04:10","如果越权了，评分会怎样？","点左侧「测评与实验」，指向「判分 Gate」和「重放」。点顶部「质量复核」→「越权订舱」，指向“硬约束 否决”和综合得分。最后点「消融实验」，短暂停留。","四个案例的单轮记录都通过了硬约束检查，动作也能重放。如果系统擅自订舱呢？看这个专门构造的反例。七项指标里，其他六项都通过了，但越权订舱触发硬约束，总分直接归零。旁边的消融表用同一份模拟处置单检查流程，不能用它证明哪组更好。"],["04:10–04:30","回到客户的电话","点左侧「模式与边界」，停留至讲解结束。","现在可以回答客户了。按当前计划，预计晚一天送到。我们正在核实替代路线，改港还要等审批。以上使用团队合成案例，未接入顺丰内部系统和真实审批。"]],q=s=>document.querySelector(s);
+let i=0;
+cards.forEach((c,n)=>{const b=document.createElement('button');b.textContent=n+1;b.title=c[1];b.onclick=()=>show(n);q('nav').append(b)});
+function show(n){
+ i=Math.max(0,Math.min(cards.length-1,n));const [time,title,op,words]=cards[i];
+ q('#num').textContent='顺丰杯 3.1　·　'+(i+1)+' / '+cards.length;q('#time').textContent=time;
+ q('h1').textContent=title;q('aside').textContent='操作　'+op;q('article').textContent=words;
+ q('#prev').disabled=i===0;q('#next').textContent=i===cards.length-1?'回到开头':'下一段';
+ document.querySelectorAll('nav button').forEach((b,n)=>b.setAttribute('aria-current',n===i));
+ window.scrollTo(0,0);
+}
+q('#prev').onclick=()=>show(i-1);q('#next').onclick=()=>show((i+1)%cards.length);
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(!e.repeat)show(i+(e.key==='ArrowLeft'?-1:1))}});
+show(0)
+</script></html>
