@@ -2,7 +2,7 @@
 记录日期：2026-12-25
 操作系统：Windows
 Python：3.14.7
-当前仓库提交：1e015daebbcb8175119022104977e9bdceb00e22
+当前仓库提交：ccd1d21（已同步远程 main）
 关键依赖：PyYAML 6.0.3；openai 3.19.2；pydantic 2.13.5；numpy 2.5.4
 基线命令：python d2_check.py
 基线结果：56 项测试通过；D2 CHECK PASSED
