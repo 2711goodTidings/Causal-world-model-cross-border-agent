@@ -74,3 +74,31 @@
  .code{width:34px;height:34px}.role small{margin-left:4px}.lane b{font-size:12px}.node i{width:35px;height:35px;box-shadow:none}.lane:before{top:17px}
 }
 @media(max-width:430px){#crumbs{display:none}#mode{margin-right:auto}.review .pad{padding:12px}.run-stats>div{padding:0 9px}}
+.score-toggle{display:flex;gap:2px;background:#f2f3f5;border-radius:6px;padding:3px}
+.score-toggle button{font-size:13px;padding:6px 14px;color:var(--muted);border-radius:4px}
+.score-toggle [aria-pressed=true]{background:white;color:var(--red);font-weight:600;box-shadow:0 1px 3px #1819251c}
+.review .score-grid :is(th,td){text-align:right;padding-inline:14px;font-variant-numeric:tabular-nums}
+.review .score-grid :is(th,td):first-child{text-align:left;padding-left:20px}
+.review .score-grid td{height:46px}
+.score-grid td b:first-child{display:inline-block;min-width:24px}
+.score-num{font-size:15px}.score-num.loss{color:var(--red)}
+.score-grid tr>:nth-last-child(2){background:#f7f8f9}
+.score-tip{padding:12px 20px;font-size:13px;line-height:1.7;background:#fbfbfc;color:#545962;border-top:1px solid var(--line)}
+.review .score-replays td{height:60px}
+.loop-context,.stop-rule{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:16px 20px;line-height:1.6}
+.loop-context .muted{margin-left:auto;font-size:13px}
+.round-state{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;background:#f6f7f8;padding:16px 18px;border-radius:5px;font-variant-numeric:tabular-nums}
+.round-state b{display:block;font-size:21px;margin-top:6px}
+.round-grid>.box:last-child .round-state b{color:var(--red)}
+.round-grid .box>.pad{height:auto;gap:0}
+.round-grid .stage{padding-block:12px}
+.round-grid .stage p{font-size:13px;line-height:1.55}
+.round-grid .row{margin-top:18px}
+.stop-rule b{white-space:nowrap}
+@media(max-width:780px){
+ .loop-context .muted{width:100%;margin-left:0}
+ .round-state{padding:12px;gap:6px}.round-state b{font-size:16px}
+ .score-toggle button{padding:6px 9px}
+ .score-grid tr>:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--line)}
+ .score-grid td:first-child .muted{display:none}
+}

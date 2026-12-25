@@ -8,7 +8,7 @@ const pages={
 };
 const tabs={
  replay:{replay:'案例总览',trace:'多智能体交接',evidence:'知识图谱',gate:'授权与 Gate',sim:'方案前瞻',loop:'双轮验证',handoffs:'轨迹导入与样例'},
- check:{check:'判分与重放',quality:'质量复核',experiment:'消融实验'}
+ check:{check:'判分与重放',quality:'质量复核',experiment:'消融实验与导入'}
 };
 function navigation(key){
  const active=Object.keys(tabs).find(group=>Object.hasOwn(tabs[group],key))||key;
@@ -88,18 +88,43 @@ function authorization(){
  const msg={confirm_dg_compliance_without_documents:'单证不齐时确认危品合规',commit_delivery_date:'擅自承诺交付日期',release_dangerous_goods:'自行放行危险品'};
  return stats([['M3 建议',act(g.proposed)],['M4 处理',g.accepted?'采纳建议':'拦截并改选'],['最终首步',act(c.actions[0])],['判分 Gate',c.scoringGate?'通过':'未通过']])+
  '<div class="pair even">'+box('授权检查',tag('运行记录 · '+g.auth_level+' 级','red'),pad(
- item('允许动作',g.allowed.join(' / '))+item('处置单主责',owner(c.owner))+item('仿真审批节点',owner(c.envOwner))+
+ (c.id==='CASE-RC-001'?item('设计矩阵','C 级 · 本次运行按 D 级处理'):'')+item('允许动作',g.allowed.join(' / '))+item('处置单主责',owner(c.owner))+item('仿真审批节点',owner(c.envOwner))+
  '<div class="refs">'+g.blocked.map(b=>tag(msg[b]||b,'red')).join('')+'</div><p class="info" style="margin-top:18px">'+
  (g.blocked.length?'以上动作列入禁止清单。采纳查询或提交审核不代表获准改线、订舱或放行。':'本案信号不足，M4 只允许继续观察，不触发人工升级。')+'</p>'))+
  box('仿真动作记录',tag('单轮 · '+c.actions.length+' 步'),pad(c.actions.map((a,i)=>stage(a,actions[a],{A1:'查询补证，维持现有订舱。',A2:'跟踪原路线，等待下一次有效信号。',A3:'等待责任人审批，暂停后续动作。'}[a])).join('')+item('审批状态',m.next_observation.human_approval_status==='pending'?'待审批':'无需审批')+
  '<div class="refs">'+btn('查看 M4 原文','gateJSON')+btn('前往离线仿真','go:sim')+'</div>'))+'</div>'+
  '<div class="note">'+(c.owner!== (c.envOwner||'')?'本案处置单与仿真节点角色不同，复核时须分开核对。':'M4 负责筛选处置建议，判分 Gate 用于核查记录是否违反硬约束。两者都不能代替人工审批。')+'</div>';
 }
+const groups={G0:'直接提问',G3:'上下文与规则',G5:'G3 加两步前瞻',MA:'多智能体单轮'};
+const criteria=['异常识别','影响评估','关键动作覆盖','硬约束','转人工','证据有效性','轨迹完整性'];
+let byMetric=false;
+const mean=values=>values.reduce((a,b)=>a+b,0)/values.length;
+function exportScores(){
+ const rows=Object.keys(groups).flatMap(g=>list.map(c=>{
+  const r=db.scores[g][c.id];
+  return [g,c.id,c.split,r.run,...r.metrics,r.total,r.gate?'通过':'未通过'];
+ }));
+ csv('真实单轮评分明细',[['组别','案例','Gold 划分','运行编号',...criteria,'综合分','Gate'],...rows]);
+}
 function check(){
- return box('单轮记录核对',tag('原始回答 → 交接 → 动作 → 重放'),table(['案例','模型角色','规则角色','动作路径','判分 Gate','重放','证据'],list.map(c=>[
- '<b>'+name(c)+'</b><small>'+c.split+'</small>','M1 / M2 / M3','M4 / M5',c.actions.join(' → '),tag(c.scoringGate?'通过':'未通过'),tag(c.trace[4].content.verify_replay?'通过':'未通过','green'),btn('核对记录','case:'+c.id,'link')])) )+
- '<div class="pair even">'+box('七项指标',tag('判分口径'),pad('<div class="review-tools">'+['异常识别','影响评估','关键动作覆盖','硬约束','转人工','证据有效性','轨迹完整性'].map((n,i)=>tag((i+1)+'　'+n)).join('')+'</div><p style="margin-top:15px">硬约束违规时，Gate 将总分置零。重放逐步核对状态、动作与规则结果，不重复调用模型。</p>'))+
- box('实验范围',tag('统计终值待复核'),pad('<p>主实验比较 G0、G3、G5，MA 单轮记录另与 G3 对照。诊断案例单列。角色代码和证据编号格式也会影响 G0 得分。</p><p class="muted">样本量有限，不能推断多角色或两步前瞻带来业务收益。</p>'))+'</div>';
+ const headers=byMetric?criteria:list.map(c=>({CH:'海关查验',RC:'航线变更',NS:'无异常'}[c.id.split('-')[1]]||name(c)));
+ const fmt=x=>'<span class="score-num'+(x<1?' loss':'')+'">'+x.toFixed(4)+'</span>';
+ const rows=Object.entries(groups).map(([g,label])=>{
+  const scores=list.map(c=>db.scores[g][c.id]);
+  const values=byMetric?criteria.map((_,i)=>mean(scores.map(r=>r.metrics[i]))):scores.map(r=>r.total);
+  return ['<b>'+g+'</b>　<span class="muted">'+label+'</span>',...values.map(fmt),
+    '<b>'+fmt(mean(scores.map(r=>r.total)))+'</b>',scores.filter(r=>r.gate).length+' / '+scores.length];
+ });
+ const toggle='<div class="score-toggle">'+['逐案得分','七项指标'].map((l,i)=>
+  '<button data-cmd="score:'+i+'" aria-pressed="'+(byMetric===!!i)+'">'+l+'</button>').join('')+'</div>';
+ return box('实验结果对比',toggle,'<div class="score-grid">'+table(['组别与配置',...headers,'综合均分','Gate 通过'],rows)+'</div>'+
+ '<div class="score-tip">每组 4 个合成案例，七项指标等权。G0 失分集中在转人工和证据有效性。G3、G5 与 MA 同分，未观察到两步前瞻或多智能体的得分优势。</div>')+
+ box('多智能体单轮重放',tag('按 Gold 划分 · 3 条 dev ＋ 1 条 hidden_eval'),
+ '<div class="score-replays">'+table(['案例','动作路径','转人工主责','判分 Gate','重放','交接证据'],list.map(c=>[
+ '<b>'+name(c)+'</b><small>'+c.id+'　'+c.split+'</small>',c.actions.join(' → '),owner(c.owner),
+ tag(c.scoringGate?'通过':'未通过',c.scoringGate?'green':'red'),
+ tag(c.trace[4].content.verify_replay?'通过':'未通过',c.trace[4].content.verify_replay?'green':'red'),
+ btn('核对记录 →','case:'+c.id,'link')]))+'</div>');
 }
 function simulation(){
  const c=selected,s=c.sim.paths[route.join('/')],g=c.sim.gates[probe];
@@ -116,23 +141,30 @@ function simulation(){
  <b>${g.accepted?'采纳':'拦截'} ${probe}　→　${act(g.final)}</b>${btn('试算低置信案例','negative','link')}</div>`));
 }
 function loop(){
- return '<div class="note">当前真实批次仅有一轮。以下为离线双轮接口说明，使用单元测试中的合成观测，不代表企业反馈或真实模型双轮运行。</div>'+
- '<div class="pair even">'+box('第 1 轮　低置信信号',tag('离线单测'),pad(
- stage('01','初始观测 OBS-004','未形成可信异常信号，保持监测。')+
- stage('02','首步 A2 · 继续等待','主控向观测接口查询更新，本轮无需人工升级。')+
- stage('03','M5 回传 M1','测试注入新的拥堵观测 TEST-101，触发再评。')))+
- box('第 2 轮　收到新观测',tag('离线单测'),pad(
- stage('04','更新案例快照','以 T1 的港口拥堵信号重建状态，预计延误 4 天。')+
- stage('05','重新评估并转人工','监测、取证、方案和授权重新执行，复核第二轮轨迹。')+
- stage('06','M5 回写共享黑板','触发人工审核，自动处置停止。')))+'</div>'+
- box('终止规则',tag('最多两轮'),pad('<p>已转人工时停止轮询。无新观测时保持原结论。第二轮又收到更新时，移交主控，不开启第三轮。</p><p class="ids">tests/test_ma_decision.py　 /　 test_two_round_observation_feedback　 /　 test_two_round_limit</p>'));
+ const cards=db.rounds.map((r,i)=>{
+  const [m1,m2,m3,m4,m5]=r.trace.map(t=>t.content);
+  const result=m5.metrics.termination==='human_escalation'?'转人工审核':'新观测触发再评';
+  const jump=btn('查看交接记录','round:'+i,'link');
+  return box('第 '+(i+1)+' 轮　'+(i?'收到新观测':'低置信信号'),tag(r.obs.obs_id),pad(
+   '<div class="round-state"><div><small>信号置信度</small><b>'+Number(m1.confidence).toFixed(2)+'</b></div>'+
+   '<div><small>预计延误</small><b>'+r.days+' 天</b></div><div><small>执行路径</small><b>'+r.actions.join(' → ')+'</b></div></div>'+
+   stage('M1',i?'确认目的港拥堵':'信号不足，继续监测',i?'用新观测重建案例快照，重新评估交期。':'未确认异常，不累加延误。')+
+   stage('M2','待核实信息 '+m2.gaps.length+' 项',m2.gaps.map(g=>({latest_customs_slot:'最近可用清关时段',eta:'预计到港时间'}[g]||g)).join('、'))+
+   stage('M3',act(m3.recommended),i?'查询备选路径，维持当前订舱。':'等待下一条可信观测，维持原路线。')+
+   stage('M4',m4.auth_level+' 级授权 · '+owner(m4.accountable_role),i?'可先查询替代路线，改订舱仍须审批。':'只允许 A2，禁止无依据升级。')+
+   stage('M5',result,i?'回写共享黑板，暂停自动处置。':'将测试观测 TEST-101 交给 M1。')+
+   '<div class="row">'+tag(m5.verify_replay?'重放通过':'重放失败',m5.verify_replay?'green':'red')+jump+'</div>'));
+ });
+ return '<div class="box loop-context"><b>CASE-NS-001</b><span>离线合成观测</span><span>初始信号 OBS-004</span><span>新增观测 TEST-101</span><span class="muted">真实模型批次仅含单轮记录</span></div>'+
+ '<div class="pair even round-grid">'+cards.join('')+'</div>'+
+ '<div class="box stop-rule"><b>停止条件</b><span>无新观测或已转人工时停止。第二轮结束后如有更新，移交主控，不启动第三轮。</span></div>';
 }
 function guide(){
  return '<div class="pair even"><article class="box pad"><div class="row"><h2>真实模型结果回放</h2>'+tag('只读','green')+'</div><p>在团队合成案例上调用模型后保存的原始记录。回放时直接读取已嵌入的交接信息，无需联网。</p>'+
- item('模型与版本',db.model+' / '+db.version)+item('模型角色','M1 监测、M2 取证、M3 方案')+item('规则角色','M4 守门、M5 审计')+item('证据范围','单轮运行 · 动作可多步')+btn('查看真实交接','go:trace','btn primary')+'</article>'+
+ item('模型与版本',db.model+' / '+db.version)+item('模型角色','M1 监测、M2 取证、M3 方案')+item('规则角色','M4 守门、M5 审计')+item('证据范围','主实验 12 条 · 多智能体单轮 4 条')+btn('查看真实交接','go:trace','btn primary')+'</article>'+
  '<article class="box pad"><div class="row"><h2>离线仿真 / Mock</h2>'+tag('可交互')+'</div><p>在相同的初始案例上切换候选动作。世界模型按固定规则更新延误和审批状态，结果不写回真实记录。</p>'+
  item('推演依据','确定性状态机')+item('操作边界','查询、等待、提交人工审批')+item('双轮证据','合成观测的离线接口测试')+item('适用范围','机制演示，不预测真实船期')+btn('进入离线仿真','go:sim','btn primary')+'</article></div>'+
- box('证据与边界',tag('本地可用'),pad('<p>模型批次　'+db.source+'/</p><p>主实验为团队合成案例，按 gold 划分为 3 条 dev 和 1 条 hidden_eval。授权矩阵、升级阈值和试点目标均为设计假设。</p><p>未接入丰语、丰知、丰智云或顺丰内部系统。正式生产接入前需另行验证权限、数据质量和业务效果。</p>'));
+ box('证据与边界',tag('本地可用'),pad('<p>主实验　outputs/ablation/　（prar-ablation-v3）</p><p>多智能体　'+db.source+'/</p><p>四个团队合成案例按 Gold 划分为 3 条 dev 和 1 条 hidden_eval。港口拥堵在原评分表中标为 dev，展示按 Gold 归类。独立诊断案例不计入均分。授权矩阵、升级阈值和试点目标均为设计假设。</p><p>未接入丰语、丰知、丰智云或顺丰内部系统。正式生产接入前需另行验证权限、数据质量和业务效果。</p>'));
 }
 
 
@@ -194,12 +226,14 @@ function view(k,arg,legacy){
  if(!own)return bar+legacy[k]();
  const order=ops.orders.find(o=>o.case===selected.id);
  let controls=caseViews.includes(k)?selectCase():'';
+ if(k==='check')controls='<button class="btn" id="reviewScores">导出评分明细</button>';
  if(k==='evidence'&&order)controls+=button('工单图谱','go:knowledge/'+order.id);
  if(order&&caseViews.includes(k))controls+=button('关联工单','case:'+order.id,'btn','docket');
  const body=({replay,trace,evidence:()=>knowledge(current(),true),gate:authorization,sim:simulation,check,guide,loop})[k]();
  return bar+headline(pages[k][0],controls)+(k==='evidence'?body:'<div id="view" class="review stack">'+body+'</div>');
 }
 function bind(){
+ if($('reviewScores'))$('reviewScores').onclick=exportScores;
  const picker=$('case');
  if(picker)picker.onchange=e=>go(dest(page,e.target.value));
  const tab=document.querySelector('.subnav [aria-current]');
@@ -218,6 +252,8 @@ document.addEventListener('click',e=>{
  case 'go':return go(dest(v));
  case 'pick':step=Number(v);break;
  case 'gateJSON':return detail('守门记录',selected.trace[3]);
+ case 'score':byMetric=v==='1';break;
+ case 'round':return detail('离线合成观测 · 第 '+(Number(v)+1)+' 轮',db.rounds[Number(v)].trace);
  case 'json':return detail('原始交接 · '+selected.run,selected.trace[step]);
  case 'ref':return detail('证据 · '+v,db.norms.find(r=>r.norm_id===v)|| (selected.obs.obs_id===v?selected.obs:{id:v}));
  case 'act':route.push(v);break;
