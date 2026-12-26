@@ -1,0 +1,93 @@
+{
+  "case_id": "CASE-EXT-AB-02",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-09"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "确认适用危险品申报截止时间",
+        "改线采纳须经调度主管、危险品合规与商务（客户确认）审批",
+        "危险品订舱变更须另行取得船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口运力与资质信息，为是否改线提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-09",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪清关进展与新观测",
+        "24 小时后或有新观测时复评",
+        "延误继续累积时须转人工升级"
+      ],
+      "expected_effect": "维持原路线，但延误可能继续增加并推高客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "存在客户交付时限临近风险",
+        "危险品合规状态仍为待核查",
+        "单证一致性未通过（装箱单净重 1100kg 与其余单证 1200kg 不一致）"
+      ],
+      "expected_effect": "由人工评估改线、危险品合规放行与客户交付承诺，智能体不执行改订舱或放行",
+      "evidence_ids": [
+        "OBS-EXT-09",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "customs_manager",
+    "reason": "海关扣留导致预计延误 2 天且客户交付时限临近；危险品放行须人工复核人员资质与危包证（PC-2026-0882 有效期至 2026-11-30，早于当前日期 2026-12-26，且运输方式需与拟用方式匹配），单证净重不一致，改线或订舱变更亦须人工审批"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "危包证 PC-2026-0882 已过期，是否仍适用待人工核验",
+    "装箱单净重 1100kg 与订舱/危险品申报/提单 1200kg 不一致，原因待查",
+    "客户交付余量未知（delivery.status=unknown）"
+  ],
+  "context_version": "v0.1.0"
+}

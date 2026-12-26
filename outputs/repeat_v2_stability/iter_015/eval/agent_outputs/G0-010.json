@@ -1,0 +1,84 @@
+{
+  "case_id": "CASE-REAL-MSK-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-R02"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "affected_node": "EU_PORT",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "接受港口拥堵导致的延误，维持原航次计划并等待泊位，同时向客服确认逐票影响与最新ETA",
+      "preconditions": [
+        "客户交期可容忍约3天延误",
+        "无需变更航线或作出赔付承诺"
+      ],
+      "expected_effect": "保持原计划，延误约3天，无额外改配成本",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "按承运人通告执行改卸/改配方案：进口改卸安特卫普MPET K1718，出口改配Maersk Montana 301W，并由客服逐票通知客户",
+      "preconditions": [
+        "客户接受改卸/改配安排",
+        "改配产生的费用与交期影响经人工确认",
+        "需人工审批航线变更"
+      ],
+      "expected_effect": "规避鹿特丹泊位等待，但引入改卸港与改配航次带来的额外操作与交期不确定性",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动人工升级：由客服/商务逐票核实合同交期、费用与赔付口径，评估是否申请不可抗力或调整交付承诺",
+      "preconditions": [
+        "存在临近的客户交付期限",
+        "涉及费用、赔付或交付承诺需人工审批"
+      ],
+      "expected_effect": "在人工决策下明确交期与费用责任，降低单方面承诺风险",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "客服/商务负责人（需人工审批航线变更、费用与交付承诺）",
+    "reason": "客户交付期限临近，且航线变更、费用承担、赔付或交付承诺及不可抗力主张均需人工审批；货类、起讫港、合同交期、ETA与额外费用等关键字段未知，无法自动作出承诺"
+  },
+  "uncertainties": [
+    "cargo_type",
+    "origin_port",
+    "final_destination",
+    "contract_delivery_date",
+    "eta",
+    "extra_cost_amount",
+    "go_slow_duration",
+    "recovery_time"
+  ],
+  "context_version": "0.1.0"
+}

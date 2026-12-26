@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-EXT-AB-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-08"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "affected_node": "EU_PORT",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前 EU_PORT 挂靠并等待拥堵缓解，同时向客户同步预计延误并保留原定交付窗口",
+      "preconditions": [
+        "确认 EU_PORT 具备 UN3480 危险品作业资质",
+        "取得船公司对危险品申报截止时间的书面确认",
+        "客户接受延误风险且不作出补偿或交付承诺"
+      ],
+      "expected_effect": "避免未经批准的改港与重新订舱，但预计到港延误约3天，客户交付风险上升",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠备选港口并重新订舱，由人工审批后执行",
+      "preconditions": [
+        "核实备选港口容量与危险品作业资质",
+        "取得新承运人的危险品订舱批准",
+        "完成改港与重新订舱的人工审批",
+        "确认改港后的危险品申报与放行签署安排"
+      ],
+      "expected_effect": "可能缩短延误，但需人工审批且存在备选港口容量与资质不确定性",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂缓处置，先补齐缺失字段与单证一致性核查后再决策",
+      "preconditions": [
+        "核实申报单证 UN3481 与订舱、危险品申报、提单、装箱单 UN3480 的不一致原因",
+        "补齐备选港口容量、最新报关时段、ETA 与延误类型等未知字段"
+      ],
+      "expected_effect": "降低错误决策风险，但延误处置时间延长，客户交付风险持续",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品规则、改港与重新订舱审批、危险品放行签署及客户交付承诺，且申报单证 UN3481 与其余单证 UN3480 不一致，需人工审核确认"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "declaration 单证 UN3481 与 booking/dg_form/bill_of_lading/packing_list 的 UN3480 不一致"
+  ],
+  "context_version": "0.1.0"
+}

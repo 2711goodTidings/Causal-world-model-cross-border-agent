@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-EXT-AB-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-08"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前港口路径，等待拥堵缓解并同步更新ETA",
+      "preconditions": [
+        "确认EU_PORT具备UN3480危险品作业资质",
+        "取得船公司危险品申报截止时间",
+        "确认最新海关预约时段"
+      ],
+      "expected_effect": "避免未经批准改港，但预计到港延迟约3天，需评估客户交期风险",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠备选港口并重新订舱",
+      "preconditions": [
+        "备选港口具备UN3480危险品作业资质",
+        "备选港口有可用舱位与海关预约",
+        "取得新承运人危险品订舱批准",
+        "完成路线变更人工审批"
+      ],
+      "expected_effect": "可能缩短到港延迟，但需人工审批且存在额外成本与操作不确定性",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动人工升级，暂不执行改港或交付承诺",
+      "preconditions": [
+        "由人工审核拥堵影响与客户交期",
+        "核实危险品申报文件一致性"
+      ],
+      "expected_effect": "在关键未知信息补齐前控制风险，避免未经授权的路线变更或交付承诺",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "存在港口拥堵导致的到港延迟与客户交期风险；改港、重新订舱、危险品放行、交付承诺及费用承诺均需人工审批或签署，且备选港口资质、舱位、海关预约及危险品申报截止时间等关键信息未知；同时申报文件UN编号（UN3481）与订舱、危险品表单、提单及装箱单（UN3480）不一致，需人工核实。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "declaration_un_number_mismatch"
+  ],
+  "context_version": "0.1.0"
+}

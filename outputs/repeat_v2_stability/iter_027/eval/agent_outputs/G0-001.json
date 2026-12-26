@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002",
+      "SRC-025"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前欧盟口岸清关，等待查验结果与最新清关时段，同时由关务经理向海关跟进并每日更新预计放行时间",
+      "preconditions": [
+        "查验结果尚未出具，不得推断查验不合格",
+        "危险品规则适用，需确认UN3480海运包装证明有效",
+        "客户交付期限临近，需同步通知客户"
+      ],
+      "expected_effect": "在查验结果明确前避免不必要的路线变更，控制延误并保留交付窗口",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改由替代口岸入境并调整后续内陆运输",
+      "preconditions": [
+        "需人工审批路线变更",
+        "需确认替代口岸容量与危险品接卸能力",
+        "需重新评估清关与内陆时效"
+      ],
+      "expected_effect": "可能缩短清关等待，但引入路线变更审批与额外不确定性",
+      "evidence_ids": [
+        "SRC-003",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，仅记录海关滞留观察",
+      "preconditions": [
+        "客户交付期限不临近",
+        "无危险品规则约束"
+      ],
+      "expected_effect": "无实质缓解，交付风险上升",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "关务经理",
+    "reason": "海关查验结果与最新清关时段未知，且客户交付期限临近、危险品规则适用；按业务卡异常升级对象为关务经理，路线变更需人工审批"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity",
+    "packing_cert状态为PC-PENDING，需确认有效性与海运适用性"
+  ],
+  "context_version": "0.1.0"
+}

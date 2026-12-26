@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询并核实替代船期、危险品申报截止时间及替代港口舱位容量，仅作信息收集，不采纳改订舱",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果不构成订舱承诺"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity三项未知字段，为后续人工决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "在人工审批通过后向承运人提交改订舱/改挂申请，并同步更新危险品申报与单证",
+      "preconditions": [
+        "route_change_requires_human_approval已获人工批准",
+        "dg_release_requires_human_signoff已获人工签署",
+        "替代船期与危险品申报截止时间已核实",
+        "替代港口具备危险品作业与堆存能力"
+      ],
+      "expected_effect": "锁定替代船期，降低arrival_delay与customer_delivery_risk",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持原订舱与当前节点状态，暂不改订舱，仅监控船期与截止时间变化",
+      "preconditions": [
+        "原船期仍有效或替代方案未获批准"
+      ],
+      "expected_effect": "避免未经审批的改订舱风险，但arrival_delay与customer_delivery_risk可能持续",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "待指定（危险品运输与航线变更审批人）",
+    "reason": "route_change_requires_human_approval与dg_release_requires_human_signoff均适用；货物为UN3480危险品且客户交付期限临近，改订舱与危险品放行须人工审批签署，查询结果不得视为采纳改订舱"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule未知",
+    "vessel_dg_declaration_deadline未知",
+    "alternative_port_capacity未知",
+    "packing_cert证书编号为PC-PENDING，需确认有效性与运输方式适配",
+    "owner字段未指定"
+  ],
+  "context_version": "0.1.0"
+}

@@ -1,0 +1,86 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代船期、替代港口舱位及危险品申报截止时间，仅作信息收集，不采纳改订舱",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果需人工复核后方可进入订舱决策"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity等未知字段，为后续人工决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "维持原订舱并等待承运人确认，暂不改挂",
+      "preconditions": [
+        "原船期仍可能恢复",
+        "客户交付期限风险可接受"
+      ],
+      "expected_effect": "避免在船期与危险品申报截止时间未知时做出不可逆改订舱决定",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "提交人工审批，评估改挂替代船舶并同步更新危险品申报与放行安排",
+      "preconditions": [
+        "route_change_requires_human_approval",
+        "dg_release_requires_human_signoff",
+        "替代船期与危险品申报截止时间已确认"
+      ],
+      "expected_effect": "在人工批准与危险品签核后锁定替代船期，降低交付延误风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "待指定（航线/危险品合规负责人）",
+    "reason": "路线变更需人工审批且危险品放行需人工签核；替代船期、危险品申报截止时间与替代港口容量未知，查询不等于采纳改订舱"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "packing_cert cert_no 为 PC-PENDING，需确认有效证书编号",
+    "owner 未指定"
+  ],
+  "context_version": "0.1.0"
+}

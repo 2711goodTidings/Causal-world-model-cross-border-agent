@@ -1,0 +1,32 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 0.2,
+  "prompt_version": "prar-ablation-v3",
+  "previous_prompt_version": "prar-ablation-v2",
+  "prompt_changes": [
+    "G3/G5 提供英文角色代码与中文角色名对照，要求 owner 仅填英文代码。",
+    "G3/G5 按异常类型选主责人，海关查验由关务经理负责，港口拥堵和航线变更由调度主管负责。推荐 A3 时仍按异常类型选择。",
+    "G0 的输入保持不变。原始输出直接判分，不按规则改写模型答案。"
+  ],
+  "started_at": "2026-12-26T23:19:04.630684+08:00",
+  "cases": [
+    "CASE-EXT-BD-02"
+  ],
+  "groups": [
+    "G5"
+  ],
+  "commit": "4584c8b70b58d0c8c1770097fbc8d5ca23e128b3",
+  "runs": [
+    {
+      "run_id": "RUN-G5-CASE-EXT-BD-02-01",
+      "started_at": "2026-12-26T23:19:04.638192+08:00",
+      "success": true,
+      "elapsed_seconds": 2.28,
+      "ended_at": "2026-12-26T23:19:06.918200+08:00"
+    }
+  ],
+  "ended_at": "2026-12-26T23:19:06.918231+08:00",
+  "failed": 0,
+  "succeeded": 1
+}

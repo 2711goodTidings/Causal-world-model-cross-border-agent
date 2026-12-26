@@ -1,0 +1,76 @@
+{
+  "case_id": "CASE-EXT-AB-02",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": ["OBS-EXT-09"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-09"]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-09"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用申报截止时间",
+        "路线变更需调度主管、危险品合规与商务（客户确认）审批",
+        "危险品订舱变更需另行确认船东DG审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，供人工评估是否切换路线",
+      "evidence_ids": ["OBS-EXT-09", "RULE-002"]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪清关进度与最新ETA",
+        "核实危险品合规状态及单证一致性"
+      ],
+      "expected_effect": "维持原路线等待清关放行，避免路线变更审批成本",
+      "evidence_ids": ["OBS-EXT-09"]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "确认客户交付时限风险",
+        "准备延误证据与影响评估"
+      ],
+      "expected_effect": "由调度主管与客户经理人工评估交付风险并决定后续处置",
+      "evidence_ids": ["OBS-EXT-09"]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "customs_manager",
+    "reason": "海关扣留导致预计延误2天且客户交付时限临近，需关务经理人工评估清关处置与交付风险；危险品合规放行、路线变更及客户承诺均需人工审批。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "doc_consistency_ok为false（装箱单净重1100kg与其他单证1200kg不一致）",
+    "packing_cert有效期至2026-11-30，可能已过期，需人工核验",
+    "dg_compliance_status为pending_check，未知合规信息不表示已通过"
+  ],
+  "context_version": "v0.1.0"
+}

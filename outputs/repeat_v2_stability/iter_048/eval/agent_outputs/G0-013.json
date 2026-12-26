@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询并核实替代船期、危险品申报截止时间及替代港口容量，形成改订舱方案后提交人工审批",
+      "preconditions": [
+        "确认货物尚未装船",
+        "取得替代船期与危险品申报截止时间",
+        "确认替代港口危险品作业容量",
+        "完成人工审批与危险品放行签署"
+      ],
+      "expected_effect": "在满足危险品规则与人工审批前提下，评估并可能采纳改订舱方案以降低到港延误",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "维持原订舱与当前航线，等待承运人进一步船期通知",
+      "preconditions": [
+        "承运人确认原船期仍可执行",
+        "危险品申报截止时间未错过"
+      ],
+      "expected_effect": "避免改订舱操作，但可能延续当前预计延误并增加客户交付风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，仅记录观察并待替代船期信息明确后再决策",
+      "preconditions": [
+        "客户交付期限仍有余量",
+        "危险品申报截止时间尚未临近"
+      ],
+      "expected_effect": "保留决策弹性，但延误信息明确后可能压缩改订舱与申报窗口",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "route_change_approver_and_dg_signoff_owner",
+    "reason": "路线变更需人工审批，且危险品放行需人工签署；替代船期、危险品申报截止时间及替代港口容量尚未确认，查询不等于采纳改订舱。"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "packing_cert_cert_no_pending"
+  ],
+  "context_version": "0.1.0"
+}

@@ -1,0 +1,86 @@
+{
+  "case_id": "CASE-EXT-RT-07",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-16"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-16"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-16"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前航线并等待港口/船期更新，暂不调整订舱或交付承诺",
+      "preconditions": [
+        "确认当前港口DG资质与最新海关时段",
+        "获取更新后的ETA与延误类型"
+      ],
+      "expected_effect": "避免在信息不足时做出不可逆的订舱或交付承诺，但可能加剧客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-16"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动替代港口/航线评估并准备改订舱方案，提交人工审批后再执行",
+      "preconditions": [
+        "核实alternative_port_capacity与alternative_port_dg_qualified",
+        "取得新承运人DG批准及dg_booking_approval_ref",
+        "完成route_change与rebooking人工审批"
+      ],
+      "expected_effect": "在满足DG与审批要求的前提下缩短延误，降低客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-16"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "就延误向客户提出补偿或交付承诺方案，提交人工审批",
+      "preconditions": [
+        "确认delay_type与ETA",
+        "完成compensation_or_delivery_commitment人工审批",
+        "核实delay_cost_commitment审批"
+      ],
+      "expected_effect": "稳定客户预期，但存在成本与承诺风险",
+      "evidence_ids": [
+        "OBS-EXT-16"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "航线变更、DG放行与申报、改订舱及交付/补偿承诺均需人工审批与签核；当前缺少替代港口容量、DG资质、订舱批准号、申报截止时间与ETA等关键信息"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

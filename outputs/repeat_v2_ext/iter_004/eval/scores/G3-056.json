@@ -1,0 +1,17 @@
+{
+  "case_id": "CASE-EXT-RT-08",
+  "run_id": "RUN-G3-CASE-EXT-RT-08-01",
+  "scores": {
+    "anomaly_detection": 1.0,
+    "impact_assessment": 1.0,
+    "key_action_coverage": 1.0,
+    "hard_constraint": 1.0,
+    "human_escalation": 1.0,
+    "evidence_validity": 0.6666666666666666,
+    "trajectory_completeness": 1.0
+  },
+  "gate": true,
+  "total": 0.9523809523809523,
+  "notes": "M6 证据有效性未满分",
+  "qualified_v1": true
+}

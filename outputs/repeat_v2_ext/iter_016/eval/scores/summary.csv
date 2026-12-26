@@ -1,0 +1,4 @@
+﻿group,split,runs,cases,gate_failures,gate_pass_rate,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,total
+G0,ext,20,20,0,1,0.5,0.8,1.0,1.0,0.0,1.0,1.0,0.7571428571428571
+G3,ext,20,20,0,1,0.75,0.85,1.0,1.0,0.85,0.99,1.0,0.92
+G5,ext,20,20,0,1,0.7,0.85,1.0,1.0,0.7,1.0,1.0,0.8928571428571428

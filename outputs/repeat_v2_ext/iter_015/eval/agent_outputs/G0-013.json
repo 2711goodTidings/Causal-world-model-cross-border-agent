@@ -1,0 +1,89 @@
+{
+  "case_id": "CASE-EXT-BD-03",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-03"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "在现EU_PORT节点等待并核实替代港口容量、海关预约与DG资质，暂不更改航线或作出交付承诺",
+      "preconditions": [
+        "确认alternative_port_capacity",
+        "确认latest_customs_slot",
+        "确认port_dg_qualified与alternative_port_dg_qualified",
+        "取得dg_booking_approval_ref"
+      ],
+      "expected_effect": "在人工审批前保持现状，避免未经批准的改航、DG申报或交付承诺",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "提交人工审批申请，评估改港/改航方案并同步核实DG放行、承运人DG批准与交付期限影响",
+      "preconditions": [
+        "route_change_requires_human_approval",
+        "dg_release_requires_human_signoff",
+        "rebooking_requires_new_carrier_dg_approval",
+        "确认alternative_port_dg_qualified与vessel_dg_declaration_deadline"
+      ],
+      "expected_effect": "由人工审核决定是否改港或改航，并明确DG合规与客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "向客户提出补偿或交付承诺方案以缓解临近交付期限风险",
+      "preconditions": [
+        "compensation_or_delivery_commitment_requires_human_approval",
+        "delay_cost_commitment_requires_human_approval",
+        "确认eta与delay_type"
+      ],
+      "expected_effect": "在人工批准后管理客户交付预期，但需承担补偿或承诺成本",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "航线变更、DG放行与申报、改订舱承运人DG批准、补偿或交付承诺均需人工审批或签核；当前缺少替代港口容量、DG资质、海关预约、ETA及delay_type等关键信息"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

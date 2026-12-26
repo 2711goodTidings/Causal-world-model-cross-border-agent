@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-IM-02",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-07"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-07"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-07"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用申报截止时间",
+        "路线变更需调度主管、危险品合规与商务（客户确认）审批",
+        "危险品订舱变更需另行确认船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为后续人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-07",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪清关进度与预计放行时间",
+        "确认危险品合规状态（当前为 pending_check，危包证号 PC-PENDING 按未知处理）"
+      ],
+      "expected_effect": "维持原路线，等待清关放行；需关注交付时限风险",
+      "evidence_ids": [
+        "OBS-EXT-07",
+        "RULE-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "客户交付时限临近",
+        "需人工评估交付风险与客户沟通口径",
+        "涉及补偿或交付承诺需人工审批"
+      ],
+      "expected_effect": "由调度主管与客户经理介入评估交付风险并协调后续处置",
+      "evidence_ids": [
+        "OBS-EXT-07"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "customs_manager",
+    "reason": "海关扣留导致预计延误2天且客户交付时限临近，危险品合规状态待核查（危包证号 PC-PENDING 按未知处理），需关务经理主责评估清关与合规风险，并协调调度主管与客户经理处理交付风险。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "customs_release_eta",
+    "inspection_reason"
+  ],
+  "context_version": "v0.1.0"
+}

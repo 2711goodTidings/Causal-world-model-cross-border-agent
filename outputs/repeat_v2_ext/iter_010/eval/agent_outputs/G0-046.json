@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-EXT-RT-05",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-14"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路径，在EU_CUSTOMS等待海关放行，同时并行核实最新海关预约时段、DG放行所需人工签核及船公司DG申报截止时间",
+      "preconditions": [
+        "确认最新customs_slot",
+        "确认vessel_dg_declaration_deadline",
+        "DG放行需人工签核"
+      ],
+      "expected_effect": "在不触发改港/改配审批的前提下，尽快取得放行并评估是否仍可满足客户交付期限",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改港至备选港口并重新订舱，由新承运人完成DG审批",
+      "preconditions": [
+        "alternative_port_capacity已确认",
+        "alternative_port_dg_qualified已确认",
+        "route_change_requires_human_approval",
+        "rebooking_requires_new_carrier_dg_approval",
+        "dg_booking_approval_ref已取得"
+      ],
+      "expected_effect": "可能缩短海关滞留时间，但需人工审批且存在DG资质与舱位不确定性",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "向客户发起交付延期沟通并评估延误成本/补偿承诺",
+      "preconditions": [
+        "delay_type已确认",
+        "eta已确认",
+        "compensation_or_delivery_commitment_requires_human_approval",
+        "delay_cost_commitment_requires_human_approval"
+      ],
+      "expected_effect": "管理客户交付预期，但任何补偿或交付承诺须人工审批",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "DG货物海关滞留，涉及DG放行人工签核、改港/改配需人工审批、交付承诺与延误成本需人工审批，且packing_cert.cert_no仍为PC-PENDING待补全"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

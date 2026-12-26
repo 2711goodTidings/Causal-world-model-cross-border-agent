@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002",
+      "SRC-025"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路线，由关务经理跟进海关查验结果与最新清关时段，并同步更新预计到货时间",
+      "preconditions": [
+        "关务经理可联系海关获取查验进度",
+        "客户交付截止日期前仍存在可接受缓冲"
+      ],
+      "expected_effect": "在不触发路线变更审批的前提下获取查验结果，确认实际延误并评估是否影响2027-01-15交付",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改港或改道方案（含替代港口容量与内陆段可行性），提交关务经理审批后再执行",
+      "preconditions": [
+        "确认替代港口容量与危险品（UN3480）接卸条件",
+        "关务经理批准路线变更",
+        "核实改道后内陆运输与交付时间"
+      ],
+      "expected_effect": "若当前口岸延误扩大，可缩短清关等待时间，但需承担路线变更审批与额外成本",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，等待海关查验结果明确后再决定后续动作",
+      "preconditions": [
+        "客户交付截止日期前仍有充足缓冲",
+        "查验结果预计在短期内明确"
+      ],
+      "expected_effect": "避免过早采取成本较高的变更措施，但可能压缩后续处置窗口",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "关务经理",
+    "reason": "海关查验结果与最新清关时段未知，且客户交付截止日期临近；按业务卡异常升级对象为关务经理，任何路线变更需其审批。"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity"
+  ],
+  "context_version": "0.1.0"
+}

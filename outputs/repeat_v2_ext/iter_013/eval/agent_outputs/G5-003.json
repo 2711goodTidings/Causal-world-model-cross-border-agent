@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-AB-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-08"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用申报截止时间",
+        "采纳改线方案前须完成分级人工审批",
+        "危险品订舱变更须另行确认船东DG审批"
+      ],
+      "expected_effect": "获取替代港口运力与资质信息，为是否改线提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-08",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪港口拥堵与ETA更新",
+        "24小时后或有新观测时复评"
+      ],
+      "expected_effect": "延误可能继续增加，交付风险上升；达到阈值须转人工升级",
+      "evidence_ids": [
+        "OBS-EXT-08",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "确认交付时限风险与延误信息",
+        "由有权人员评估改线、危险品合规与客户承诺"
+      ],
+      "expected_effect": "由人工评估路线变更、危险品合规放行及客户交付承诺，智能体不执行改订舱",
+      "evidence_ids": [
+        "OBS-EXT-08",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误3天且临近客户交付时限，替代港资质、运力与申报截止时间未知；路线变更、危险品合规放行及客户承诺均需人工审批"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "申报单UN3481与订舱/危包/提单/装箱单UN3480不一致，单证一致性待核",
+    "危险品合规状态待核查，不得视为已通过"
+  ],
+  "context_version": "v0.1.0"
+}

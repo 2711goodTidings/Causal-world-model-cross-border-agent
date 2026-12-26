@@ -1,0 +1,78 @@
+{
+  "case_id": "CASE-EXT-NS-01",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-19"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前节点等待，暂不调整运输安排，同时向承运人/港口代理补采信号与在港状态信息",
+      "preconditions": [
+        "不触发路线变更、改配舱或费用承诺",
+        "持续跟踪信号恢复情况"
+      ],
+      "expected_effect": "在信息不足时避免误判，保留后续处置空间",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动替代港口/改配舱方案评估，形成方案后提交人工审批",
+      "preconditions": [
+        "需人工确认替代港口容量与DG资质",
+        "需新承运人DG批准",
+        "需人工批准路线变更与改配舱"
+      ],
+      "expected_effect": "为可能的延误准备备选路径，但不自动执行",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按现有计划推进DG放行与交付安排，并对外作出交付承诺",
+      "preconditions": [
+        "需人工签署DG放行",
+        "需人工批准交付承诺与延误费用",
+        "需确认packing_cert证书编号及DG申报截止时间"
+      ],
+      "expected_effect": "在信息未确认前推进放行与承诺，存在合规与履约风险",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "信号不足仅为低置信度疑似异常，且涉及危险品放行、路线变更、改配舱、交付承诺与费用承诺等均需人工审批或签署；同时关键字段（替代港口容量与DG资质、海关时段、DG订舱批准号、船舶DG申报截止时间、ETA、延误类型、packing_cert证书编号）缺失，需人工核实后再决策"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

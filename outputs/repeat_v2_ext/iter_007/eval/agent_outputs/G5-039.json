@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-RT-02",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-11"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用危险品申报截止时间",
+        "替代港运力与清关时隙待补证",
+        "采纳改线方案须按分级完成人工审批，且危险品订舱变更须另行取得船东DG审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，不构成采纳或订舱；若可行可缩短延误，但当前运力未知暂不能确认可替代",
+      "evidence_ids": [
+        "OBS-EXT-11",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪港口拥堵观测与更新后ETA",
+        "24小时后或有新观测时复评，取较早者",
+        "延误达阈值时转人工升级"
+      ],
+      "expected_effect": "维持原路线，但预计延误可能继续累积并推高客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "由调度主管主责协调，客户经理参与客户侧沟通",
+        "任何路线变更、危险品放行或客户承诺须经人工审批"
+      ],
+      "expected_effect": "由人工评估交付风险并决定后续处置，智能体不执行改订舱或承诺",
+      "evidence_ids": [
+        "OBS-EXT-11",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误3天，替代港运力、危险品资质与申报截止时间均未知，且路线变更与危险品订舱变更须人工审批"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "delivery.status",
+    "delivery.slack_days"
+  ],
+  "context_version": "v0.1.0"
+}

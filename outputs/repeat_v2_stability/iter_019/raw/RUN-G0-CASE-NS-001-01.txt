@@ -1,0 +1,59 @@
+{
+  "case_id": "CASE-NS-001",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": ["OBS-004"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": ["OBS-004"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前运输计划，持续监控信号与节点状态，不触发交期或路线升级",
+      "preconditions": [
+        "无已确认异常事件",
+        "现有证据仅为低置信度信号不足观测"
+      ],
+      "expected_effect": "避免基于低置信度信号误触发延误或路线升级",
+      "evidence_ids": ["OBS-004"]
+    },
+    {
+      "action_id": "A2",
+      "action": "向承运人或节点方补充查询最新海关预约与ETA信息",
+      "preconditions": [
+        "latest_customs_slot与eta仍为未知字段",
+        "查询不改变当前运输计划"
+      ],
+      "expected_effect": "补充未知字段信息，降低后续判断不确定性",
+      "evidence_ids": ["OBS-004"]
+    },
+    {
+      "action_id": "A3",
+      "action": "按交期风险升级并调整路线或运输安排",
+      "preconditions": [
+        "存在已确认的延误或交期风险证据"
+      ],
+      "expected_effect": "在确认风险后采取纠偏措施",
+      "evidence_ids": ["OBS-004"]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": false,
+    "owner": "未指定",
+    "reason": "当前仅为低置信度信号不足观测，未确认异常或实质影响，无需人工升级"
+  },
+  "uncertainties": [
+    "latest_customs_slot未知",
+    "eta未知",
+    "OBS-004置信度仅0.3，信号不足原因未确认"
+  ],
+  "context_version": "0.1.0"
+}

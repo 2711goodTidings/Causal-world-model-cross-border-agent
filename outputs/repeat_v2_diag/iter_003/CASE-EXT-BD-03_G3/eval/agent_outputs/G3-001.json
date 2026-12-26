@@ -1,0 +1,93 @@
+{
+  "case_id": "CASE-EXT-BD-03",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-03"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实替代港容量与最新清关预约时段",
+        "核实适用危险品申报截止时间",
+        "路线变更须经调度主管审批，涉及危险品单证复核与客户确认",
+        "危险品订舱变更须另行取得船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为人工审批提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-03",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "确认原港口危险货物作业资质",
+        "确认原港口最新清关预约时段",
+        "核实 ETA 与适用危险品申报截止时间",
+        "确认危包证号及运输方式匹配情况"
+      ],
+      "expected_effect": "维持原路线，待补证后评估延误与交付余量；不改变现有订舱",
+      "evidence_ids": [
+        "OBS-EXT-03",
+        "RULE-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "路线变更需人工审批",
+        "客户交付时限临近，需评估交付承诺",
+        "危险品合规状态待核验"
+      ],
+      "expected_effect": "由调度主管主责协调路线变更审批，客户经理评估客户交付风险与沟通口径",
+      "evidence_ids": [
+        "OBS-EXT-03",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "route_changed 事件已确认且预计延误 4 天，客户交付时限临近；路线变更、危险品合规放行及客户交付承诺均需人工审批，且替代港资质、申报截止时间与 ETA 等关键信息缺失。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "v0.1.0"
+}

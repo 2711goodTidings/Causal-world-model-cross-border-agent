@@ -1,0 +1,81 @@
+{
+  "case_id": "CASE-EXT-NS-01",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-19"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前节点待命，向承运人/港口代理发起信号与在港状态核实，暂不做任何改港、改配或对外承诺",
+      "preconditions": [
+        "仅执行信息核实类动作，不涉及路线变更、订舱变更或费用承诺",
+        "核实结果回填前不对外发布ETA或交付承诺"
+      ],
+      "expected_effect": "以低成本确认货物是否实际在港及信号缺失原因，为后续决策提供依据",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动改港/改配预案评估（备选港口容量、DG资质、海关时段、船期DG申报截止），形成方案后提交人工审批",
+      "preconditions": [
+        "需人工审批路线变更",
+        "需人工签核DG放行与DG申报",
+        "改配需新承运人DG批准",
+        "需确认alternative_port_capacity、alternative_port_dg_qualified、latest_customs_slot、vessel_dg_declaration_deadline"
+      ],
+      "expected_effect": "在客户交期临近情况下缩短决策时延，但需人工批准后方可执行",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按不可抗力/延误索赔路径准备材料并评估延误成本与交付承诺，提交人工复核",
+      "preconditions": [
+        "force_majeure_claim_requires_human_review",
+        "delay_cost_commitment_requires_human_approval",
+        "compensation_or_delivery_commitment_requires_human_approval",
+        "需先确认delay_type与eta"
+      ],
+      "expected_effect": "保留索赔与成本追偿选项，但当前证据不足以支撑主张",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "观测仅为低置信度no_signal（confidence 0.3），事件未确认；货物为UN3480危险品且packing_cert.cert_no缺失（PC-PENDING），涉及DG放行、DG申报、路线变更、改配承运人DG批准及交付/费用承诺等均需人工签核，且alternative_port_capacity、port_dg_qualified、eta、delay_type等关键字段未知。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "no_signal观测置信度仅0.3，事件是否成立未确认"
+  ],
+  "context_version": "0.1.0"
+}

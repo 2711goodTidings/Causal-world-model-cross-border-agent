@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "向船公司/货代查询替代船期、危险品申报截止时间及替代港口舱位容量，仅作信息收集，不提交改订舱或改挂申请",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果不构成改订舱承诺"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity三项未知字段，为后续人工决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "在取得替代船期与危险品申报截止时间后，提交改订舱/改挂方案，由人工审批并完成危险品放行签署",
+      "preconditions": [
+        "A1查询结果已回填",
+        "替代船期可满足2027-01-15交付日",
+        "危险品申报截止时间可满足",
+        "人工审批与DG放行签署到位"
+      ],
+      "expected_effect": "在合规前提下锁定替代舱位，降低到港延误与客户交付风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持当前订舱与航线不变，仅监控船期并同步客户交付风险",
+      "preconditions": [
+        "当前订舱仍有效",
+        "客户可接受潜在延误"
+      ],
+      "expected_effect": "不产生改订舱成本，但到港延误与交付风险保持",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "待指定（航线变更审批人/DG放行签署人）",
+    "reason": "约束要求route_change_requires_human_approval与dg_release_requires_human_signoff；且替代船期、危险品申报截止时间、替代港口容量均未知，查询不等于采纳改订舱，需人工审批后方可执行A2"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule未知",
+    "vessel_dg_declaration_deadline未知",
+    "alternative_port_capacity未知",
+    "packing_cert证书编号为PC-PENDING，需确认有效状态",
+    "OBS-003仅给出estimated_delay_1_days，实际延误幅度未确认"
+  ],
+  "context_version": "0.1.0"
+}

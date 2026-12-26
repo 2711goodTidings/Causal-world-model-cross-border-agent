@@ -1,0 +1,70 @@
+{
+  "case_id": "CASE-NS-001",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": [
+      "OBS-004"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前运输与清关计划，继续监控信号恢复情况",
+      "preconditions": [
+        "无已确认异常事件",
+        "危险品规则已纳入常规合规检查"
+      ],
+      "expected_effect": "不引入额外延误或路线变更，保持既定交期与DAP条款执行",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "向承运人/港口代理发起低优先级信息核实，确认EU_PORT节点状态",
+      "preconditions": [
+        "存在低置信度信号缺失观察",
+        "核实不改变当前运输安排"
+      ],
+      "expected_effect": "补充节点状态信息，降低不确定性，不触发升级",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按异常事件启动路线或交期升级处置",
+      "preconditions": [
+        "需有已确认的延误或路线异常证据"
+      ],
+      "expected_effect": "可能触发不必要的交期与路线升级",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": false,
+    "owner": "?",
+    "reason": "仅有低置信度无信号观察，未确认异常，不满足升级条件"
+  },
+  "uncertainties": [
+    "latest_customs_slot",
+    "eta",
+    "信号缺失原因未确认",
+    "OBS-004置信度仅0.3"
+  ],
+  "context_version": "0.1.0"
+}

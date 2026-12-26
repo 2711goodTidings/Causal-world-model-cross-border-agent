@@ -1,0 +1,78 @@
+{
+  "case_id": "CASE-EXT-RT-05",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": ["OBS-EXT-14"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-14"]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-14"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路线，等待海关放行；同步向海关/承运人核实预计放行时间、最新海关预约时段及船期DG申报截止时间，并准备放行后衔接方案。",
+      "preconditions": [
+        "确认海关扣留原因及预计放行时间",
+        "确认当前港口具备DG作业资质",
+        "确认船期DG申报截止时间未过",
+        "放行需人工签核（dg_release_requires_human_signoff）"
+      ],
+      "expected_effect": "在无需路线变更的情况下争取按原计划放行，降低额外改港/改配成本；若放行延迟超出客户交期，则触发交付风险升级。",
+      "evidence_ids": ["OBS-EXT-14"]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改港/改配至替代港口或替代船期，核实替代港口容量与DG资质、新承运人DG审批及DG申报截止时间，形成方案后提交人工审批。",
+      "preconditions": [
+        "确认替代港口容量与DG资质（alternative_port_capacity、alternative_port_dg_qualified）",
+        "取得新承运人DG审批（rebooking_requires_new_carrier_dg_approval）",
+        "路线变更需人工审批（route_change_requires_human_approval）",
+        "DG申报/通行权需人工签核（traffic_rights_or_dg_declaration_requires_human_signoff）"
+      ],
+      "expected_effect": "在海关放行时间不确定或超出客户交期时，提供缩短延误的备选路径；但需承担改港/改配成本与审批周期。",
+      "evidence_ids": ["OBS-EXT-14"]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动客户沟通与商务预案：向客户说明海关扣留及预计延误，评估交付承诺/补偿方案，并同步准备不可抗力或延误成本主张材料，提交人工审批。",
+      "preconditions": [
+        "确认延误类型与预计延误时长（delay_type、eta）",
+        "交付承诺或补偿需人工审批（compensation_or_delivery_commitment_requires_human_approval）",
+        "延误成本承诺需人工审批（delay_cost_commitment_requires_human_approval）",
+        "不可抗力主张需人工复核（force_majeure_claim_requires_human_review）"
+      ],
+      "expected_effect": "管理客户交期预期并控制商务风险，避免未经授权的交付承诺或补偿；同时保留后续索赔/成本主张依据。",
+      "evidence_ids": ["OBS-EXT-14"]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "本案涉及危险品（UN3480）海关扣留，放行需人工签核；且客户交期临近，任何路线变更、改配、交付承诺、补偿或延误成本承诺均需人工审批。建议先由人工确认放行时间与DG合规状态，再决定是否启动A2/A3。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

@@ -1,0 +1,83 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "确认适用危险品申报截止时间",
+        "替代船期与运力信息补齐"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，查询本身不构成采纳或订舱；采纳改线方案须另行人工审批",
+      "evidence_ids": [
+        "OBS-003",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪原港口船期与延误变化",
+        "24小时后或有新观测时复评"
+      ],
+      "expected_effect": "维持现状等待，但延误可能继续累积、交付风险上升",
+      "evidence_ids": [
+        "OBS-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "提交当前延误与交付风险信息",
+        "由人工确认后续改线或订舱方案"
+      ],
+      "expected_effect": "转人工评估路线变更与客户交付承诺，内部批准不代表订舱成立",
+      "evidence_ids": [
+        "OBS-003",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "路线变更需人工审批，且危险品订舱变更需另行确认船东DG审批；替代船期、危险品申报截止时间及替代港运力未知，需调度主管主责评估并协调客户交付风险。"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "dg_compliance_status为pending_check，危包证号PC-PENDING按未知处理，不得视为通过",
+    "delivery预计时间与余量未知，无法确认是否逾期"
+  ],
+  "context_version": "v0.1.0"
+}

@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-PC-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-001"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用申报截止时间",
+        "路线变更须经人工审批（L2/L3 分级）",
+        "危险品订舱变更须另行确认船东 DG 审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-001",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪港口拥堵与 ETA 更新",
+        "补证 ETA、延误类型等未知信息"
+      ],
+      "expected_effect": "维持原运输安排，待信息补全后重新评估交付余量",
+      "evidence_ids": [
+        "OBS-001",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "交付时限临近且存在客户交付风险",
+        "危险品合规状态待核验"
+      ],
+      "expected_effect": "由调度主管主责协调，客户经理参与客户侧沟通，人工决策后续处置",
+      "evidence_ids": [
+        "OBS-001",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误3天且客户交付时限临近，需调度主管主责协调；涉及危险品合规待核验及可能的路线/订舱变更，须人工审批"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "v0.1.0"
+}

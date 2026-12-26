@@ -1,0 +1,79 @@
+{
+  "case_id": "CASE-EXT-NS-02",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": ["OBS-EXT-20"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": ["OBS-EXT-20"]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": ["OBS-EXT-20"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前节点并补充信号核验：向承运人/港口代理索取最新状态与ETA，确认是否仅为信号缺失，暂不改变航线或作出交付承诺。",
+      "preconditions": [
+        "联系承运人/港口代理核实EU_PORT状态",
+        "获取最新ETA与延误类型",
+        "不触发航线变更、DG放行或赔偿承诺"
+      ],
+      "expected_effect": "以低置信度异常为起点完成事实核验，避免在信息不足时触发需人工审批的变更。",
+      "evidence_ids": ["OBS-EXT-20"]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估替代港口方案并提交人工审批：核实替代港口容量、DG资质、海关时段及新承运人DG批准后，由人工决定是否改港/改配。",
+      "preconditions": [
+        "alternative_port_capacity已确认",
+        "alternative_port_dg_qualified已确认",
+        "latest_customs_slot已确认",
+        "route_change_requires_human_approval已获批准",
+        "rebooking_requires_new_carrier_dg_approval已获批准"
+      ],
+      "expected_effect": "在人工批准前提下降低到港延误与客户交付风险。",
+      "evidence_ids": ["OBS-EXT-20"]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动DG放行与客户沟通的人工升级流程：由人工审核DG放行、延误成本承诺及客户交付承诺，并同步补全危险品申报与包装证明信息。",
+      "preconditions": [
+        "dg_release_requires_human_signoff已获签核",
+        "traffic_rights_or_dg_declaration_requires_human_signoff已获签核",
+        "compensation_or_delivery_commitment_requires_human_approval已获批准",
+        "delay_cost_commitment_requires_human_approval已获批准",
+        "cargo.packing_cert.cert_no已补全"
+      ],
+      "expected_effect": "在合规签核下管理客户交付风险与延误成本，避免未经授权的承诺。",
+      "evidence_ids": ["OBS-EXT-20"]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "当前仅有低置信度no_signal证据，且涉及危险品、航线变更、DG放行、赔偿/交付承诺等多项需人工审批事项；应先由人工核验信号与ETA，再决定是否启动改港或DG放行升级。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

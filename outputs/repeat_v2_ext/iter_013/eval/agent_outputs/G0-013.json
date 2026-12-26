@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-EXT-BD-03",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-03"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "在现港口等待并维持原海运计划，同时向客户通报预计4天延误并申请交付期限豁免",
+      "preconditions": [
+        "确认现港口具备UN3480危险品作业资质",
+        "取得有效危险品订舱批准号",
+        "完成危险品申报并满足船公司申报截止时间",
+        "客户交付期限豁免或补偿承诺须经人工审批"
+      ],
+      "expected_effect": "避免改港与重新订舱风险，但到货时间预计延后约4天，客户交付风险仍存在",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改港至备选港口并重新订舱，由新承运人完成危险品审批后转运至匈牙利",
+      "preconditions": [
+        "核实备选港口容量与危险品作业资质",
+        "确认最新海关预约时段",
+        "取得新承运人危险品订舱批准",
+        "完成危险品申报并由人工签核",
+        "改港与重新订舱须经人工审批"
+      ],
+      "expected_effect": "可能缩短延误，但需重新完成危险品审批与申报，存在额外成本与时间不确定性",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，仅持续监控并等待补充信息后再决策",
+      "preconditions": [
+        "补充获取备选港口容量、海关时段、ETA与延误类型等信息"
+      ],
+      "expected_effect": "不产生即时成本，但延误与客户交付风险可能扩大",
+      "evidence_ids": [
+        "OBS-EXT-03"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "路线变更、危险品放行、改港与重新订舱、交付承诺或补偿、延误成本承诺及不可抗力主张均需人工审批或签核；且危险品订舱批准号、申报截止时间、备选港口资质与ETA等关键字段缺失。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

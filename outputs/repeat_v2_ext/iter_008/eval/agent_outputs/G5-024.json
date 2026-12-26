@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-IM-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-06"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质及适用申报截止时间",
+        "替代港运力与清关时隙待确认",
+        "采纳改线方案须按分级审批，危险品订舱变更须另行取得船东 DG 审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-06",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "维持监测，24 小时后或有新观测时复评",
+        "补齐 ETA、延误类型等必要信息后再评估交付风险"
+      ],
+      "expected_effect": "暂不累加延误，等待补充证据后复评",
+      "evidence_ids": [
+        "OBS-EXT-06",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "存在交付节点临近与危险品合规待核事项",
+        "路线切换、危险品放行及客户承诺须人工审批"
+      ],
+      "expected_effect": "由人工确认处置方向与审批路径",
+      "evidence_ids": [
+        "OBS-EXT-06",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": false,
+    "owner": "dispatch_manager",
+    "reason": "当前仅有单一低置信度拥堵观测（估计延误 3 天，置信度 0.55），ETA、延误类型、替代港运力及危险品合规信息均未知，暂无可信异常信号；维持监测并在 24 小时后或有新观测时复评，若出现新证据再按 port_congestion 升级调度主管。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "危包证号 PC-PENDING 按未知处理，不得视为通过",
+    "dg_compliance_status 为 pending_check，尚未确认合规"
+  ],
+  "context_version": "v0.1.0"
+}

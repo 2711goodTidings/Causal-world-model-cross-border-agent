@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-EXT-RT-02",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-11"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前EU_PORT挂靠与既有海运计划，等待拥堵缓解，同时向承运人核实DG舱位、船期与ETA，并跟踪港口DG放行条件",
+      "preconditions": [
+        "确认EU_PORT具备DG作业资质",
+        "取得承运人DG订舱批准与船期确认",
+        "核实packing_cert.cert_no有效且与UN3480海运要求一致"
+      ],
+      "expected_effect": "在不动用改港或改配资源的前提下保留原计划，但预计到港与交付时间存在约3天延迟风险",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠备选港口并安排后续陆运至匈牙利，由人工审批改港、DG申报与费用承诺",
+      "preconditions": [
+        "alternative_port_capacity已确认",
+        "alternative_port_dg_qualified已确认",
+        "route_change_requires_human_approval已获批准",
+        "dg_release_requires_human_signoff已获签署",
+        "rebooking_requires_new_carrier_dg_approval已获批准",
+        "delay_cost_commitment_requires_human_approval已获批准"
+      ],
+      "expected_effect": "可能缩短港口滞留时间，但需新增改港、DG申报与陆运成本，且交付时间仍不确定",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂缓处置并升级人工复核，先补齐备选港口容量与DG资质、最新报关时段、DG订舱批准号、船公司DG申报截止时间及ETA等未知字段后再决策",
+      "preconditions": [
+        "human_escalation.required为true",
+        "owner完成人工复核",
+        "unknown_fields补齐"
+      ],
+      "expected_effect": "避免在DG合规与费用承诺未确认前做出不可逆的改港或改配决定，但处置时间延长",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）海运合规、改港/改配需人工审批、DG放行与申报需人工签署、费用与交付承诺需人工批准，且alternative_port_capacity、port_dg_qualified、dg_booking_approval_ref、vessel_dg_declaration_deadline、eta、delay_type及packing_cert.cert_no等关键字段缺失，无法在无人复核下确认处置方案"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "CASE-EXT-RT-08",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": ["OBS-EXT-17"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-17"]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-17"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实替代港运力与适用申报截止时间",
+        "采纳改线方案前须按 RULE-002 完成分级人工审批",
+        "危险品订舱变更须另行确认船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，查询本身不构成采纳或订舱；替代港运力未知，暂不能确认可替代",
+      "evidence_ids": ["OBS-EXT-17", "RULE-002"]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪原港口延误变化",
+        "24 小时后或有新观测时复评，取较早者"
+      ],
+      "expected_effect": "延误可能继续增加（模拟显示每轮 +2 天），交付风险上升；达到阈值须转人工升级",
+      "evidence_ids": ["OBS-EXT-17"]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "路线变更须人工审批",
+        "客户交付承诺或补偿须人工审批",
+        "危险品合规放行须人工签核"
+      ],
+      "expected_effect": "由调度主管主责人工复核路线变更与交付风险，客户经理参与客户侧确认；模拟提交人工处理，仍待确认",
+      "evidence_ids": ["OBS-EXT-17", "RULE-001", "RULE-002"]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "route_changed 事件须人工审批；路线变更、危险品合规放行及客户交付承诺均需人工签核，且替代港资质、运力与申报截止时间等关键信息缺失，需调度主管主责升级复核"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "delivery.status/basis/estimated/slack_days 未知",
+    "dg_compliance_status 为 pending_check，未知合规信息不表示已通过",
+    "evidence_pack_status 为 missing"
+  ],
+  "context_version": "v0.1.0"
+}

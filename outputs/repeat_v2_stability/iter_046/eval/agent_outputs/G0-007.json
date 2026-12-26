@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-PC-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-001"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持原港等待，监控拥堵缓解并同步客户交付风险",
+      "preconditions": [
+        "确认EU_PORT拥堵预计延迟3天",
+        "确认EU_PORT具备危险品作业资质",
+        "取得船公司危险品订舱与申报截止时间"
+      ],
+      "expected_effect": "避免未经批准改港，但存在到达延迟与客户交付风险",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠备选港口并重新订舱",
+      "preconditions": [
+        "核实备选港口容量与危险品资质",
+        "取得路线变更人工审批",
+        "取得新承运人危险品订舱批准"
+      ],
+      "expected_effect": "可能缩短港口等待，但需人工审批且存在额外成本与时间不确定性",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动人工升级，由负责人评估改港、延误成本与交付承诺",
+      "preconditions": [
+        "确认客户交付截止日临近",
+        "确认危险品规则适用",
+        "确认路线变更、危险品放行及交付承诺均需人工签核"
+      ],
+      "expected_effect": "在授权范围内形成可执行处置方案并控制合规风险",
+      "evidence_ids": [
+        "OBS-001"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "范",
+    "reason": "存在港口拥堵导致的到达延迟与客户交付风险，且路线变更、危险品放行、重新订舱、延误成本及交付承诺均需人工审批或签核；同时备选港口容量、危险品资质、订舱批准、申报截止时间及ETA等关键字段未知。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

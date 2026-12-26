@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-BD-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-01"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    },
+    {
+      "affected_node": "EU_PORT",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前EU_PORT挂靠，等待拥堵缓解后按原计划安排DG放行与提货",
+      "preconditions": [
+        "port_dg_qualified已确认",
+        "dg_release_requires_human_signoff已取得人工签署",
+        "vessel_dg_declaration_deadline未过期",
+        "eta已更新并确认"
+      ],
+      "expected_effect": "避免改港与重新订舱带来的DG审批风险，但预计到港延迟约4天，客户交付风险上升",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠备选港口并重新订舱，同步启动DG申报与放行审批",
+      "preconditions": [
+        "alternative_port_capacity已确认",
+        "alternative_port_dg_qualified已确认",
+        "route_change_requires_human_approval已取得人工批准",
+        "rebooking_requires_new_carrier_dg_approval已取得新承运人DG批准",
+        "traffic_rights_or_dg_declaration_requires_human_signoff已取得人工签署",
+        "latest_customs_slot已确认"
+      ],
+      "expected_effect": "可能缩短到港延迟并降低客户交付风险，但需完成改港、重新订舱与DG审批，存在额外成本与不确定性",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂缓处置，先补齐关键未知字段并提交人工评审后再决定是否改港或索赔",
+      "preconditions": [
+        "alternative_port_capacity、latest_customs_slot、port_dg_qualified、alternative_port_dg_qualified、dg_booking_approval_ref、vessel_dg_declaration_deadline、eta、delay_type、cargo.packing_cert.cert_no已补齐",
+        "force_majeure_claim_requires_human_review已安排人工评审",
+        "delay_cost_commitment_requires_human_approval已取得人工批准"
+      ],
+      "expected_effect": "降低误判与违规风险，但处置时间延长，客户交付风险可能进一步上升",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）海运放行、改港与重新订舱需人工批准，且存在客户交付期限临近、补偿或交付承诺、延误成本承诺及不可抗力索赔等需人工审批事项；同时alternative_port_capacity、latest_customs_slot、port_dg_qualified、alternative_port_dg_qualified、dg_booking_approval_ref、vessel_dg_declaration_deadline、eta、delay_type、cargo.packing_cert.cert_no等关键字段缺失，需人工评审后再决策。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

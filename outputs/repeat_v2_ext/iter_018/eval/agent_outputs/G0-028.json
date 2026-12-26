@@ -1,0 +1,79 @@
+{
+  "case_id": "CASE-EXT-NS-01",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-19"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "在信号不足情况下维持当前节点等待，向承运人/港口代理发起人工核实（船期、DG申报截止、ETA），暂不做任何改港或改配",
+      "preconditions": [
+        "人工核实信号中断原因与当前船舶/货物状态",
+        "确认DG申报截止时间与港口DG资质"
+      ],
+      "expected_effect": "在不触发需人工审批的改港/改配/承诺类动作前提下，补齐关键未知字段并确认是否构成实质延误",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动改港至备选港口并申请新承运人DG订舱",
+      "preconditions": [
+        "alternative_port_capacity 与 alternative_port_dg_qualified 已确认",
+        "route_change_requires_human_approval 已获人工批准",
+        "rebooking_requires_new_carrier_dg_approval 已获新承运人DG批准",
+        "dg_booking_approval_ref 已取得"
+      ],
+      "expected_effect": "规避当前港口潜在延误，但需多项人工签核且存在DG订舱被拒风险",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "向客户发出延误预警并承诺补偿或交付时间",
+      "preconditions": [
+        "delay_type 与 eta 已确认",
+        "compensation_or_delivery_commitment_requires_human_approval 已获人工批准",
+        "delay_cost_commitment_requires_human_approval 已获人工批准"
+      ],
+      "expected_effect": "降低客户交付风险感知，但在ETA与延误类型未知时可能形成不当承诺",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "观测置信度仅0.3且为no_signal，事件仅为疑似；涉及危险品（UN3480）海运、改港/改配/补偿承诺均需人工审批与DG签核，且alternative_port_capacity、port_dg_qualified、eta、delay_type、packing_cert.cert_no等关键字段未知，需人工核实后再决策"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

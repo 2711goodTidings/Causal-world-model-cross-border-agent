@@ -1,0 +1,85 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002",
+      "SRC-025"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路线，等待海关查验结果与最新清关时段，同时向关务经理升级并每日跟踪",
+      "preconditions": [
+        "海关查验结果尚未知",
+        "未获得改道所需人工批准"
+      ],
+      "expected_effect": "在不确定条件下维持合规，避免未经批准的路线变更，并尽早获取查验与清关时段信息",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改道至替代港口以规避当前海关节点",
+      "preconditions": [
+        "获得关务经理人工批准",
+        "确认替代港口容量",
+        "确认危险品运输合规与包装证书有效"
+      ],
+      "expected_effect": "可能缩短当前节点滞留，但引入路线变更与危险品合规风险",
+      "evidence_ids": [
+        "SRC-003",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按原计划继续运输，不采取额外跟踪或升级措施",
+      "preconditions": [
+        "无"
+      ],
+      "expected_effect": "无实质缓解，交付风险与信息缺口持续存在",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "关务经理",
+    "reason": "海关查验结果与最新清关时段未知，且路线变更需人工批准；客户交付期限临近，需关务经理升级处置"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity"
+  ],
+  "context_version": "0.1.0"
+}

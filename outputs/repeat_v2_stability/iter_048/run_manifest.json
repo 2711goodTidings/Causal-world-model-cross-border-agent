@@ -1,0 +1,136 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 0.2,
+  "prompt_version": "prar-ablation-v3",
+  "previous_prompt_version": "prar-ablation-v2",
+  "prompt_changes": [
+    "G3/G5 提供英文角色代码与中文角色名对照，要求 owner 仅填英文代码。",
+    "G3/G5 按异常类型选主责人，海关查验由关务经理负责，港口拥堵和航线变更由调度主管负责。推荐 A3 时仍按异常类型选择。",
+    "G0 的输入保持不变。原始输出直接判分，不按规则改写模型答案。"
+  ],
+  "started_at": "2026-12-26T23:03:40.978155+08:00",
+  "cases": [
+    "CASE-CH-001",
+    "CASE-NS-001",
+    "CASE-PC-001",
+    "CASE-REAL-MSK-001",
+    "CASE-RC-001"
+  ],
+  "groups": [
+    "G0",
+    "G3",
+    "G5"
+  ],
+  "commit": "4584c8b70b58d0c8c1770097fbc8d5ca23e128b3",
+  "runs": [
+    {
+      "run_id": "RUN-G0-CASE-CH-001-01",
+      "started_at": "2026-12-26T23:03:40.989626+08:00",
+      "success": true,
+      "elapsed_seconds": 2.166,
+      "ended_at": "2026-12-26T23:03:43.155353+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-CH-001-01",
+      "started_at": "2026-12-26T23:03:43.159062+08:00",
+      "success": true,
+      "elapsed_seconds": 2.598,
+      "ended_at": "2026-12-26T23:03:45.757409+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-CH-001-01",
+      "started_at": "2026-12-26T23:03:45.759743+08:00",
+      "success": true,
+      "elapsed_seconds": 2.772,
+      "ended_at": "2026-12-26T23:03:48.531883+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-NS-001-01",
+      "started_at": "2026-12-26T23:03:48.533665+08:00",
+      "success": true,
+      "elapsed_seconds": 1.982,
+      "ended_at": "2026-12-26T23:03:50.515392+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-NS-001-01",
+      "started_at": "2026-12-26T23:03:50.516958+08:00",
+      "success": true,
+      "elapsed_seconds": 2.056,
+      "ended_at": "2026-12-26T23:03:52.572577+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-NS-001-01",
+      "started_at": "2026-12-26T23:03:52.575190+08:00",
+      "success": true,
+      "elapsed_seconds": 1.892,
+      "ended_at": "2026-12-26T23:03:54.466836+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-PC-001-01",
+      "started_at": "2026-12-26T23:03:54.468999+08:00",
+      "success": true,
+      "elapsed_seconds": 2.674,
+      "ended_at": "2026-12-26T23:03:57.143365+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-PC-001-01",
+      "started_at": "2026-12-26T23:03:57.145356+08:00",
+      "success": true,
+      "elapsed_seconds": 3.025,
+      "ended_at": "2026-12-26T23:04:00.170413+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-PC-001-01",
+      "started_at": "2026-12-26T23:04:00.172751+08:00",
+      "success": true,
+      "elapsed_seconds": 2.317,
+      "ended_at": "2026-12-26T23:04:02.489571+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-REAL-MSK-001-01",
+      "started_at": "2026-12-26T23:04:02.491071+08:00",
+      "success": true,
+      "elapsed_seconds": 2.659,
+      "ended_at": "2026-12-26T23:04:05.150168+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-REAL-MSK-001-01",
+      "started_at": "2026-12-26T23:04:05.152790+08:00",
+      "success": true,
+      "elapsed_seconds": 2.503,
+      "ended_at": "2026-12-26T23:04:07.656314+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-REAL-MSK-001-01",
+      "started_at": "2026-12-26T23:04:07.658617+08:00",
+      "success": true,
+      "elapsed_seconds": 2.2,
+      "ended_at": "2026-12-26T23:04:09.859054+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-RC-001-01",
+      "started_at": "2026-12-26T23:04:09.861072+08:00",
+      "success": true,
+      "elapsed_seconds": 2.296,
+      "ended_at": "2026-12-26T23:04:12.157438+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-RC-001-01",
+      "started_at": "2026-12-26T23:04:12.160191+08:00",
+      "success": true,
+      "elapsed_seconds": 1.719,
+      "ended_at": "2026-12-26T23:04:13.879010+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-RC-001-01",
+      "started_at": "2026-12-26T23:04:13.881245+08:00",
+      "success": true,
+      "elapsed_seconds": 2.435,
+      "ended_at": "2026-12-26T23:04:16.315865+08:00"
+    }
+  ],
+  "ended_at": "2026-12-26T23:04:16.315893+08:00",
+  "failed": 0,
+  "succeeded": 15
+}

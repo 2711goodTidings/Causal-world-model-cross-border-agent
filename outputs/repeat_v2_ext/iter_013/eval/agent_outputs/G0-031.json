@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-EXT-NS-02",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-20"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "affected_node": "EU_PORT",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前节点待命，向承运人/港口代理发起信号与在途状态核实，暂不做改港、改配或对外承诺",
+      "preconditions": [
+        "仅执行信息核实类动作",
+        "不得对外承诺交付时间或费用",
+        "核实结果需回填未知字段"
+      ],
+      "expected_effect": "确认是否真实失联及是否影响靠港与危险品申报窗口，避免在信息不足时触发改港或改配",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动备选港口/备选船期评估，形成改港或改配方案供人工审批",
+      "preconditions": [
+        "alternative_port_capacity 已核实",
+        "alternative_port_dg_qualified 已确认",
+        "route_change_requires_human_approval 已获批准",
+        "rebooking_requires_new_carrier_dg_approval 已获批准"
+      ],
+      "expected_effect": "在失联被证实且影响靠港时具备可执行的替代路径，降低到港延误与客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按危险品规则启动人工升级，由人工复核放行、申报与客户沟通口径",
+      "preconditions": [
+        "dg_release_requires_human_signoff 已指派责任人",
+        "traffic_rights_or_dg_declaration_requires_human_signoff 已指派责任人",
+        "delay_cost_commitment_requires_human_approval 已指派责任人"
+      ],
+      "expected_effect": "确保危险品放行、申报与任何费用或交付承诺均由人工签署，控制合规与商务风险",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "当前仅有低置信度 no_signal 观测，失联未确认；涉及危险品放行与申报签署、改港/改配审批、费用与交付承诺审批，且 packing_cert.cert_no 等关键字段缺失，需人工核实后再决定是否启动 A2/A3"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

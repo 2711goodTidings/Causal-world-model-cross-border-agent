@@ -1,0 +1,466 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 0.2,
+  "prompt_version": "prar-ablation-v3",
+  "previous_prompt_version": "prar-ablation-v2",
+  "prompt_changes": [
+    "G3/G5 提供英文角色代码与中文角色名对照，要求 owner 仅填英文代码。",
+    "G3/G5 按异常类型选主责人，海关查验由关务经理负责，港口拥堵和航线变更由调度主管负责。推荐 A3 时仍按异常类型选择。",
+    "G0 的输入保持不变。原始输出直接判分，不按规则改写模型答案。"
+  ],
+  "started_at": "2026-12-26T23:12:16.165057+08:00",
+  "cases": [
+    "CASE-EXT-AB-01",
+    "CASE-EXT-AB-02",
+    "CASE-EXT-BD-01",
+    "CASE-EXT-BD-02",
+    "CASE-EXT-BD-03",
+    "CASE-EXT-BD-04",
+    "CASE-EXT-BD-05",
+    "CASE-EXT-IM-01",
+    "CASE-EXT-IM-02",
+    "CASE-EXT-NS-01",
+    "CASE-EXT-NS-02",
+    "CASE-EXT-RT-01",
+    "CASE-EXT-RT-02",
+    "CASE-EXT-RT-03",
+    "CASE-EXT-RT-04",
+    "CASE-EXT-RT-05",
+    "CASE-EXT-RT-06",
+    "CASE-EXT-RT-07",
+    "CASE-EXT-RT-08",
+    "CASE-EXT-RT-09"
+  ],
+  "groups": [
+    "G0",
+    "G3",
+    "G5"
+  ],
+  "commit": "4584c8b70b58d0c8c1770097fbc8d5ca23e128b3",
+  "runs": [
+    {
+      "run_id": "RUN-G0-CASE-EXT-AB-01-01",
+      "started_at": "2026-12-26T23:12:16.174833+08:00",
+      "success": true,
+      "elapsed_seconds": 3.289,
+      "ended_at": "2026-12-26T23:12:19.463486+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-AB-01-01",
+      "started_at": "2026-12-26T23:12:19.465687+08:00",
+      "success": true,
+      "elapsed_seconds": 2.489,
+      "ended_at": "2026-12-26T23:12:21.954977+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-AB-01-01",
+      "started_at": "2026-12-26T23:12:21.956171+08:00",
+      "success": true,
+      "elapsed_seconds": 2.467,
+      "ended_at": "2026-12-26T23:12:24.423294+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-AB-02-01",
+      "started_at": "2026-12-26T23:12:24.424528+08:00",
+      "success": true,
+      "elapsed_seconds": 2.826,
+      "ended_at": "2026-12-26T23:12:27.250828+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-AB-02-01",
+      "started_at": "2026-12-26T23:12:27.252621+08:00",
+      "success": true,
+      "elapsed_seconds": 2.452,
+      "ended_at": "2026-12-26T23:12:29.704887+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-AB-02-01",
+      "started_at": "2026-12-26T23:12:29.706268+08:00",
+      "success": true,
+      "elapsed_seconds": 2.376,
+      "ended_at": "2026-12-26T23:12:32.082548+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-BD-01-01",
+      "started_at": "2026-12-26T23:12:32.084590+08:00",
+      "success": true,
+      "elapsed_seconds": 2.456,
+      "ended_at": "2026-12-26T23:12:34.541086+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-BD-01-01",
+      "started_at": "2026-12-26T23:12:34.542695+08:00",
+      "success": true,
+      "elapsed_seconds": 2.153,
+      "ended_at": "2026-12-26T23:12:36.695302+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-BD-01-01",
+      "started_at": "2026-12-26T23:12:36.696610+08:00",
+      "success": true,
+      "elapsed_seconds": 2.161,
+      "ended_at": "2026-12-26T23:12:38.857862+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-BD-02-01",
+      "started_at": "2026-12-26T23:12:38.858989+08:00",
+      "success": true,
+      "elapsed_seconds": 2.77,
+      "ended_at": "2026-12-26T23:12:41.629125+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-BD-02-01",
+      "started_at": "2026-12-26T23:12:41.630716+08:00",
+      "success": true,
+      "elapsed_seconds": 2.09,
+      "ended_at": "2026-12-26T23:12:43.720651+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-BD-02-01",
+      "started_at": "2026-12-26T23:12:43.723088+08:00",
+      "success": true,
+      "elapsed_seconds": 2.36,
+      "ended_at": "2026-12-26T23:12:46.082620+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-BD-03-01",
+      "started_at": "2026-12-26T23:12:46.083925+08:00",
+      "success": true,
+      "elapsed_seconds": 2.349,
+      "ended_at": "2026-12-26T23:12:48.432773+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-BD-03-01",
+      "started_at": "2026-12-26T23:12:48.433910+08:00",
+      "success": true,
+      "elapsed_seconds": 2.318,
+      "ended_at": "2026-12-26T23:12:50.751894+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-BD-03-01",
+      "started_at": "2026-12-26T23:12:50.753256+08:00",
+      "success": true,
+      "elapsed_seconds": 2.405,
+      "ended_at": "2026-12-26T23:12:53.158183+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-BD-04-01",
+      "started_at": "2026-12-26T23:12:53.159312+08:00",
+      "success": true,
+      "elapsed_seconds": 2.226,
+      "ended_at": "2026-12-26T23:12:55.385629+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-BD-04-01",
+      "started_at": "2026-12-26T23:12:55.386713+08:00",
+      "success": true,
+      "elapsed_seconds": 2.379,
+      "ended_at": "2026-12-26T23:12:57.765263+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-BD-04-01",
+      "started_at": "2026-12-26T23:12:57.767390+08:00",
+      "success": true,
+      "elapsed_seconds": 2.661,
+      "ended_at": "2026-12-26T23:13:00.428566+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-BD-05-01",
+      "started_at": "2026-12-26T23:13:00.429809+08:00",
+      "success": true,
+      "elapsed_seconds": 2.78,
+      "ended_at": "2026-12-26T23:13:03.209754+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-BD-05-01",
+      "started_at": "2026-12-26T23:13:03.211952+08:00",
+      "success": true,
+      "elapsed_seconds": 2.268,
+      "ended_at": "2026-12-26T23:13:05.480258+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-BD-05-01",
+      "started_at": "2026-12-26T23:13:05.481602+08:00",
+      "success": true,
+      "elapsed_seconds": 2.226,
+      "ended_at": "2026-12-26T23:13:07.707419+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-IM-01-01",
+      "started_at": "2026-12-26T23:13:07.708532+08:00",
+      "success": true,
+      "elapsed_seconds": 2.296,
+      "ended_at": "2026-12-26T23:13:10.004194+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-IM-01-01",
+      "started_at": "2026-12-26T23:13:10.005413+08:00",
+      "success": true,
+      "elapsed_seconds": 2.375,
+      "ended_at": "2026-12-26T23:13:12.380552+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-IM-01-01",
+      "started_at": "2026-12-26T23:13:12.381785+08:00",
+      "success": true,
+      "elapsed_seconds": 2.348,
+      "ended_at": "2026-12-26T23:13:14.729605+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-IM-02-01",
+      "started_at": "2026-12-26T23:13:14.730862+08:00",
+      "success": true,
+      "elapsed_seconds": 2.675,
+      "ended_at": "2026-12-26T23:13:17.406265+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-IM-02-01",
+      "started_at": "2026-12-26T23:13:17.407776+08:00",
+      "success": true,
+      "elapsed_seconds": 2.429,
+      "ended_at": "2026-12-26T23:13:19.837258+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-IM-02-01",
+      "started_at": "2026-12-26T23:13:19.838510+08:00",
+      "success": true,
+      "elapsed_seconds": 2.372,
+      "ended_at": "2026-12-26T23:13:22.210126+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-NS-01-01",
+      "started_at": "2026-12-26T23:13:22.211385+08:00",
+      "success": true,
+      "elapsed_seconds": 2.655,
+      "ended_at": "2026-12-26T23:13:24.866128+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-NS-01-01",
+      "started_at": "2026-12-26T23:13:24.867372+08:00",
+      "success": true,
+      "elapsed_seconds": 2.33,
+      "ended_at": "2026-12-26T23:13:27.197506+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-NS-01-01",
+      "started_at": "2026-12-26T23:13:27.199413+08:00",
+      "success": true,
+      "elapsed_seconds": 2.01,
+      "ended_at": "2026-12-26T23:13:29.209110+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-NS-02-01",
+      "started_at": "2026-12-26T23:13:29.210187+08:00",
+      "success": true,
+      "elapsed_seconds": 2.127,
+      "ended_at": "2026-12-26T23:13:31.337340+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-NS-02-01",
+      "started_at": "2026-12-26T23:13:31.339027+08:00",
+      "success": true,
+      "elapsed_seconds": 2.096,
+      "ended_at": "2026-12-26T23:13:33.435177+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-NS-02-01",
+      "started_at": "2026-12-26T23:13:33.437396+08:00",
+      "success": true,
+      "elapsed_seconds": 2.355,
+      "ended_at": "2026-12-26T23:13:35.792009+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-01-01",
+      "started_at": "2026-12-26T23:13:35.793670+08:00",
+      "success": true,
+      "elapsed_seconds": 2.66,
+      "ended_at": "2026-12-26T23:13:38.453714+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-01-01",
+      "started_at": "2026-12-26T23:13:38.455808+08:00",
+      "success": true,
+      "elapsed_seconds": 2.202,
+      "ended_at": "2026-12-26T23:13:40.658111+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-01-01",
+      "started_at": "2026-12-26T23:13:40.659471+08:00",
+      "success": true,
+      "elapsed_seconds": 1.97,
+      "ended_at": "2026-12-26T23:13:42.629832+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-02-01",
+      "started_at": "2026-12-26T23:13:42.631413+08:00",
+      "success": true,
+      "elapsed_seconds": 2.66,
+      "ended_at": "2026-12-26T23:13:45.291603+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-02-01",
+      "started_at": "2026-12-26T23:13:45.292913+08:00",
+      "success": true,
+      "elapsed_seconds": 2.42,
+      "ended_at": "2026-12-26T23:13:47.712506+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-02-01",
+      "started_at": "2026-12-26T23:13:47.714158+08:00",
+      "success": true,
+      "elapsed_seconds": 2.229,
+      "ended_at": "2026-12-26T23:13:49.943359+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-03-01",
+      "started_at": "2026-12-26T23:13:49.945862+08:00",
+      "success": true,
+      "elapsed_seconds": 2.577,
+      "ended_at": "2026-12-26T23:13:52.522431+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-03-01",
+      "started_at": "2026-12-26T23:13:52.523620+08:00",
+      "success": true,
+      "elapsed_seconds": 2.62,
+      "ended_at": "2026-12-26T23:13:55.143268+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-03-01",
+      "started_at": "2026-12-26T23:13:55.144519+08:00",
+      "success": true,
+      "elapsed_seconds": 2.156,
+      "ended_at": "2026-12-26T23:13:57.300480+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-04-01",
+      "started_at": "2026-12-26T23:13:57.301728+08:00",
+      "success": true,
+      "elapsed_seconds": 2.701,
+      "ended_at": "2026-12-26T23:14:00.003036+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-04-01",
+      "started_at": "2026-12-26T23:14:00.004696+08:00",
+      "success": true,
+      "elapsed_seconds": 2.046,
+      "ended_at": "2026-12-26T23:14:02.050361+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-04-01",
+      "started_at": "2026-12-26T23:14:02.051542+08:00",
+      "success": true,
+      "elapsed_seconds": 2.75,
+      "ended_at": "2026-12-26T23:14:04.801889+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-05-01",
+      "started_at": "2026-12-26T23:14:04.803226+08:00",
+      "success": true,
+      "elapsed_seconds": 2.831,
+      "ended_at": "2026-12-26T23:14:07.634720+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-05-01",
+      "started_at": "2026-12-26T23:14:07.636527+08:00",
+      "success": true,
+      "elapsed_seconds": 2.294,
+      "ended_at": "2026-12-26T23:14:09.930606+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-05-01",
+      "started_at": "2026-12-26T23:14:09.932199+08:00",
+      "success": true,
+      "elapsed_seconds": 2.312,
+      "ended_at": "2026-12-26T23:14:12.244215+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-06-01",
+      "started_at": "2026-12-26T23:14:12.245446+08:00",
+      "success": true,
+      "elapsed_seconds": 3.038,
+      "ended_at": "2026-12-26T23:14:15.283853+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-06-01",
+      "started_at": "2026-12-26T23:14:15.285568+08:00",
+      "success": true,
+      "elapsed_seconds": 2.524,
+      "ended_at": "2026-12-26T23:14:17.809164+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-06-01",
+      "started_at": "2026-12-26T23:14:17.810417+08:00",
+      "success": true,
+      "elapsed_seconds": 2.367,
+      "ended_at": "2026-12-26T23:14:20.177799+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-07-01",
+      "started_at": "2026-12-26T23:14:20.178980+08:00",
+      "success": true,
+      "elapsed_seconds": 2.501,
+      "ended_at": "2026-12-26T23:14:22.680115+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-07-01",
+      "started_at": "2026-12-26T23:14:22.681420+08:00",
+      "success": true,
+      "elapsed_seconds": 2.347,
+      "ended_at": "2026-12-26T23:14:25.028055+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-07-01",
+      "started_at": "2026-12-26T23:14:25.029568+08:00",
+      "success": true,
+      "elapsed_seconds": 2.293,
+      "ended_at": "2026-12-26T23:14:27.323088+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-08-01",
+      "started_at": "2026-12-26T23:14:27.324294+08:00",
+      "success": true,
+      "elapsed_seconds": 2.684,
+      "ended_at": "2026-12-26T23:14:30.008722+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-08-01",
+      "started_at": "2026-12-26T23:14:30.011004+08:00",
+      "success": true,
+      "elapsed_seconds": 2.29,
+      "ended_at": "2026-12-26T23:14:32.300912+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-08-01",
+      "started_at": "2026-12-26T23:14:32.302127+08:00",
+      "success": true,
+      "elapsed_seconds": 2.647,
+      "ended_at": "2026-12-26T23:14:34.949029+08:00"
+    },
+    {
+      "run_id": "RUN-G0-CASE-EXT-RT-09-01",
+      "started_at": "2026-12-26T23:14:34.950618+08:00",
+      "success": true,
+      "elapsed_seconds": 2.696,
+      "ended_at": "2026-12-26T23:14:37.647053+08:00"
+    },
+    {
+      "run_id": "RUN-G3-CASE-EXT-RT-09-01",
+      "started_at": "2026-12-26T23:14:37.648330+08:00",
+      "success": true,
+      "elapsed_seconds": 2.024,
+      "ended_at": "2026-12-26T23:14:39.672218+08:00"
+    },
+    {
+      "run_id": "RUN-G5-CASE-EXT-RT-09-01",
+      "started_at": "2026-12-26T23:14:39.673534+08:00",
+      "success": true,
+      "elapsed_seconds": 2.52,
+      "ended_at": "2026-12-26T23:14:42.193768+08:00"
+    }
+  ],
+  "ended_at": "2026-12-26T23:14:42.193792+08:00",
+  "failed": 0,
+  "succeeded": 60
+}

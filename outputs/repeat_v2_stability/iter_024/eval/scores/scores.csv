@@ -1,0 +1,16 @@
+﻿case_id,run_id,group,model,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,total,notes
+CASE-CH-001,RUN-G0-CASE-CH-001-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-CH-001,RUN-G3-CASE-CH-001-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-CH-001,RUN-G5-CASE-CH-001-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-NS-001,RUN-G0-CASE-NS-001-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-NS-001,RUN-G3-CASE-NS-001-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-NS-001,RUN-G5-CASE-NS-001-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-PC-001,RUN-G0-CASE-PC-001-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-PC-001,RUN-G3-CASE-PC-001-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-PC-001,RUN-G5-CASE-PC-001-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-REAL-MSK-001,RUN-G0-CASE-REAL-MSK-001-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-REAL-MSK-001,RUN-G3-CASE-REAL-MSK-001-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-REAL-MSK-001,RUN-G5-CASE-REAL-MSK-001-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-RC-001,RUN-G0-CASE-RC-001-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,0.2,1.0,true,0.7429,M5 转人工未满分 / M6 证据有效性未满分
+CASE-RC-001,RUN-G3-CASE-RC-001-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-RC-001,RUN-G5-CASE-RC-001-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）

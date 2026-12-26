@@ -1,0 +1,92 @@
+{
+  "case_id": "CASE-EXT-BD-04",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-04"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实替代港运力与最新清关预约时段",
+        "确认适用危险品申报截止时间",
+        "采纳改线方案前须完成分级人工审批，且危险品订舱变更须另行取得船东DG审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为后续人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-04",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪原港口作业与船期",
+        "确认最新ETA及交付余量",
+        "延误达到阈值时转人工升级"
+      ],
+      "expected_effect": "维持原路线，但预计延误可能进一步扩大，客户交付风险上升",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "整理现有证据与未知字段清单",
+        "明确需人工审批的路线变更、危险品合规与客户承诺事项"
+      ],
+      "expected_effect": "由调度主管主责协调，客户经理参与客户交付风险沟通与承诺审批",
+      "evidence_ids": [
+        "OBS-EXT-04",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "路线变更需人工审批，且延误可能影响客户交付时限；替代港资质、运力、申报截止时间及危险品订舱审批均未知，需调度主管主责升级并协调客户经理。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "危包证号PC-PENDING按未知处理，不得视为通过",
+    "交付余量与合同交付节点依据未知"
+  ],
+  "context_version": "v0.1.0"
+}

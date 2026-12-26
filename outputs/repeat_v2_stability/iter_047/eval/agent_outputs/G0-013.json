@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询并核实替代船期、危险品申报截止时间及替代港口舱位容量，仅作信息收集，不采纳改订舱",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果需人工复核后方可进入订舱决策"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity三项未知字段，为后续人工决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "提交人工审批，评估是否采纳改订舱或改挂方案",
+      "preconditions": [
+        "已完成替代船期与危险品申报截止时间核实",
+        "危险品规则适用性已确认",
+        "取得人工审批与危险品放行签署"
+      ],
+      "expected_effect": "在满足危险品规则与人工审批要求的前提下确定是否变更运输安排",
+      "evidence_ids": [
+        "SRC-001",
+        "SRC-024",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持当前订舱与船期不变，继续监控船期变化",
+      "preconditions": [
+        "当前船期仍有效",
+        "客户交付期限风险可接受"
+      ],
+      "expected_effect": "不改变现有运输安排，但可能保留到达延迟与客户交付风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "待指定（危险品运输与航线变更审批人）",
+    "reason": "route_change_requires_human_approval与dg_release_requires_human_signoff均适用，且替代船期、危险品申报截止时间与替代港口容量未知，查询结果不得直接视为采纳改订舱"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "packing_cert.cert_no为PC-PENDING，危险品放行前需确认有效证书",
+    "owner未指定"
+  ],
+  "context_version": "0.1.0"
+}

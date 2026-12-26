@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-RT-08",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-17"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-17"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-17"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "在现EU_PORT节点等待并核实替代港口容量、海关时段及DG资质后，由人工审批改港/改期方案",
+      "preconditions": [
+        "确认alternative_port_capacity",
+        "确认latest_customs_slot",
+        "确认port_dg_qualified或alternative_port_dg_qualified",
+        "取得route_change_requires_human_approval人工批准",
+        "取得dg_release_requires_human_signoff人工签署"
+      ],
+      "expected_effect": "在满足DG与人工审批要求的前提下确定可行改港方案，降低到货延误与客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-17"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "重新订舱并更换承运人，需取得新承运人DG批准及DG申报人工签署",
+      "preconditions": [
+        "取得rebooking_requires_new_carrier_dg_approval",
+        "取得traffic_rights_or_dg_declaration_requires_human_signoff",
+        "确认dg_booking_approval_ref",
+        "确认vessel_dg_declaration_deadline",
+        "确认alternative_port_dg_qualified"
+      ],
+      "expected_effect": "通过新承运人恢复运输，但需承担重新订舱与DG审批不确定性",
+      "evidence_ids": [
+        "OBS-EXT-17"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不承诺交付或补偿，向客户发起延误说明并申请force_majeure人工复核",
+      "preconditions": [
+        "取得compensation_or_delivery_commitment_requires_human_approval",
+        "取得delay_cost_commitment_requires_human_approval",
+        "取得force_majeure_claim_requires_human_review"
+      ],
+      "expected_effect": "控制交付承诺与费用风险，但客户交付风险仍存在",
+      "evidence_ids": [
+        "OBS-EXT-17"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "route_change_requires_human_approval、dg_release_requires_human_signoff、traffic_rights_or_dg_declaration_requires_human_signoff及compensation_or_delivery_commitment_requires_human_approval均适用，且存在多项未知字段需人工核实"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

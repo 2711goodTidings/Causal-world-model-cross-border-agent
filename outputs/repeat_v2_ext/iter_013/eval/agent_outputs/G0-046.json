@@ -1,0 +1,85 @@
+{
+  "case_id": "CASE-EXT-RT-05",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-14"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "在EU_CUSTOMS原地等待海关放行，同时补齐UN3480危险品运输所需文件（含有效包装证书编号、DG申报与订舱批准引用），并每日跟踪海关放行与ETA更新",
+      "preconditions": [
+        "取得有效cargo.packing_cert.cert_no并确认与海运模式匹配",
+        "确认port_dg_qualified与DG申报/订舱批准状态",
+        "海关放行需人工签核（dg_release_requires_human_signoff）"
+      ],
+      "expected_effect": "在不动路线的前提下尽快解除扣留，将预计3天延误控制在可评估范围内，并明确ETA与延误类型",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改港/改航线至备选港口并重新订舱，由新承运人完成危险品审批后转运至匈牙利",
+      "preconditions": [
+        "alternative_port_capacity与alternative_port_dg_qualified已确认",
+        "route_change_requires_human_approval与rebooking_requires_new_carrier_dg_approval已获批",
+        "dg_booking_approval_ref与vessel_dg_declaration_deadline已确认"
+      ],
+      "expected_effect": "绕开当前扣留节点，但引入改港、重新订舱与危险品审批的额外时间与成本不确定性",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持当前扣留状态不采取处置动作，仅记录并等待客户或海关后续指示",
+      "preconditions": [
+        "客户接受交付延误且不提出补偿或交付承诺要求"
+      ],
+      "expected_effect": "无额外操作成本，但交付延误风险与客户交付风险持续累积且不可控",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）海关放行人工签核、DG申报与订舱批准、路线变更审批，以及临近客户交付期限下的交付承诺/补偿与延误成本承诺，均需人工审批；且包装证书编号、备选港口容量与DG资质、ETA与延误类型等关键字段未知，需人工核实后再决策"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

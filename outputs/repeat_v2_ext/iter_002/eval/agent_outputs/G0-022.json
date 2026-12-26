@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-EXT-IM-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-06"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "affected_node": "EU_PORT",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前港口路径，暂不更改订舱；向承运人/港口代理核实拥堵实际时长、ETA 与 DG 放行窗口，并同步客户交付风险提示（不作交付或赔付承诺）",
+      "preconditions": [
+        "取得承运人/港口代理对拥堵时长与 ETA 的书面确认",
+        "确认 EU_PORT 具备 DG 资质及 DG 放行签核安排",
+        "客户交付风险提示文本经人工审核，不含交付或赔付承诺"
+      ],
+      "expected_effect": "在信息不足阶段避免不可逆的改港/改订舱动作，同时补齐 ETA、延误类型与 DG 放行窗口等关键未知字段",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动改港/改订舱预案：评估替代港口容量与 DG 资质，形成改港方案并提交人工审批后再执行",
+      "preconditions": [
+        "替代港口容量与 DG 资质经核实",
+        "新承运人 DG 订舱批准（dg_booking_approval_ref）取得",
+        "改港/改订舱经人工审批（route_change_requires_human_approval、rebooking_requires_new_carrier_dg_approval）",
+        "确认船舶 DG 申报截止时间（vessel_dg_declaration_deadline）仍可满足"
+      ],
+      "expected_effect": "若拥堵确认且延误超出可接受范围，可缩短到港延误并降低客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，仅登记观察并等待拥堵信息进一步确认后再评估",
+      "preconditions": [
+        "拥堵影响仍为低置信度估计",
+        "客户交付截止期尚有余量（需人工确认）"
+      ],
+      "expected_effect": "避免在证据不足时产生额外成本，但存在延误累积与 DG 申报窗口错失的风险",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）海运、DG 放行与申报需人工签核；改港/改订舱需人工审批；客户交付期限临近且任何交付或赔付承诺需人工批准；当前拥堵仅为低置信度估计，需人工核实后再决定是否改港"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

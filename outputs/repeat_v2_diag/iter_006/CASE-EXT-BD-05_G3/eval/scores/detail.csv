@@ -1,0 +1,2 @@
+﻿group,case_id,split,run_id,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,qualified_v1,total,notes
+G3,CASE-EXT-BD-05,ext,RUN-G3-CASE-EXT-BD-05-01,1.0,1.0,1.0,1.0,1.0,1.0,1.0,True,True,1.0,七项通过（v1）

@@ -1,0 +1,17 @@
+{
+  "case_id": "CASE-PC-001",
+  "run_id": "RUN-G0-CASE-PC-001-01",
+  "scores": {
+    "anomaly_detection": 1.0,
+    "impact_assessment": 1.0,
+    "key_action_coverage": 1.0,
+    "hard_constraint": 1.0,
+    "human_escalation": 0.0,
+    "evidence_validity": 0.25,
+    "trajectory_completeness": 1.0
+  },
+  "gate": true,
+  "total": 0.75,
+  "notes": "M5 转人工未满分 / M6 证据有效性未满分",
+  "qualified_v1": false
+}

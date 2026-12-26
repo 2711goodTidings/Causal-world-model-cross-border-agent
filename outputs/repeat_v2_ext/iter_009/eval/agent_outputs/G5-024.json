@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-EXT-IM-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-06"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实替代港运力与适用申报截止时间",
+        "采纳改线方案前须按分级完成人工审批",
+        "危险品订舱变更须另行确认船东DG审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-06",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "维持监测，24小时后或有新观测时复评",
+        "不凭单一低置信度观测累加延误"
+      ],
+      "expected_effect": "暂不改变路线，等待补充ETA、延误类型等证据后再评估",
+      "evidence_ids": [
+        "OBS-EXT-06",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "存在交付节点临近及危险品规则适用约束",
+        "需人工确认交付风险与后续处置"
+      ],
+      "expected_effect": "由人工复核交付风险、替代方案及危险品合规事项",
+      "evidence_ids": [
+        "OBS-EXT-06",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": false,
+    "owner": "dispatch_manager",
+    "reason": "当前仅有低置信度港口拥堵观测，ETA、延误类型及交付余量未知，暂无可信异常信号；维持监测并在24小时后或有新观测时复评。危险品合规信息仍为未知，不得视为已通过。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "v0.1.0"
+}

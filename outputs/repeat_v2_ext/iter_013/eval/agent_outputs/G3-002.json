@@ -1,0 +1,93 @@
+{
+  "case_id": "CASE-EXT-AB-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-08"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-08"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实替代港容量及适用申报截止时间",
+        "路线或订舱变更须按分级完成人工审批",
+        "危险品订舱变更须另行确认船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-08",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪港口拥堵与更新后 ETA",
+        "核实原港口危险货物作业资质及申报截止时间",
+        "补证后重新评估交付余量"
+      ],
+      "expected_effect": "维持原路线，等待拥堵缓解并补充交付风险判断依据",
+      "evidence_ids": [
+        "OBS-EXT-08",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "客户交付时限临近",
+        "交付风险与延误影响需人工确认",
+        "涉及客户承诺或延误成本须人工审批"
+      ],
+      "expected_effect": "由调度主管与客户经理评估交付风险、客户沟通及后续处置方案",
+      "evidence_ids": [
+        "OBS-EXT-08",
+        "RULE-003"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误3天且客户交付时限临近，ETA与交付余量未知，需调度主管评估路线与交付风险；涉及客户承诺或延误成本须人工审批。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "申报单UN3481与订舱/危包/提单/装箱单UN3480不一致，doc_consistency_ok=false",
+    "危险品合规状态pending_check，不得视为通过",
+    "证据包缺失"
+  ],
+  "context_version": "v0.1.0"
+}

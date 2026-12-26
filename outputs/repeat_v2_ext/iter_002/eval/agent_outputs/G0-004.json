@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-EXT-AB-02",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-09"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前订舱与航线，等待EU_CUSTOMS放行，同时向海关核实预计放行时间与最新查验/放行时段",
+      "preconditions": [
+        "确认海关扣留原因与预计放行时间",
+        "确认现有船期与DG申报截止时间仍可满足",
+        "确认客户交付截止日风险可接受或已获客户确认"
+      ],
+      "expected_effect": "在无需改港或改配的情况下完成放行，降低额外操作与DG重新申报风险",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改港至替代港口并重新订舱，需人工审批航线变更、DG资质与新承运人DG批准",
+      "preconditions": [
+        "确认替代港口容量与DG资质",
+        "确认替代港口DG资质与最新海关时段",
+        "取得航线变更人工审批",
+        "取得新承运人DG批准与DG申报签署"
+      ],
+      "expected_effect": "可能缩短延误，但引入改港、重新订舱与DG重新申报的额外风险与成本",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动客户沟通与延误成本/交付承诺评估，必要时提出补偿或交付承诺方案，需人工审批",
+      "preconditions": [
+        "确认延误类型与ETA",
+        "确认客户交付截止日影响",
+        "取得延误成本承诺与补偿/交付承诺人工审批"
+      ],
+      "expected_effect": "管理客户交付风险并保留后续索赔或补偿空间，但不直接解决海关放行",
+      "evidence_ids": [
+        "OBS-EXT-09"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品放行人工签署、航线变更人工审批、DG申报签署及交付/补偿承诺人工审批；且替代港口容量、DG资质、最新海关时段、ETA与延误类型等关键字段未知"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "packing_list净重1100kg与booking/dg_form/declaration/bill_of_lading净重1200kg不一致"
+  ],
+  "context_version": "0.1.0"
+}

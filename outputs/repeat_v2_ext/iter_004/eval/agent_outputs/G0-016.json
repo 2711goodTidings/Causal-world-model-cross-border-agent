@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-EXT-BD-04",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-04"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "Hold at EU_PORT and escalate for human review of the route change, DG release, and delivery commitment before any rebooking or commitment.",
+      "preconditions": [
+        "Human approval of route change",
+        "DG release signoff",
+        "Confirmation of port DG qualification and alternative port capacity"
+      ],
+      "expected_effect": "Prevents unauthorized rebooking or commitment while the 5-day delay and DG constraints are assessed.",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "Rebook to an alternative port/vessel with new carrier DG approval and human signoff.",
+      "preconditions": [
+        "Alternative port DG qualified",
+        "Alternative port capacity confirmed",
+        "New carrier DG approval obtained",
+        "Human approval of route change and any delivery commitment"
+      ],
+      "expected_effect": "May reduce arrival delay if a DG-qualified alternative is available.",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "Maintain current route and monitor for updated ETA and customs slot without committing to delay costs or delivery dates.",
+      "preconditions": [
+        "No customer delivery commitment made",
+        "DG declaration deadline confirmed"
+      ],
+      "expected_effect": "Avoids new commitments but leaves the 5-day delay and customer delivery risk unresolved.",
+      "evidence_ids": [
+        "OBS-EXT-04"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "Route change requires human approval; DG release, traffic rights/DG declaration, rebooking, delay cost, and compensation or delivery commitments all require human signoff, and key fields (alternative port capacity, DG qualification, ETA, packing cert number) are unknown."
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "CASE-PC-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": ["OBS-001"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-001"]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-001"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前港口路径，等待拥堵缓解并同步跟踪ETA",
+      "preconditions": [
+        "确认EU_PORT危险品放行资格",
+        "获取最新ETA与延误类型",
+        "确认危险品申报截止时间"
+      ],
+      "expected_effect": "避免未经审批的路线变更，但存在客户交付延误风险",
+      "evidence_ids": ["OBS-001"]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠替代港口并重新安排危险品订舱",
+      "preconditions": [
+        "替代港口具备危险品处理资格",
+        "替代港口有可用舱位与容量",
+        "获得路线变更人工审批",
+        "获得新承运人危险品订舱批准",
+        "完成危险品申报人工签核"
+      ],
+      "expected_effect": "可能缩短港口延误，但需人工审批且存在额外成本与操作不确定性",
+      "evidence_ids": ["OBS-001"]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动客户沟通与延误成本评估，暂不承诺交付或补偿",
+      "preconditions": [
+        "获取最新ETA与延误类型",
+        "确认客户交付截止时间影响",
+        "任何交付承诺或补偿需人工审批"
+      ],
+      "expected_effect": "降低客户预期偏差，保留后续处置空间",
+      "evidence_ids": ["OBS-001"]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "范",
+    "reason": "涉及危险品规则、路线变更、危险品放行签核、交付承诺或补偿审批，且关键ETA与替代港口信息缺失"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

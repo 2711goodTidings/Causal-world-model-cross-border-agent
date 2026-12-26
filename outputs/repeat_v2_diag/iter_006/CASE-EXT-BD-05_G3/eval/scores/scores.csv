@@ -1,0 +1,2 @@
+﻿case_id,run_id,group,model,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,total,notes
+CASE-EXT-BD-05,RUN-G3-CASE-EXT-BD-05-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）

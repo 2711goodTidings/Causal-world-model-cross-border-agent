@@ -1,0 +1,92 @@
+{
+  "case_id": "CASE-EXT-IM-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-06"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前EU_PORT路径，向承运人/港口核实拥堵与预计靠泊时间，并同步跟踪DG放行与客户交付节点",
+      "preconditions": [
+        "获取港口拥堵确认信息",
+        "确认port_dg_qualified",
+        "确认vessel_dg_declaration_deadline",
+        "确认eta"
+      ],
+      "expected_effect": "在不触发路线变更与重新订舱审批的前提下，降低信息不确定性并保留原路径",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改靠替代港口并提交人工审批，审批通过后再启动改港与DG相关手续",
+      "preconditions": [
+        "确认alternative_port_capacity",
+        "确认alternative_port_dg_qualified",
+        "route_change_requires_human_approval已获批准",
+        "dg_release_requires_human_signoff已获签署",
+        "traffic_rights_or_dg_declaration_requires_human_signoff已获签署"
+      ],
+      "expected_effect": "若替代港口可行，可缩短或规避EU_PORT拥堵导致的到港延误",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "评估重新订舱并提交人工审批，审批通过后取得新承运人DG批准再执行",
+      "preconditions": [
+        "确认alternative_port_capacity或新船期",
+        "rebooking_requires_new_carrier_dg_approval已获批准",
+        "dg_booking_approval_ref已取得",
+        "compensation_or_delivery_commitment_requires_human_approval已获批准"
+      ],
+      "expected_effect": "通过新船期或新承运人规避延误，但需承担重新订舱与DG审批成本",
+      "evidence_ids": [
+        "OBS-EXT-06"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "存在港口拥堵疑似事件且置信度仅0.55，关键字段（alternative_port_capacity、latest_customs_slot、port_dg_qualified、alternative_port_dg_qualified、dg_booking_approval_ref、vessel_dg_declaration_deadline、eta、delay_type、cargo.packing_cert.cert_no）缺失；同时涉及危险品规则、路线变更、DG放行、重新订舱、交付承诺与延误成本等多项需人工审批或签署的事项。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "port_congestion估计延误3天置信度仅0.55，事件尚未确认"
+  ],
+  "context_version": "0.1.0"
+}

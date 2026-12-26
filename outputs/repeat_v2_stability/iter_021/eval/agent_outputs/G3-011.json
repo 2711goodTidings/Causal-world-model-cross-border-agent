@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-REAL-MSK-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-R02"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线（如安特卫普 MPET 卸货、改配后续航次），仅作信息核实，不构成采纳或订舱",
+      "preconditions": [
+        "核实替代港危险货物作业资质及适用申报截止时间",
+        "按 RULE-002 完成分级审批（换目的港/中转港属 L3，需调度主管、危险品合规与商务客户确认）",
+        "危险品订舱变更需另行确认船东 DG 审批，不沿用原批复",
+        "智能体不得执行改订舱"
+      ],
+      "expected_effect": "获取替代港/替代航次的可行性与时效信息，为人工决策提供依据",
+      "evidence_ids": [
+        "OBS-R02",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口（鹿特丹）恢复泊位",
+      "preconditions": [
+        "持续跟踪怠工与泊位恢复情况",
+        "补充 ETA、合同交付日等缺失信息以评估交付余量"
+      ],
+      "expected_effect": "维持原计划，延误约 3 天，需持续监控交付风险",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理，人工评估路线变更与客户交付承诺",
+      "preconditions": [
+        "路线变更、交付承诺、延误费用承诺均需人工审批",
+        "客户交付时限临近，需客户经理确认"
+      ],
+      "expected_effect": "由人工决策是否采纳替代路线并对外沟通交付安排",
+      "evidence_ids": [
+        "OBS-R02",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵已确认且预计延误 3 天，客户交付时限临近；路线变更、交付承诺与费用承诺均需人工审批，且替代港危险品资质与申报截止时间尚未核实"
+  },
+  "uncertainties": [
+    "cargo_type",
+    "origin_port",
+    "final_destination",
+    "contract_delivery_date",
+    "eta",
+    "extra_cost_amount",
+    "go_slow_duration",
+    "recovery_time",
+    "危险品合规状态待核查（dg_compliance_status=pending_check），未知不表示已通过",
+    "替代路线尚未核查（alternative_route_status=not_checked）",
+    "证据包缺失（evidence_pack_status=missing）"
+  ],
+  "context_version": "v0.1.0"
+}

@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002",
+      "SRC-025"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前欧盟口岸清关路径，等待海关查验结果与最新清关时段，同时由关务经理跟进查验进度并每日更新预计放行时间",
+      "preconditions": [
+        "海关查验结果尚未出具，不得推断查验不合格",
+        "危险品规则适用，需确认UN3480海运单证与包装证明有效",
+        "不涉及路线变更，无需路线变更审批"
+      ],
+      "expected_effect": "在查验结果明确前避免无效改道，获得可核实的放行时间后再评估是否触发交付风险升级",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改由替代口岸入境并调整后续内陆运输路线",
+      "preconditions": [
+        "需人工审批路线变更",
+        "需确认替代口岸容量与危险品接卸能力",
+        "需确认改道后仍满足DAP交付日期"
+      ],
+      "expected_effect": "可能缩短口岸等待时间，但引入路线变更审批与替代口岸容量不确定性",
+      "evidence_ids": [
+        "SRC-024",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，仅记录海关暂扣观察项，待客户催货或海关进一步通知后再启动处置",
+      "preconditions": [
+        "客户交付期限临近，需接受交付延误风险",
+        "需接受查验结果与清关时段持续未知"
+      ],
+      "expected_effect": "降低当前处置成本，但可能压缩后续补救窗口并放大客户交付风险",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "关务经理",
+    "reason": "海关查验结果、最新清关时段与替代口岸容量均未知，且客户交付期限临近、危险品规则适用；按业务卡异常升级对象为关务经理，由其跟进查验并决定是否启动路线变更审批"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity",
+    "estimated_delay_2_days为估计值，实际延误时长未确认",
+    "packing_cert证书编号为PC-PENDING，需核实有效性与海运适用性"
+  ],
+  "context_version": "0.1.0"
+}

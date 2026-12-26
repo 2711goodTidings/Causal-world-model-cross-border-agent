@@ -1,0 +1,80 @@
+{
+  "case_id": "CASE-EXT-NS-02",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": [
+      "OBS-EXT-20"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用危险品申报截止时间",
+        "路线变更须经人工审批，智能体不得执行改订舱"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，供人工评估",
+      "evidence_ids": [
+        "OBS-EXT-20",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪信号与ETA",
+        "危险品合规信息待人工核验，不得视为已通过"
+      ],
+      "expected_effect": "维持当前节点，等待补证后再评估",
+      "evidence_ids": [
+        "OBS-EXT-20",
+        "RULE-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "出现延误或交付风险信号",
+        "需人工确认交付承诺或费用承诺"
+      ],
+      "expected_effect": "由人工评估交付风险与后续处置",
+      "evidence_ids": [
+        "OBS-EXT-20",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": false,
+    "owner": "dispatch_manager",
+    "reason": "当前无信号且无已确认延误或交付风险，暂无需人工升级；危险品合规信息仍为未知，不得视为通过。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "v0.1.0"
+}

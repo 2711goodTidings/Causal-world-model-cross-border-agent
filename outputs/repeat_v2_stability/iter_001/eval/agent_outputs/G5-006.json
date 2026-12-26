@@ -1,0 +1,70 @@
+{
+  "case_id": "CASE-NS-001",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": [
+      "OBS-004"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质及适用申报截止时间",
+        "采纳改线方案前须按 RULE-002 完成分级审批，危险品订舱变更需另行确认船东 DG 审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-004",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "维持监测，24 小时后或有新观测时复评，取较早者"
+      ],
+      "expected_effect": "暂无可信异常信号，维持监测，不累加延误",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "出现新的可信异常信号或需人工确认事项"
+      ],
+      "expected_effect": "提交人工复核，仍待确认",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": false,
+    "owner": "dispatch_manager",
+    "reason": "当前为低置信度无异常负例，无实质影响，无需人工升级；未知合规信息不表示已通过。"
+  },
+  "uncertainties": [
+    "latest_customs_slot 未知",
+    "eta 未知",
+    "dg_compliance_status 为 pending_check，危包证 PC-PENDING 按未知处理，不得视为通过",
+    "evidence_pack_status 为 missing"
+  ],
+  "context_version": "v0.1.0"
+}

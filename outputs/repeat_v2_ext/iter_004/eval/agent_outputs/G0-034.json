@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-EXT-RT-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-10"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-10"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-10"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前EU_PORT挂靠与既有船期，仅做在港等待并同步跟踪ETA与客户交期",
+      "preconditions": [
+        "确认EU_PORT危险品放行与提离安排",
+        "确认船公司危险品申报截止时间",
+        "取得最新ETA并评估客户交期影响"
+      ],
+      "expected_effect": "不触发改港与重新订舱审批，但预计到港延迟约2天，客户交期风险需持续监控",
+      "evidence_ids": [
+        "OBS-EXT-10"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改靠替代港口并重新订舱，由人工审批后执行",
+      "preconditions": [
+        "核实alternative_port_capacity与alternative_port_dg_qualified",
+        "确认替代港口危险品资质与海关最新预约时段",
+        "取得route_change_requires_human_approval与rebooking_requires_new_carrier_dg_approval的人工签核",
+        "确认dg_booking_approval_ref"
+      ],
+      "expected_effect": "可能缩短到港延迟，但需人工审批且存在替代港口容量与危险品资质不确定性",
+      "evidence_ids": [
+        "OBS-EXT-10"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动客户交期沟通与延误成本/补偿方案评估，由人工审批后对外承诺",
+      "preconditions": [
+        "取得最新ETA与delay_type",
+        "完成delay_cost_commitment_requires_human_approval与compensation_or_delivery_commitment_requires_human_approval的人工审批",
+        "如涉及不可抗力主张需完成force_majeure_claim_requires_human_review"
+      ],
+      "expected_effect": "管理客户交期预期并控制承诺风险，但不直接解决港口拥堵导致的到港延迟",
+      "evidence_ids": [
+        "OBS-EXT-10"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品运输（UN3480）放行签核、改港/重新订舱审批、客户交期与延误成本承诺审批，且alternative_port_capacity、port_dg_qualified、dg_booking_approval_ref、vessel_dg_declaration_deadline、eta、delay_type及packing_cert.cert_no等关键字段缺失，需人工审核确认后再执行任何改港、订舱或对外承诺。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

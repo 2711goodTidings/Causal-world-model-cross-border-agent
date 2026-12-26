@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-EXT-RT-02",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-11"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "在EU_PORT维持当前挂靠并等待拥堵缓解，同步向承运人索取最新ETA与DG申报截止时间",
+      "preconditions": [
+        "port_dg_qualified已确认",
+        "vessel_dg_declaration_deadline已确认",
+        "eta已更新"
+      ],
+      "expected_effect": "保留现有DG运输安排，避免未经批准的改港或改配；到港时间仍存在约3天延误风险",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改靠替代港口并申请改配，需先取得替代港口DG资质、舱位与承运人DG批准",
+      "preconditions": [
+        "alternative_port_capacity已确认",
+        "alternative_port_dg_qualified已确认",
+        "rebooking_requires_new_carrier_dg_approval已满足",
+        "route_change_requires_human_approval已获批准"
+      ],
+      "expected_effect": "可能缩短港口滞留时间，但需人工审批且存在DG申报与改配失败风险",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动不可抗力与延误成本评估，暂不对外承诺交付时间或赔偿",
+      "preconditions": [
+        "delay_type已确认",
+        "force_majeure_claim_requires_human_review已启动",
+        "delay_cost_commitment_requires_human_approval已获批准"
+      ],
+      "expected_effect": "为后续索赔或成本分担保留依据，同时避免未经授权的交付与赔偿承诺",
+      "evidence_ids": [
+        "OBS-EXT-11"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品运输、改港/改配、DG放行与申报、交付或赔偿承诺等均需人工审批或签核；当前港口拥堵仅为估计延误，且替代港口容量、DG资质、ETA与申报截止时间等关键字段未知"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

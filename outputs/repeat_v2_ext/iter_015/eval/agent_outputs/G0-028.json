@@ -1,0 +1,77 @@
+{
+  "case_id": "CASE-EXT-NS-01",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-19"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "向承运人/港口代理发起信号与在途状态核实，暂不改变运输安排",
+      "preconditions": [
+        "仅做信息核实，不涉及改港、改配或对外承诺"
+      ],
+      "expected_effect": "确认货物是否仍在原计划节点，消除 no_signal 观测的不确定性",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动替代港口/替代船期方案评估并提交人工审批",
+      "preconditions": [
+        "alternative_port_capacity 已确认",
+        "alternative_port_dg_qualified 已确认",
+        "route_change_requires_human_approval 已获批准",
+        "rebooking_requires_new_carrier_dg_approval 已获批准"
+      ],
+      "expected_effect": "在信号缺失持续时保留改港或改配的备选路径",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按现有计划继续运输，仅登记不确定性并等待下一节点信号",
+      "preconditions": [
+        "EU_PORT 节点状态可由后续节点数据验证",
+        "无客户交付承诺或费用承诺对外发出"
+      ],
+      "expected_effect": "维持原计划，避免在信息不足时触发改港与 DG 重新申报",
+      "evidence_ids": [
+        "OBS-EXT-19"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "货物为 UN3480 危险品且存在多项需人工签核的约束（改港、DG 放行、DG 申报、改配、费用与交付承诺）；当前仅有低置信度 no_signal 观测，需人工确认后再决定是否启动改港或改配"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

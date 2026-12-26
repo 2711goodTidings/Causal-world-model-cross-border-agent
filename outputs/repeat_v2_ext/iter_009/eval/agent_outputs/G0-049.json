@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-EXT-RT-06",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-15"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前海运路径，等待EU_CUSTOMS放行，同时向海关/货代核实滞留原因、最新海关预约时段与预计放行时间，并确认UN3480危险品放行所需人工签核",
+      "preconditions": [
+        "取得最新customs_slot与delay_type信息",
+        "确认port_dg_qualified及vessel_dg_declaration_deadline",
+        "DG放行前完成人工签核"
+      ],
+      "expected_effect": "在不触发改港/改配审批的前提下获取准确延误信息，为后续决策提供依据",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改港至备选港口并重新订舱，由新承运人完成DG审批后转运至匈牙利",
+      "preconditions": [
+        "alternative_port_capacity与alternative_port_dg_qualified已确认",
+        "route_change_requires_human_approval已获批准",
+        "rebooking_requires_new_carrier_dg_approval已获批准",
+        "dg_booking_approval_ref已取得"
+      ],
+      "expected_effect": "可能缩短滞留时间，但需多重人工审批且存在备选港口DG资质与舱位不确定性",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "向客户发出延误告知并申请交付承诺/补偿方案，同时启动force_majeure评估",
+      "preconditions": [
+        "compensation_or_delivery_commitment_requires_human_approval已获批准",
+        "delay_cost_commitment_requires_human_approval已获批准",
+        "force_majeure_claim_requires_human_review已完成"
+      ],
+      "expected_effect": "管理客户交付风险与预期，但任何承诺或费用均需人工审批",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）海关放行人工签核、临近客户交付期限、改港/改配需人工审批，且packing_cert.cert_no仍为PC-PENDING、ETA与滞留类型等关键字段未知，需人工核实后决策"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

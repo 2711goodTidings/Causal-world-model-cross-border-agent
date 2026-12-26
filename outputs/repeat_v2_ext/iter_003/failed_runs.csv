@@ -1,0 +1,2 @@
+run_id,group,case_id,error
+RUN-G0-CASE-EXT-IM-02-01,G0,CASE-EXT-IM-02,output.candidate_actions[]: missing expected_effect

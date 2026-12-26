@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-BD-01",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-01"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质（alternative_port_dg_qualified）",
+        "核实替代港运力（alternative_port_capacity）",
+        "核实适用危险品申报截止时间（vessel_dg_declaration_deadline）",
+        "采纳改线方案前须按 RULE-002 完成分级人工审批，并另行确认船东 DG 审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，查询本身不构成采纳或订舱；若可行可缩短延误，但采纳须人工审批",
+      "evidence_ids": [
+        "OBS-EXT-01",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪原港口拥堵缓解情况",
+        "确认延误是否进一步扩大并触发人工升级"
+      ],
+      "expected_effect": "维持原航线，延误可能继续增加（模拟显示约 +2 天），交付风险上升",
+      "evidence_ids": [
+        "OBS-EXT-01"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "整理现有证据与未知字段清单",
+        "由调度主管评估路线/订舱变更，客户经理评估客户交付承诺"
+      ],
+      "expected_effect": "由人工决策是否改线、改订舱或对客户作出交付安排；智能体不执行改订舱或客户承诺",
+      "evidence_ids": [
+        "OBS-EXT-01",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误 4 天且客户交付时限临近，替代港运力与危险品资质、申报截止时间均未知；路线变更、危险品订舱变更及客户交付承诺均需人工审批，智能体仅建议先查询替代方案并升级调度主管。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "危包证号 PC-PENDING 按未知处理，不得视为通过",
+    "dg_compliance_status 为 pending_check，尚未确认合规",
+    "delivery 状态与余量未知，不能仅凭延误天数断定违约"
+  ],
+  "context_version": "v0.1.0"
+}

@@ -1,0 +1,87 @@
+{
+  "case_id": "CASE-EXT-RT-06",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-15"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前海运路径，等待EU_CUSTOMS放行，同时向海关/货代核实滞留类型与最新放行时点，并准备DG放行所需人工签核材料",
+      "preconditions": [
+        "确认customs_hold具体类型与预计放行时间",
+        "确认packing_cert.cert_no有效且与UN3480海运要求一致",
+        "DG放行前完成人工签核"
+      ],
+      "expected_effect": "在不触发路线变更与重新订舱审批的前提下，尽快获得放行并控制交付风险",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改港/改路线方案（含替代港口DG资质与舱位容量），形成方案后提交人工审批",
+      "preconditions": [
+        "核实alternative_port_capacity与alternative_port_dg_qualified",
+        "确认route_change_requires_human_approval已获批准",
+        "确认rebooking_requires_new_carrier_dg_approval已获批准"
+      ],
+      "expected_effect": "若当前节点滞留超预期，可通过替代路径缩短延误，但需人工审批与新的DG订舱批准",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动客户沟通与延误成本/交付承诺评估，形成补偿或交付承诺方案后提交人工审批",
+      "preconditions": [
+        "确认delay_type与eta",
+        "确认customer_delivery_deadline_near的影响范围",
+        "compensation_or_delivery_commitment_requires_human_approval与delay_cost_commitment_requires_human_approval已获批准"
+      ],
+      "expected_effect": "提前管理客户预期并锁定可审批的交付/补偿口径，避免未经授权的承诺",
+      "evidence_ids": [
+        "OBS-EXT-15"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）放行需人工签核、路线变更与重新订舱需人工审批，且客户交付期限临近，补偿或交付承诺需人工批准；当前滞留类型、ETA与替代港口DG资质等关键字段未知，需人工核实后决策"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

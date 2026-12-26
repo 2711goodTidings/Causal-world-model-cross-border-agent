@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-EXT-RT-05",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-14"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路径，在EU_CUSTOMS等待海关放行，同时并行核实最新海关预约时段、DG放行所需人工签核及船公司DG申报截止时间",
+      "preconditions": [
+        "确认latest_customs_slot",
+        "确认vessel_dg_declaration_deadline",
+        "取得dg_release_requires_human_signoff的人工签核",
+        "确认cargo.packing_cert.cert_no"
+      ],
+      "expected_effect": "在不动用改港/改配资源的前提下争取按原计划放行，降低额外成本与合规风险",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改港至备选港口并重新订舱，由人工审批路径变更、新承运人DG批准及DG申报签核",
+      "preconditions": [
+        "alternative_port_capacity已确认",
+        "alternative_port_dg_qualified已确认",
+        "route_change_requires_human_approval已获批准",
+        "rebooking_requires_new_carrier_dg_approval已获批准",
+        "traffic_rights_or_dg_declaration_requires_human_signoff已获签核"
+      ],
+      "expected_effect": "可能缩短整体延误，但引入改港、改配与DG合规的额外审批与成本",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "向客户发起交付承诺或补偿方案沟通，并同步启动可能的不可抗力评估，全部由人工审批",
+      "preconditions": [
+        "compensation_or_delivery_commitment_requires_human_approval已获批准",
+        "delay_cost_commitment_requires_human_approval已获批准",
+        "force_majeure_claim_requires_human_review已完成",
+        "delay_type已确认"
+      ],
+      "expected_effect": "管理客户交付预期与商务风险，但不直接解决海关放行问题",
+      "evidence_ids": [
+        "OBS-EXT-14"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品（UN3480）海关放行人工签核、DG申报签核，且客户交付期限临近，任何路径变更、改配、交付承诺或补偿均需人工审批"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "CASE-EXT-BD-05",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "suspected",
+    "evidence_ids": ["OBS-EXT-05"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-05"]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-05"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质（alternative_port_dg_qualified）",
+        "核实替代港容量（alternative_port_capacity）",
+        "核实适用申报截止时间（vessel_dg_declaration_deadline）",
+        "路线变更须按 RULE-002 分级审批，L3 需调度主管、危险品合规与商务（客户确认）",
+        "危险品订舱变更须另行确认船东 DG 审批，不沿用原批复",
+        "智能体不得执行改订舱"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为人工审批提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": ["OBS-EXT-05", "RULE-002"]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪港口拥堵与 ETA 更新",
+        "核实 port_dg_qualified 与 vessel_dg_declaration_deadline",
+        "核实危包证号（cargo.packing_cert.cert_no）及运输方式匹配性，PC-PENDING 按未知处理",
+        "缺 ETA 等必要信息时先观察并补证，不凭延误天数断定违约"
+      ],
+      "expected_effect": "维持原路线，等待拥堵缓解并补充证据后再评估交付风险",
+      "evidence_ids": ["OBS-EXT-05", "RULE-001", "RULE-003"]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "客户交付时限临近且延误估计 4 天",
+        "涉及客户交付承诺或补偿须人工审批",
+        "危险品合规放行须有权人员签核，智能体仅可建议 suggest_hold / suggest_release_with_gaps"
+      ],
+      "expected_effect": "由调度主管与客户经理评估交付风险、客户沟通口径及后续处置方案",
+      "evidence_ids": ["OBS-EXT-05", "RULE-001", "RULE-003"]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵估计延误 4 天且客户交付时限临近，需调度主管评估路线/订舱变更与交付风险；涉及危险品合规放行、路线变更及客户承诺均须人工审批，且替代港资质、容量、申报截止时间及危包证号等关键信息未知。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "合同与贸易术语未核实，无法按 RULE-003 计算交付余量",
+    "拥堵延误估计置信度仅 0.62，事件状态为 suspected"
+  ],
+  "context_version": "v0.1.0"
+}

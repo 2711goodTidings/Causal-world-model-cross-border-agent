@@ -1,0 +1,83 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质及适用申报截止时间",
+        "路线或订舱变更须按分级完成人工审批",
+        "危险品订舱变更须另行确认船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为后续人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪海关查验结果与最新清关时段",
+        "确认延误对客户交付时限的影响"
+      ],
+      "expected_effect": "维持原路线，等待清关进展并补充证据后再评估交付风险",
+      "evidence_ids": [
+        "OBS-002"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "海关查验结果、最新清关时段、替代港容量等未知信息需人工跟进",
+        "客户交付时限临近，需人工评估交付承诺"
+      ],
+      "expected_effect": "由关务经理牵头协调，调度与客户侧同步评估延误影响及后续处置",
+      "evidence_ids": [
+        "OBS-002",
+        "RULE-001"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "customs_manager",
+    "reason": "海关查验结果与最新清关时段未知，且客户交付时限临近；需关务经理牵头核实清关进展，并协调调度与客户侧评估交付风险。危险品合规状态为待核查，不得视为已通过。"
+  },
+  "uncertainties": [
+    "customs_inspection_result 未知，不能推断查验不合格",
+    "latest_customs_slot 未知，延误天数仅为估计",
+    "alternative_port_capacity 未知，替代路线可行性未核实",
+    "危包证号 PC-PENDING 按未知处理，不得视为通过",
+    "客户交付余量无法计算（ETA 未知）"
+  ],
+  "context_version": "v0.1.0"
+}

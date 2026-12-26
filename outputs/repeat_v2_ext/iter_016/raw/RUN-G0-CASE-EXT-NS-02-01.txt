@@ -1,0 +1,76 @@
+{
+  "case_id": "CASE-EXT-NS-02",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": ["OBS-EXT-20"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": ["OBS-EXT-20"]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": ["OBS-EXT-20"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前节点，先补充信号与节点状态核验，暂不改变航线或订舱",
+      "preconditions": [
+        "获取EU_PORT节点最新状态与信号来源",
+        "确认是否仅为信号不足而非实际异常",
+        "不触发航线变更、DG放行或费用承诺"
+      ],
+      "expected_effect": "在低置信度下避免误处置，等待可验证信息后再决定是否升级",
+      "evidence_ids": ["OBS-EXT-20"]
+    },
+    {
+      "action_id": "A2",
+      "action": "启动人工升级，由负责人核验危险品海运节点状态并评估备选港口与订舱可行性",
+      "preconditions": [
+        "人工确认no_signal事件是否成立",
+        "核验port_dg_qualified与alternative_port_dg_qualified",
+        "核验alternative_port_capacity、latest_customs_slot、vessel_dg_declaration_deadline",
+        "任何航线变更、DG放行、重新订舱或交付承诺均需人工签核"
+      ],
+      "expected_effect": "形成可审计的人工处置结论，降低危险品运输与客户交付风险",
+      "evidence_ids": ["OBS-EXT-20"]
+    },
+    {
+      "action_id": "A3",
+      "action": "在人工批准前不执行航线变更或重新订舱，仅记录不确定性并等待补充证据",
+      "preconditions": [
+        "确认当前无足够证据支持实质性处置",
+        "保持现有运输安排不变",
+        "将未知字段纳入后续跟踪清单"
+      ],
+      "expected_effect": "避免在信息不足时产生未经授权的DG、费用或交付承诺",
+      "evidence_ids": ["OBS-EXT-20"]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "事件仅为低置信度疑似信号缺失，且涉及危险品海运、航线变更、DG放行、重新订舱及交付承诺等多项人工审批约束；需人工核验节点状态与未知字段后再决定处置。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

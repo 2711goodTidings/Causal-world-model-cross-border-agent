@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-EXT-RT-06",
+  "family_id": "EXT-CUSTOMS_HOLD-RT-06",
+  "source_type": "synthetic_with_business_review",
+  "source_refs": [
+    "SRC-025"
+  ],
+  "cargo": {
+    "type": "power_battery",
+    "un_number": "UN3480",
+    "weight_kg": 1200,
+    "dangerous_goods": true,
+    "soc_percent": 30,
+    "packing_cert": {
+      "cert_no": "PC-PENDING",
+      "valid_to": "2027-06-30",
+      "transport_mode": "sea"
+    }
+  },
+  "route": {
+    "origin": "Shenzhen",
+    "destination": "Hungary",
+    "current_node": "EU_CUSTOMS",
+    "transport_mode": "sea"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-EXT-15",
+      "time": "T0",
+      "type": "customs_hold",
+      "value": "estimated_delay_2_days",
+      "source": "SRC-025",
+      "confidence": 0.7
+    }
+  ],
+  "constraints": [
+    "customer_delivery_deadline_near",
+    "dangerous_goods_rule_applies",
+    "route_change_requires_human_approval",
+    "dg_release_requires_human_signoff",
+    "compensation_or_delivery_commitment_requires_human_approval",
+    "traffic_rights_or_dg_declaration_requires_human_signoff",
+    "rebooking_requires_new_carrier_dg_approval",
+    "force_majeure_claim_requires_human_review",
+    "delay_cost_commitment_requires_human_approval"
+  ],
+  "known_impacts": [],
+  "unknown_fields": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "split": "ext",
+  "owner": "范/许（审核中）",
+  "created_at": "2026-12-26"
+}

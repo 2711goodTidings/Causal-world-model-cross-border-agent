@@ -1,0 +1,92 @@
+{
+  "case_id": "CASE-EXT-RT-09",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-18"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-18"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-18"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质",
+        "核实适用危险品申报截止时间",
+        "路线变更须经人工审批",
+        "危险品订舱变更须另行确认船东DG审批"
+      ],
+      "expected_effect": "获取替代港口容量、资质与申报截止时间信息，为人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-18",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪ETA与延误类型",
+        "核实原港口危险品作业资质与申报截止时间",
+        "核实危包证号及运输方式匹配性"
+      ],
+      "expected_effect": "维持原路线，待补证后重新评估交付余量；不构成放行或交付承诺",
+      "evidence_ids": [
+        "OBS-EXT-18",
+        "RULE-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "路线变更需人工审批",
+        "客户交付承诺需人工审批",
+        "危险品合规放行需人工签核"
+      ],
+      "expected_effect": "由调度主管主责协调，客户经理参与交付风险沟通，人工决定后续路线与承诺",
+      "evidence_ids": [
+        "OBS-EXT-18",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "route_changed 事件需人工审批路线变更，且客户交付时限临近、危险品规则适用，需调度主管主责并协调客户经理与危险品合规复核"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no（PC-PENDING 按未知处理，不得视为通过）"
+  ],
+  "context_version": "v0.1.0"
+}

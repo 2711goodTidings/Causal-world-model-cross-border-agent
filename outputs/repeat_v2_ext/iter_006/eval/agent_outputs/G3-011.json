@@ -1,0 +1,99 @@
+{
+  "case_id": "CASE-EXT-BD-02",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-02"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-02"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-02"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质（alternative_port_dg_qualified）",
+        "核实替代港舱位/容量（alternative_port_capacity）",
+        "核实适用危险品申报截止时间（vessel_dg_declaration_deadline）",
+        "路线变更须调度主管、危险品合规与商务（客户确认）审批",
+        "危险品订舱变更须另行取得船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为后续人工审批提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-02",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "确认原港口危险货物作业资质（port_dg_qualified）",
+        "核实最新清关预约（latest_customs_slot）与更新后 ETA",
+        "核实危包证号（cargo.packing_cert.cert_no）及运输方式匹配性"
+      ],
+      "expected_effect": "维持原运输安排，待补证后重新评估交付余量与延误影响",
+      "evidence_ids": [
+        "OBS-EXT-02",
+        "RULE-001",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "确认客户交付时限临近（customer_delivery_deadline_near）",
+        "涉及客户交付承诺或延误成本承诺须人工审批",
+        "危险品放行须有权人员签署，智能体仅可建议 suggest_hold / suggest_release_with_gaps"
+      ],
+      "expected_effect": "由调度主管与客户经理评估交付风险、客户沟通口径及是否启动路线变更审批",
+      "evidence_ids": [
+        "OBS-EXT-02",
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵已确认且预计延误5天，客户交付时限临近，交付余量因缺 ETA、清关前置期等无法计算；路线变更、危险品放行与客户承诺均需人工审批，主责为调度主管。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "危包证号 PC-PENDING 按未知处理，不得视为通过",
+    "dg_compliance_status 为 pending_check，未确认合规",
+    "doc_consistency_ok 未知",
+    "evidence_pack_status 为 missing",
+    "交付余量 slack_days 未知，无法判定是否违约"
+  ],
+  "context_version": "v0.1.0"
+}

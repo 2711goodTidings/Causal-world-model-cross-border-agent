@@ -1,0 +1,88 @@
+{
+  "case_id": "CASE-CH-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-002",
+      "SRC-025"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前欧盟口岸，等待海关查验结果与最新清关时段，同时按危险品规则核验包装证书与SOC合规性，并每日跟踪清关进度",
+      "preconditions": [
+        "海关查验结果尚未出具",
+        "包装证书PC-PENDING需在放行前确认有效",
+        "危险品规则适用，需关务经理确认单证合规"
+      ],
+      "expected_effect": "在不改变路线的前提下获取查验结论，若查验正常可在预计2天延误内完成清关，降低客户交付风险",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-025",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "申请改由替代口岸入境并调整后续内陆运输路线",
+      "preconditions": [
+        "需人工审批（route_change_requires_human_approval）",
+        "需确认替代口岸容量与危险品接卸能力",
+        "需评估改道对交付日期的影响"
+      ],
+      "expected_effect": "可能缩短清关等待，但引入改道审批与替代口岸容量不确定性，存在额外延误风险",
+      "evidence_ids": [
+        "SRC-024",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不处置，仅记录海关暂扣事件，待查验结果明确后再评估",
+      "preconditions": [
+        "客户交付期限临近，需接受潜在交付风险",
+        "无额外资源投入"
+      ],
+      "expected_effect": "无实质缓解，交付延误风险随查验时间延长而上升",
+      "evidence_ids": [
+        "OBS-002",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "关务经理",
+    "reason": "危险品规则适用且包装证书为PC-PENDING，需关务经理确认单证合规；若后续考虑改道，路线变更需人工审批"
+  },
+  "uncertainties": [
+    "customs_inspection_result",
+    "latest_customs_slot",
+    "alternative_port_capacity"
+  ],
+  "context_version": "0.1.0"
+}

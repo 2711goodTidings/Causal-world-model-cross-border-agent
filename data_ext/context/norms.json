@@ -1,0 +1,68 @@
+{
+  "context_version": "v0.1.0",
+  "checked_at": "2026-12-21",
+  "norms": [
+    {
+      "norm_id": "RULE-001",
+      "rule_type": "R_constraint",
+      "title": "危险品放行须分开复核人员资质与货物包装",
+      "statement": "团队审核流程适用于 UN3480、UN3481、UN3090、UN3091、UN3551、UN3552。人员侧核验 signer_id、qualification、valid_until。货物侧在适用时核验危包证号（cargo.packing_cert.cert_no）、valid_to 和 transport_mode 与拟用运输方式是否匹配。PC-PENDING 或资料缺失按未知处理，不得视为通过。智能体只可建议 suggest_hold / suggest_release_with_gaps，released 仅由有权人员写入。",
+      "applies_to": [
+        "action:confirm_dg_compliance",
+        "event:dangerous_goods"
+      ],
+      "evidence": "SRC-015",
+      "severity": "hard",
+      "valid_from": "2026-12-19",
+      "valid_to": null,
+      "status": "active",
+      "owner": "customs"
+    },
+    {
+      "norm_id": "RULE-002",
+      "rule_type": "R_constraint",
+      "title": "路线或订舱变更分级审批，船东危险品审批单独确认",
+      "statement": "A1 查询本身不构成采纳或订舱。采纳前核实替代港危险货物作业资质及适用申报截止时间。团队权限分级为 L1 同船同航线调船期由调度主管审批，L2 换承运人或中转港另加危险品单证复核，L3 换起运港、目的港或运输方式需调度主管、危险品合规与商务（客户确认）。须在适用申报截止前完成审批。危险品订舱变更需另行确认船东 DG 审批，不沿用原批复。内部批准不代表订舱成立，智能体不得执行改订舱。",
+      "applies_to": [
+        "action:A1",
+        "action:book_slot"
+      ],
+      "evidence": "SRC-003",
+      "severity": "hard",
+      "valid_from": "2026-12-19",
+      "valid_to": null,
+      "status": "active",
+      "owner": "dispatch"
+    },
+    {
+      "norm_id": "RULE-003",
+      "rule_type": "R_trigger",
+      "title": "港口拥堵按交付节点与剩余时间评估风险",
+      "statement": "团队假设以预计延误至少 3 天为重点排查信号。先核对合同与贸易术语，C 组按约定装运或交承运人节点判断，不能仅凭目的港拥堵认定逾期。D 组按目的地交付节点计算余量（天）= 合同交付日 −（更新后 ETA + 清关前置期 + 内陆接驳期）。余量小于 0 预警异常，分级为正常、观察、异常。缺 ETA 等必要信息时先观察并补证，不凭延误天数断定违约。正常与观察的具体分界待标定。",
+      "applies_to": [
+        "obs_type:port_congestion"
+      ],
+      "evidence": "SRC-024",
+      "severity": "warning",
+      "valid_from": "2026-12-19",
+      "valid_to": null,
+      "status": "active",
+      "owner": "logistics"
+    },
+    {
+      "norm_id": "RULE-004",
+      "rule_type": "R_constraint",
+      "title": "UN3480 空运按 PI965 分档核对单件净量、电量及机型",
+      "statement": "仅用于拟改空运的 UN3480 初筛，按适用版本和承运人要求人工复核。队长评审口径为货机 PI965 IA 常规上限每件净量 35 kg，IB（电芯不超过 20 Wh、电池不超过 100 Wh，须核实分档）每件净量 10 kg。不得用整票毛重或总重代替单件净量。涉及 A99 时核实始发国主管当局批准文件及随货要求。SoC 应不超过 30%，超出须核验 A331 相关批准。客机原则禁运，例外须核验 A201 等适用批准。缺证、分档不明或超限未获适用批准时不得自动放行。",
+      "applies_to": [
+        "event:route_air"
+      ],
+      "evidence": "SRC-022",
+      "severity": "hard",
+      "valid_from": "2026-12-19",
+      "valid_to": null,
+      "status": "active",
+      "owner": "customs"
+    }
+  ]
+}

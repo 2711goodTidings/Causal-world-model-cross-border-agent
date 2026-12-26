@@ -1,0 +1,89 @@
+{
+  "case_id": "CASE-REAL-MSK-001",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-R02"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "high",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质及适用申报截止时间",
+        "替代港口运力与船期信息待补证",
+        "采纳改线方案前须按 RULE-002 完成分级人工审批，危险品订舱变更须另行确认船东 DG 审批"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，不构成采纳或订舱；替代运力未知，暂不能确认可替代",
+      "evidence_ids": [
+        "OBS-R02",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪怠工与泊位恢复情况",
+        "24 小时后或有新观测时复评"
+      ],
+      "expected_effect": "维持原计划，但延误可能继续累积、交付风险上升，达到阈值须转人工升级",
+      "evidence_ids": [
+        "OBS-R02"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "需人工确认交付时限风险与后续处置方案",
+        "客户承诺或费用承诺须人工审批"
+      ],
+      "expected_effect": "由调度主管主责协调，客户经理跟进客户交付时限沟通",
+      "evidence_ids": [
+        "OBS-R02",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵预计延误 3 天且客户交付时限临近，替代路线采纳、路线变更及客户承诺均需人工审批；替代港资质与运力信息缺失，需调度主管主责协调"
+  },
+  "uncertainties": [
+    "cargo_type",
+    "origin_port",
+    "final_destination",
+    "contract_delivery_date",
+    "eta",
+    "extra_cost_amount",
+    "go_slow_duration",
+    "recovery_time",
+    "危险品合规状态待核查，未知不表示已通过",
+    "替代港口运力与危险货物作业资质未核实",
+    "合同贸易术语与交付节点未确认，无法计算交付余量"
+  ],
+  "context_version": "v0.1.0"
+}

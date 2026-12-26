@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前订舱并等待承运人确认替代船期，暂不改订舱",
+      "preconditions": [
+        "承运人确认原订舱仍有效或给出替代船期",
+        "危险品申报截止时间可满足"
+      ],
+      "expected_effect": "避免在信息不全时产生改订舱成本，但可能延续1天延误并压缩后续申报与交付窗口",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "查询替代船期与替代港口危险品申报截止时间，形成改订舱方案后提交人工审批",
+      "preconditions": [
+        "取得alternative_vessel_schedule",
+        "取得vessel_dg_declaration_deadline",
+        "取得alternative_port_capacity",
+        "人工审批通过后方可执行改订舱"
+      ],
+      "expected_effect": "在掌握船期与危险品申报窗口后评估是否改订舱，降低交付风险且不擅自变更",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "直接改订替代船舶并同步更新危险品申报",
+      "preconditions": [
+        "替代船期与舱位已确认",
+        "危险品申报截止时间满足",
+        "人工审批与危险品放行签核完成"
+      ],
+      "expected_effect": "可能缩短延误，但在关键字段未知时执行存在申报与合规风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-024"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": true,
+    "owner": "route_change_approver_and_dg_signoff_owner",
+    "reason": "路线变更需人工审批，危险品放行需人工签核；且替代船期、危险品申报截止时间与替代港口容量未知，查询结果不等于采纳改订舱"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "packing_cert.cert_no为PC-PENDING，需确认有效证书编号"
+  ],
+  "context_version": "0.1.0"
+}

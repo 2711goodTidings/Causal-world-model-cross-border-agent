@@ -1,0 +1,98 @@
+{
+  "case_id": "CASE-EXT-BD-02",
+  "event_detection": {
+    "event_type": "port_congestion",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-EXT-02"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-02"
+      ]
+    },
+    {
+      "affected_node": "CUSTOMER",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-EXT-02"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "核实替代港危险货物作业资质（alternative_port_dg_qualified）",
+        "核实替代港容量（alternative_port_capacity）",
+        "核实适用危险品申报截止时间（vessel_dg_declaration_deadline）",
+        "路线变更须经人工审批，且危险品订舱变更须另行取得船东 DG 审批，不沿用原批复"
+      ],
+      "expected_effect": "获取替代港口/路线可行性信息，为后续人工决策提供依据；查询本身不构成采纳或订舱",
+      "evidence_ids": [
+        "OBS-EXT-02",
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "持续跟踪 EU_PORT 拥堵与更新后 ETA",
+        "核实原港口危险货物作业资质（port_dg_qualified）与最新清关预约（latest_customs_slot）",
+        "危险品合规状态待核验，PC-PENDING 按未知处理，不得视为通过"
+      ],
+      "expected_effect": "维持原运输安排，待补证后重新评估交付余量；不产生额外改订舱动作",
+      "evidence_ids": [
+        "OBS-EXT-02",
+        "RULE-001",
+        "RULE-003"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "交付时限临近且 ETA 等必要信息缺失，无法计算交付余量",
+        "涉及客户交付承诺或延误成本承诺须人工审批",
+        "危险品合规放行须有权人员签署"
+      ],
+      "expected_effect": "由调度主管与客户经理人工评估交付风险并决定后续处置，智能体不执行改订舱或作出客户承诺",
+      "evidence_ids": [
+        "OBS-EXT-02",
+        "RULE-001",
+        "RULE-002",
+        "RULE-003"
+      ]
+    }
+  ],
+  "recommended_action": "A3",
+  "human_escalation": {
+    "required": true,
+    "owner": "dispatch_manager",
+    "reason": "港口拥堵已确认且预计延误 5 天，客户交付时限临近，但 ETA、延误类型、替代港资质与容量、危险品申报截止时间等关键信息缺失，无法计算交付余量；路线变更、危险品合规放行及客户承诺均需人工审批，故升级调度主管主责处理。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity 未知",
+    "latest_customs_slot 未知",
+    "port_dg_qualified 未知",
+    "alternative_port_dg_qualified 未知",
+    "dg_booking_approval_ref 未知",
+    "vessel_dg_declaration_deadline 未知",
+    "eta 未知",
+    "delay_type 未知",
+    "cargo.packing_cert.cert_no 为 PC-PENDING，按未知处理，不得视为通过",
+    "dg_compliance_status 为 pending_check，尚未核验",
+    "doc_consistency_ok 未知",
+    "evidence_pack_status 为 missing",
+    "交付状态与余量未知，无法判定是否违约"
+  ],
+  "context_version": "v0.1.0"
+}

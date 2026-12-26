@@ -1,0 +1,80 @@
+{
+  "case_id": "CASE-EXT-NS-02",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": [
+      "OBS-EXT-20"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询替代港口/路线",
+      "preconditions": [
+        "查询本身不构成采纳或订舱",
+        "采纳前须核实替代港危险货物作业资质及适用申报截止时间",
+        "改线须按 RULE-002 分级审批，危险品订舱变更须另行确认船东 DG 审批"
+      ],
+      "expected_effect": "获取替代港口/路线运力与资质信息，供后续评估；不改变当前节点与延误估计",
+      "evidence_ids": [
+        "RULE-002"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "继续等待原港口",
+      "preconditions": [
+        "暂无可信异常信号，维持监测",
+        "24 小时后或有新观测时复评，取较早者"
+      ],
+      "expected_effect": "维持当前节点 EU_PORT，不累加延误，等待新观测",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "升级调度主管与客户经理",
+      "preconditions": [
+        "存在需人工确认的合规或交付不确定性",
+        "危险品合规放行、路线切换及客户承诺须人工审批"
+      ],
+      "expected_effect": "提交人工复核，确认危险品合规与交付安排；不表示已获批或已执行",
+      "evidence_ids": [
+        "RULE-001",
+        "RULE-002"
+      ]
+    }
+  ],
+  "recommended_action": "A2",
+  "human_escalation": {
+    "required": false,
+    "owner": "dispatch_manager",
+    "reason": "当前无可信异常信号（no_signal，置信度 0.3），延误估计 0 天，无实质影响；维持监测并在 24 小时后或有新观测时复评。危险品合规信息仍为未知，不表示已通过。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no",
+    "dg_compliance_status 为 pending_check，危包证号 PC-PENDING 按未知处理，不得视为通过",
+    "delivery 状态与余量未知，无法判断客户交付风险"
+  ],
+  "context_version": "v0.1.0"
+}

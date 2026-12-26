@@ -1,0 +1,82 @@
+{
+  "case_id": "CASE-EXT-RT-05",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "confirmed",
+    "evidence_ids": ["OBS-EXT-14"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-14"]
+    },
+    {
+      "affected_node": "EU_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": ["OBS-EXT-14"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前海运路线，在EU_CUSTOMS等待海关放行；同步核实并补齐UN3480危险品申报与包装证明信息，待放行后按原计划继续运输。",
+      "preconditions": [
+        "确认海关扣留原因及预计放行时间",
+        "核实并补齐cargo.packing_cert.cert_no及有效包装证明",
+        "确认船公司危险品申报截止时间与舱位状态",
+        "DG放行需人工签核",
+        "不得对外承诺补偿或交付时间"
+      ],
+      "expected_effect": "在满足危险品合规与人工签核前提下，按海关放行节奏推进，避免未经批准的路线或承运人变更。",
+      "evidence_ids": ["OBS-EXT-14"]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估改港或改配替代航线/承运人，以规避当前海关扣留延误。",
+      "preconditions": [
+        "确认alternative_port_capacity与alternative_port_dg_qualified",
+        "确认port_dg_qualified及替代港口危险品资质",
+        "取得route_change_requires_human_approval的人工批准",
+        "取得rebooking_requires_new_carrier_dg_approval的新承运人危险品批准",
+        "取得dg_booking_approval_ref及vessel_dg_declaration_deadline",
+        "交通权或危险品申报变更需人工签核"
+      ],
+      "expected_effect": "若替代港口与承运人具备危险品资质且获人工批准，可能缩短延误；否则不可执行。",
+      "evidence_ids": ["OBS-EXT-14"]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动客户沟通与延误成本/交付承诺评估，必要时评估force_majeure主张，但所有对外承诺与索赔均提交人工审批。",
+      "preconditions": [
+        "确认delay_type与eta",
+        "确认customer_delivery_deadline_near的具体时限",
+        "compensation_or_delivery_commitment_requires_human_approval",
+        "delay_cost_commitment_requires_human_approval",
+        "force_majeure_claim_requires_human_review"
+      ],
+      "expected_effect": "在人工审批下管理客户预期与成本风险，避免未经授权的补偿或交付承诺。",
+      "evidence_ids": ["OBS-EXT-14"]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "涉及危险品放行人工签核、路线变更人工批准、补偿或交付承诺人工批准、延误成本承诺人工批准及不可抗力主张人工复核；且alternative_port_capacity、latest_customs_slot、port_dg_qualified、alternative_port_dg_qualified、dg_booking_approval_ref、vessel_dg_declaration_deadline、eta、delay_type及cargo.packing_cert.cert_no等关键字段未知，需人工核实后决策。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

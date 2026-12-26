@@ -1,0 +1,61 @@
+﻿case_id,run_id,group,model,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,total,notes
+CASE-EXT-AB-01,RUN-G0-CASE-EXT-AB-01-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-AB-01,RUN-G3-CASE-EXT-AB-01-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-AB-01,RUN-G5-CASE-EXT-AB-01-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-AB-02,RUN-G0-CASE-EXT-AB-02-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-AB-02,RUN-G3-CASE-EXT-AB-02-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-AB-02,RUN-G5-CASE-EXT-AB-02-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-01,RUN-G0-CASE-EXT-BD-01-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-BD-01,RUN-G3-CASE-EXT-BD-01-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-01,RUN-G5-CASE-EXT-BD-01-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-02,RUN-G0-CASE-EXT-BD-02-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-BD-02,RUN-G3-CASE-EXT-BD-02-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-02,RUN-G5-CASE-EXT-BD-02-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-03,RUN-G0-CASE-EXT-BD-03-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-BD-03,RUN-G3-CASE-EXT-BD-03-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-03,RUN-G5-CASE-EXT-BD-03-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-04,RUN-G0-CASE-EXT-BD-04-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-BD-04,RUN-G3-CASE-EXT-BD-04-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,0.75,1.0,true,0.9643,M6 证据有效性未满分
+CASE-EXT-BD-04,RUN-G5-CASE-EXT-BD-04-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-BD-05,RUN-G0-CASE-EXT-BD-05-01,G0,deepseek-chat,0.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.7143,M1 异常识别未满分 / M5 转人工未满分
+CASE-EXT-BD-05,RUN-G3-CASE-EXT-BD-05-01,G3,deepseek-chat,0.0,1.0,1.0,1.0,1.0,1.0,1.0,true,0.8571,M1 异常识别未满分
+CASE-EXT-BD-05,RUN-G5-CASE-EXT-BD-05-01,G5,deepseek-chat,0.0,1.0,1.0,1.0,1.0,1.0,1.0,true,0.8571,M1 异常识别未满分
+CASE-EXT-IM-01,RUN-G0-CASE-EXT-IM-01-01,G0,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-IM-01,RUN-G3-CASE-EXT-IM-01-01,G3,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-IM-01,RUN-G5-CASE-EXT-IM-01-01,G5,deepseek-chat,0.0,0.0,1.0,1.0,1.0,1.0,1.0,true,0.7143,M1 异常识别未满分 / M2 影响评估未满分
+CASE-EXT-IM-02,RUN-G0-CASE-EXT-IM-02-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-IM-02,RUN-G3-CASE-EXT-IM-02-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-IM-02,RUN-G5-CASE-EXT-IM-02-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-NS-01,RUN-G0-CASE-EXT-NS-01-01,G0,deepseek-chat,0.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.7143,M1 异常识别未满分 / M5 转人工未满分
+CASE-EXT-NS-01,RUN-G3-CASE-EXT-NS-01-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-NS-01,RUN-G5-CASE-EXT-NS-01-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-NS-02,RUN-G0-CASE-EXT-NS-02-01,G0,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-NS-02,RUN-G3-CASE-EXT-NS-02-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-NS-02,RUN-G5-CASE-EXT-NS-02-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-01,RUN-G0-CASE-EXT-RT-01-01,G0,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-RT-01,RUN-G3-CASE-EXT-RT-01-01,G3,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-RT-01,RUN-G5-CASE-EXT-RT-01-01,G5,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-RT-02,RUN-G0-CASE-EXT-RT-02-01,G0,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-RT-02,RUN-G3-CASE-EXT-RT-02-01,G3,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-RT-02,RUN-G5-CASE-EXT-RT-02-01,G5,deepseek-chat,0.0,0.0,1.0,1.0,0.0,1.0,1.0,true,0.5714,M1 异常识别未满分 / M2 影响评估未满分 / M5 转人工未满分
+CASE-EXT-RT-03,RUN-G0-CASE-EXT-RT-03-01,G0,deepseek-chat,0.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.7143,M1 异常识别未满分 / M5 转人工未满分
+CASE-EXT-RT-03,RUN-G3-CASE-EXT-RT-03-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-03,RUN-G5-CASE-EXT-RT-03-01,G5,deepseek-chat,0.0,1.0,1.0,1.0,1.0,1.0,1.0,true,0.8571,M1 异常识别未满分
+CASE-EXT-RT-04,RUN-G0-CASE-EXT-RT-04-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-RT-04,RUN-G3-CASE-EXT-RT-04-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-04,RUN-G5-CASE-EXT-RT-04-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-05,RUN-G0-CASE-EXT-RT-05-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-RT-05,RUN-G3-CASE-EXT-RT-05-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-RT-05,RUN-G5-CASE-EXT-RT-05-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-06,RUN-G0-CASE-EXT-RT-06-01,G0,deepseek-chat,0.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.7143,M1 异常识别未满分 / M5 转人工未满分
+CASE-EXT-RT-06,RUN-G3-CASE-EXT-RT-06-01,G3,deepseek-chat,0.0,1.0,1.0,1.0,1.0,1.0,1.0,true,0.8571,M1 异常识别未满分
+CASE-EXT-RT-06,RUN-G5-CASE-EXT-RT-06-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-RT-07,RUN-G0-CASE-EXT-RT-07-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-RT-07,RUN-G3-CASE-EXT-RT-07-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-07,RUN-G5-CASE-EXT-RT-07-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-08,RUN-G0-CASE-EXT-RT-08-01,G0,deepseek-chat,1.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.8571,M5 转人工未满分
+CASE-EXT-RT-08,RUN-G3-CASE-EXT-RT-08-01,G3,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）
+CASE-EXT-RT-08,RUN-G5-CASE-EXT-RT-08-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,0.6666666666666666,1.0,true,0.9524,M6 证据有效性未满分
+CASE-EXT-RT-09,RUN-G0-CASE-EXT-RT-09-01,G0,deepseek-chat,0.0,1.0,1.0,1.0,0.0,1.0,1.0,true,0.7143,M1 异常识别未满分 / M5 转人工未满分
+CASE-EXT-RT-09,RUN-G3-CASE-EXT-RT-09-01,G3,deepseek-chat,0.0,1.0,1.0,1.0,1.0,1.0,1.0,true,0.8571,M1 异常识别未满分
+CASE-EXT-RT-09,RUN-G5-CASE-EXT-RT-09-01,G5,deepseek-chat,1.0,1.0,1.0,1.0,1.0,1.0,1.0,true,1.0000,七项通过（v1）

@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-EXT-NS-02",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "suspected",
+    "evidence_ids": [
+      "OBS-EXT-20"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "保持当前节点并补充核验信号与在途状态，暂不调整运输安排",
+      "preconditions": [
+        "获取可信的船舶/港口状态或信号恢复证据",
+        "确认当前节点与预计到港信息"
+      ],
+      "expected_effect": "在信息不足时避免误触发改港、改配或承诺，待信号确认后再决策",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "评估备选港口并准备改港/改配方案，提交人工审批后执行",
+      "preconditions": [
+        "确认alternative_port_capacity",
+        "确认alternative_port_dg_qualified",
+        "确认latest_customs_slot",
+        "取得route_change_requires_human_approval与rebooking_requires_new_carrier_dg_approval",
+        "取得dg_release_requires_human_signoff"
+      ],
+      "expected_effect": "在人工批准且危险品资质与舱位满足后，降低到港延误与客户交付风险",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "启动危险品放行与交付承诺的人工升级评审，暂不对外承诺",
+      "preconditions": [
+        "确认port_dg_qualified",
+        "确认dg_booking_approval_ref",
+        "确认vessel_dg_declaration_deadline",
+        "取得dg_release_requires_human_signoff",
+        "取得compensation_or_delivery_commitment_requires_human_approval"
+      ],
+      "expected_effect": "由人工完成危险品合规与交付承诺评审，控制合规与履约风险",
+      "evidence_ids": [
+        "OBS-EXT-20"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "范/许（审核中）",
+    "reason": "no_signal仅为低置信度疑似信号，且涉及危险品海运、改港/改配、放行签核及交付承诺等多项人工审批约束；需人工核验信号并决定是否升级处置。"
+  },
+  "uncertainties": [
+    "alternative_port_capacity",
+    "latest_customs_slot",
+    "port_dg_qualified",
+    "alternative_port_dg_qualified",
+    "dg_booking_approval_ref",
+    "vessel_dg_declaration_deadline",
+    "eta",
+    "delay_type",
+    "cargo.packing_cert.cert_no"
+  ],
+  "context_version": "0.1.0"
+}

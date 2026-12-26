@@ -1,0 +1,92 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "向承运人查询替代船期、危险品申报截止时间及替代港口舱位容量，仅作信息收集，不采纳改订舱",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果需人工复核后方可进入改订舱流程"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity等未知字段，为后续决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "在获得替代船期与危险品申报截止时间后，提交改订舱/改挂方案供人工审批，并同步申请危险品放行人工签核",
+      "preconditions": [
+        "已取得替代船期与危险品申报截止时间",
+        "替代港口舱位容量确认",
+        "route_change_requires_human_approval与dg_release_requires_human_signoff均已满足",
+        "危险品包装证明PC-PENDING状态已澄清"
+      ],
+      "expected_effect": "在人工审批与危险品签核通过后锁定替代船期，降低客户交付延误风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-024",
+        "SRC-001"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持当前订舱与船期不变，仅监控延误并通知客户交付风险",
+      "preconditions": [
+        "客户接受潜在交付延误",
+        "危险品规则与交付期限约束仍可满足"
+      ],
+      "expected_effect": "不产生改订舱成本，但arrival_delay与customer_delivery_risk可能持续",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "待指定（route change approver / DG signoff owner）",
+    "reason": "route_change_requires_human_approval与dg_release_requires_human_signoff均适用，且替代船期、危险品申报截止时间与替代港口容量未知，查询不等于采纳改订舱，需人工审批与危险品签核"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "packing_cert状态为PC-PENDING，需确认有效性与运输方式匹配",
+    "owner字段未指定"
+  ],
+  "context_version": "0.1.0"
+}

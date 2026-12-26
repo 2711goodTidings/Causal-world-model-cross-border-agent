@@ -1,0 +1,91 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询并核实替代船期、危险品申报截止时间及替代港口容量，暂不改订舱",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果仅作信息收集，不构成改订舱承诺"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity三项未知信息，为后续人工决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "在人工审批后改订替代船舶并同步更新危险品申报与放行安排",
+      "preconditions": [
+        "替代船期与危险品申报截止时间已核实",
+        "替代港口容量确认可用",
+        "route_change_requires_human_approval已获人工批准",
+        "dg_release_requires_human_signoff已获人工签署",
+        "packing_cert状态核实（当前cert_no为PC-PENDING）"
+      ],
+      "expected_effect": "缩短预计延误，降低客户交付风险，但需承担改订舱与危险品合规成本",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持原订舱计划，仅监控船期并提前通知客户交付风险",
+      "preconditions": [
+        "客户交付截止日2027-01-15仍可满足或客户接受延误"
+      ],
+      "expected_effect": "避免改订舱成本与合规风险，但预计延误1天可能传导至客户交付",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "待指定（route_change_requires_human_approval与dg_release_requires_human_signoff）",
+    "reason": "路线变更需人工审批，危险品放行需人工签署；且替代船期、危险品申报截止时间与替代港口容量未知，查询不等于采纳改订舱，须由人工确认后再决定是否执行A2"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule未知",
+    "vessel_dg_declaration_deadline未知",
+    "alternative_port_capacity未知",
+    "packing_cert的cert_no为PC-PENDING，证书有效性待核实",
+    "预计延误1天为估计值，实际影响待确认"
+  ],
+  "context_version": "0.1.0"
+}

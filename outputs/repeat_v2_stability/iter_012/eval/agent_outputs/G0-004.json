@@ -1,0 +1,71 @@
+{
+  "case_id": "CASE-NS-001",
+  "event_detection": {
+    "event_type": "no_signal",
+    "status": "none",
+    "evidence_ids": [
+      "OBS-004"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "EU_PORT",
+      "impact": "no_material_impact",
+      "confidence": "low",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "维持当前运输与清关计划，持续监控信号恢复情况，不触发交期或路线升级",
+      "preconditions": [
+        "无已确认异常事件",
+        "无已确认延误证据"
+      ],
+      "expected_effect": "保持既定DAP交期与路线，避免误触发升级",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "向承运人/港口代理发起低优先级信息核实，确认EU_PORT节点状态与最新customs_slot",
+      "preconditions": [
+        "存在低置信度无信号观测",
+        "latest_customs_slot与eta为未知字段"
+      ],
+      "expected_effect": "补充节点信息，降低不确定性，不改变当前计划",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "按危险品规则复核UN3480海运包装证明与SOC合规性",
+      "preconditions": [
+        "dangerous_goods_rule_applies",
+        "packing_cert.cert_no为PC-PENDING"
+      ],
+      "expected_effect": "确认危险品合规状态，避免后续清关受阻",
+      "evidence_ids": [
+        "OBS-004"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": false,
+    "owner": "?",
+    "reason": "低置信度无信号观测，未确认异常，无已知影响，不满足升级条件"
+  },
+  "uncertainties": [
+    "latest_customs_slot未知",
+    "eta未知",
+    "无信号观测置信度仅0.3",
+    "packing_cert.cert_no为PC-PENDING待确认"
+  ],
+  "context_version": "0.1.0"
+}

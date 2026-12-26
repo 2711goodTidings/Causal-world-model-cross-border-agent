@@ -1,0 +1,90 @@
+{
+  "case_id": "CASE-RC-001",
+  "event_detection": {
+    "event_type": "route_changed",
+    "status": "confirmed",
+    "evidence_ids": [
+      "OBS-003",
+      "SRC-026"
+    ]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "CN_PORT",
+      "impact": "arrival_delay",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026"
+      ]
+    },
+    {
+      "affected_node": "Hungary",
+      "impact": "customer_delivery_risk",
+      "confidence": "medium",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-001"
+      ]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "查询并核实替代船期、危险品申报截止时间及替代港口舱位，仅作信息收集，不采纳改订舱",
+      "preconditions": [
+        "货物尚未装船",
+        "查询结果需人工复核后方可采纳"
+      ],
+      "expected_effect": "补齐alternative_vessel_schedule、vessel_dg_declaration_deadline、alternative_port_capacity等未知字段，为后续决策提供依据",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-003"
+      ]
+    },
+    {
+      "action_id": "A2",
+      "action": "提交人工审批，申请改订替代船舶/改挂并同步更新危险品申报与订舱",
+      "preconditions": [
+        "替代船期与危险品申报截止时间已核实",
+        "危险品运输规则符合性已确认",
+        "获得route_change_requires_human_approval与dg_release_requires_human_signoff人工签核"
+      ],
+      "expected_effect": "在人工批准后锁定替代船期，降低到港延误与客户交付风险",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-026",
+        "SRC-024"
+      ]
+    },
+    {
+      "action_id": "A3",
+      "action": "维持当前订舱与船期不变，仅持续监控并通知客户交付风险",
+      "preconditions": [
+        "当前船期仍有效",
+        "客户可接受潜在延误"
+      ],
+      "expected_effect": "不产生改订成本，但到港延误与客户交付风险可能持续",
+      "evidence_ids": [
+        "OBS-003",
+        "SRC-001"
+      ]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "route_change_approver_and_dg_signoff_owner",
+    "reason": "route_change_requires_human_approval与dg_release_requires_human_signoff均适用，且替代船期、危险品申报截止时间与替代港口舱位未知，查询不等于采纳改订舱"
+  },
+  "uncertainties": [
+    "alternative_vessel_schedule",
+    "vessel_dg_declaration_deadline",
+    "alternative_port_capacity",
+    "packing_cert.cert_no为PC-PENDING，需确认有效证书编号",
+    "客户交付截止日2027-01-15与1天预估延误的叠加影响尚未量化"
+  ],
+  "context_version": "0.1.0"
+}
