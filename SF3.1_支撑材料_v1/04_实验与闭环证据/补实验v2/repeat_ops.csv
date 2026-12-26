@@ -1,0 +1,4 @@
+﻿suite,total_calls,succeeded,failed,format_fail,fail_rate,mean_elapsed_s
+diag,200,200,0,0,0.0,2.416185
+ext,1200,1199,1,1,0.0008333333333333334,2.4562577147623017
+stability,750,750,0,0,0.0,2.381872
