@@ -3,7 +3,7 @@
   "$id": "state.schema.json",
   "title": "世界模型状态",
   "version": "0.1.0",
-  "owner": "张",
+  "owner": "成员B",
   "updated_at": "2026-12-19",
   "type": "object",
   "required": [

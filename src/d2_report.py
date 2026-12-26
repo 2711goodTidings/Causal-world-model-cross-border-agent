@@ -23,7 +23,7 @@ NEGATIVES = {
 
 
 def demo_case(original):
-    """隔离演示假设。范的案例没有 ETA，团队评测不得填入这些值。"""
+    """隔离演示假设。成员C的案例没有 ETA，团队评测不得填入这些值。"""
     case = deepcopy(original)
     case["route"]["planned_eta"] = "2027-01-08"
     case["as_of"] = "2026-12-20T10:00:00+08:00"

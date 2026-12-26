@@ -3,7 +3,7 @@
   "$id": "agent_output.schema.json",
   "title": "PRAR Agent 输出（异常处置单初稿）",
   "version": "0.1.0",
-  "owner": "徐",
+  "owner": "成员A",
   "updated_at": "2026-12-19",
   "type": "object",
   "required": [

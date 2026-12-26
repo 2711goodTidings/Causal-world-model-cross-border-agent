@@ -226,6 +226,26 @@
       "assumption": "代理反馈暂未收到异常通知，信号置信度为 0.30，未提供可核实延误天数。",
       "reviewer": "物流队长已复核业务场景；数据为团队合成。",
       "usable_for_eval": false
+    },
+    {
+      "source_id": "SRC-R03",
+      "source_type": "public_official",
+      "title": "Rotterdam - Maersk Tennessee 247E/251W – Import / Export Contingency",
+      "url_or_doc": "https://www.maersk.com.cn/ko-kr/news/articles/2022/12/14/maersk-tennessee-247e-251w",
+      "date": "2022-12-14",
+      "retrieved_at": "2026-12-26",
+      "supports": [
+        "OBS-R02"
+      ],
+      "facts": [
+        "鹿特丹码头（Hutchinson Delta II）因 CLA 谈判发生怠工(go-slow)，Maersk Tennessee(247E) 无法获得泊位",
+        "进口改卸比利时安特卫普 MPET K1718，ETA 12/21",
+        "出口改配 Maersk Montana 301W，ETD 01/02",
+        "受影响客户由客户服务代表逐票联系"
+      ],
+      "assumption": "通告未列货类、起运/最终目的港、合同交期与延误天数。confidence=0.9、estimated_delay_3_days、customer_delivery_deadline_near、current_node=EU_PORT 为实验设定，仅用于跑通确定性状态机，非来源记载。改卸安特卫普为事后叙事，非唯一正确解。",
+      "reviewer": "成员A（据马士基官网公开航次通告整理）",
+      "usable_for_eval": true
     }
   ]
 }

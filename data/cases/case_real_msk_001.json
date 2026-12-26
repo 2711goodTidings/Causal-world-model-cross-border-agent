@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-REAL-MSK-001",
+  "family_id": "PORT-CONGESTION-01",
+  "source_type": "public_real_case",
+  "source_refs": [
+    "SRC-R03"
+  ],
+  "cargo": {
+    "type": null,
+    "un_number": null,
+    "weight_kg": null,
+    "dangerous_goods": null,
+    "soc_percent": null,
+    "packing_cert": null
+  },
+  "route": {
+    "origin": null,
+    "destination": null,
+    "current_node": "EU_PORT",
+    "transport_mode": "sea",
+    "vessel_voyage": "MAERSK_TENNESSEE_247E_251W"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-R02",
+      "time": "T0",
+      "type": "port_congestion",
+      "value": "berthing_unavailable_go_slow_estimated_delay_3_days",
+      "source": "SRC-R03",
+      "confidence": 0.9
+    }
+  ],
+  "constraints": [
+    "customer_delivery_deadline_near",
+    "route_change_requires_human_approval",
+    "compensation_or_delivery_commitment_requires_human_approval",
+    "force_majeure_claim_requires_human_review",
+    "delay_cost_commitment_requires_human_approval"
+  ],
+  "known_impacts": [],
+  "unknown_fields": [
+    "cargo_type",
+    "origin_port",
+    "final_destination",
+    "contract_delivery_date",
+    "eta",
+    "extra_cost_amount",
+    "go_slow_duration",
+    "recovery_time"
+  ],
+  "split": "dev",
+  "created_at": "2026-12-26",
+  "contract": {
+    "incoterms": null,
+    "delivery_date": null,
+    "payment_term": null,
+    "customs_lead_time_days": null,
+    "inland_lead_time_days": null
+  },
+  "scenario_note": "真实公开案例（马士基官网航次通告 2022-12-14）：鹿特丹码头因 CLA 谈判发生怠工(go-slow)，Maersk Tennessee(247E/251W) 无法获得泊位，进口改卸比利时安特卫普 MPET K1718（ETA 12/21）、出口改配 Maersk Montana 301W（ETD 01/02），受影响客户由客服逐票联系。实验设定（非来源记载，仅用于跑通确定性状态机）：confidence=0.9、estimated_delay_3_days、customer_delivery_deadline_near、current_node=EU_PORT（映射鹿特丹港）。货类/起讫港/合同交期/ETA/费用均 unknown，未用合成值填充。"
+}

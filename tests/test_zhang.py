@@ -1,4 +1,4 @@
-"""张负责的仿真与判卷模块回归测试。仅使用开发案例。"""
+"""成员B负责的仿真与判卷模块回归测试。仅使用开发案例。"""
 import json
 import unittest
 from copy import deepcopy

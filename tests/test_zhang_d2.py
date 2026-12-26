@@ -1,4 +1,4 @@
-"""检查队长 D2 最小落地集与模拟反例。"""
+"""检查成员D D2 最小落地集与模拟反例。"""
 import unittest
 from copy import deepcopy
 from src import d2_rules as rules

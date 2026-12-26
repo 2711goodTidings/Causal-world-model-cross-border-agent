@@ -52,7 +52,7 @@ def load_context(data_root=DATA):
 
 
 def draft(messages):
-    """适配徐的 D1 固定样例，补充 D2 接口元数据，不改模型文件。"""
+    """适配成员A的 D1 固定样例，补充 D2 接口元数据，不改模型文件。"""
     output = json.loads(MockProvider().generate(messages))
     output["human_escalation"].update(decision_owner="dispatch_manager", cc=["customer_manager"])
     output["candidate_actions"][0].update(preconditions=[], expected_effect="request_capacity_info")

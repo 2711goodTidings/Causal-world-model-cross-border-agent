@@ -2,7 +2,7 @@
 
 - LLMProvider：统一抽象
 - MockProvider：离线兜底，不联网，固定返回一例合法 JSON（D1 就能联调）
-- 真实 API：D2 由徐补（OpenAI 兼容协议，读 configs/agent.yaml 与环境变量）
+- 真实 API：D2 由成员A补（OpenAI 兼容协议，读 configs/agent.yaml 与环境变量）
 """
 
 from __future__ import annotations

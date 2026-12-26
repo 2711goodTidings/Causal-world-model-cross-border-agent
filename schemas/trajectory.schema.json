@@ -3,7 +3,7 @@
   "$id": "trajectory.schema.json",
   "title": "处置轨迹记录",
   "version": "0.1.0",
-  "owner": "张",
+  "owner": "成员B",
   "updated_at": "2026-12-19",
   "type": "object",
   "required": [

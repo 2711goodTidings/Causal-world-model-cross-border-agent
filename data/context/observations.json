@@ -53,6 +53,19 @@
       "valid_from": "2026-12-21",
       "valid_to": null,
       "owner": "logistics"
+    },
+    {
+      "obs_id": "OBS-R02",
+      "case_id": "CASE-REAL-MSK-001",
+      "time": "T0",
+      "type": "port_congestion",
+      "value": "berthing_unavailable_go_slow_estimated_delay_3_days",
+      "source": "SRC-R03",
+      "confidence": 0.9,
+      "status": "active",
+      "valid_from": "2022-12-14",
+      "valid_to": null,
+      "owner": "logistics"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "$id": "case.schema.json",
   "title": "跨境异常案例",
   "version": "0.1.0",
-  "owner": "范",
+  "owner": "成员C",
   "updated_at": "2026-12-19",
   "type": "object",
   "required": [

@@ -113,7 +113,7 @@ class BatchTests(unittest.TestCase):
                     self.assertEqual(float(detail[key]), 1.0)
 
     def test_statistics_templates_and_failed_call(self):
-        # 徐的 records.jsonl 只含成功调用，失败样本另列。统计模板须保留失败行。
+        # 成员A的 records.jsonl 只含成功调用，失败样本另列。统计模板须保留失败行。
         failure = self.records.pop(0)
         self.path.write_text("\n".join(map(json.dumps, self.records)), encoding="utf8")
         with (self.root / "failed_runs.csv").open("w", newline="", encoding="utf8") as f:

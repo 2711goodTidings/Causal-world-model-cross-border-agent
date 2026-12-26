@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "处置轨迹记录（张 D2 可选扩展）",
+  "title": "处置轨迹记录（成员B D2 可选扩展）",
   "type": "object",
   "properties": {
     "rule_results": {

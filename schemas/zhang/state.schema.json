@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "世界模型状态（张 D2 可选扩展）",
+  "title": "世界模型状态（成员B D2 可选扩展）",
   "type": "object",
   "properties": {
     "dg_booking_approval_valid": {
