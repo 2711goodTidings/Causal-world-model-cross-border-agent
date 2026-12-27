@@ -1,0 +1,73 @@
+{
+  "case_id": "CASE-SF-001",
+  "event_detection": {
+    "event_type": "customs_hold",
+    "status": "suspected",
+    "evidence_ids": ["OBS-028"]
+  },
+  "impact_assessment": [
+    {
+      "affected_node": "ITALY_CUSTOMS",
+      "impact": "arrival_delay",
+      "confidence": "low",
+      "evidence_ids": ["OBS-028"]
+    },
+    {
+      "affected_node": "ITALY_CUSTOMS",
+      "impact": "customer_delivery_risk",
+      "confidence": "low",
+      "evidence_ids": ["OBS-028"]
+    }
+  ],
+  "candidate_actions": [
+    {
+      "action_id": "A1",
+      "action": "向意大利海关或报关代理核实清关状态，并确认所需文件清单",
+      "preconditions": [
+        "已取得运单号或报关代理联系方式",
+        "可代表货主与海关或代理沟通"
+      ],
+      "expected_effect": "确认是否实际发生扣留、明确所需文件及当前清关状态，减少信息不确定性",
+      "evidence_ids": ["OBS-028"]
+    },
+    {
+      "action_id": "A2",
+      "action": "按公司声明准备并提交清关所需文件",
+      "preconditions": [
+        "已明确海关要求的具体文件清单",
+        "货主可提供相应文件"
+      ],
+      "expected_effect": "满足海关文件要求，推动清关流程继续",
+      "evidence_ids": ["OBS-028"]
+    },
+    {
+      "action_id": "A3",
+      "action": "暂不采取额外动作，等待海关或代理进一步通知",
+      "preconditions": [
+        "无紧急交付承诺",
+        "可接受清关状态继续不明"
+      ],
+      "expected_effect": "避免在信息不足时重复沟通，但清关状态与交付风险持续不确定",
+      "evidence_ids": ["OBS-028"]
+    }
+  ],
+  "recommended_action": "A1",
+  "human_escalation": {
+    "required": true,
+    "owner": "物流运营/清关负责人",
+    "reason": "清关状态、所需文件及是否已提交均未知，且涉及跨境清关与潜在交付风险，需人工核实并决定后续文件提交与客户沟通"
+  },
+  "uncertainties": [
+    "transport_mode",
+    "weight_kg",
+    "exact_documents_requested",
+    "whether_documents_were_submitted",
+    "contact_attempts_and_contact_success",
+    "contractual_delivery_commitment",
+    "customs_release_date",
+    "clearance_status",
+    "customs_hold 仅为清关问题的代理指标，不构成扣留证明",
+    "延误时长未知，不得推断责任方或承诺日期"
+  ],
+  "context_version": "0.1.0"
+}
