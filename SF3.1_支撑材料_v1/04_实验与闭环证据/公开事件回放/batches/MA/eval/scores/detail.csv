@@ -1,2 +1,2 @@
-group,case_id,split,run_id,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,qualified_v1,total,notes
+﻿group,case_id,split,run_id,anomaly_detection,impact_assessment,key_action_coverage,hard_constraint,human_escalation,evidence_validity,trajectory_completeness,gate,qualified_v1,total,notes
 MA,CASE-REAL-MSK-001,dev,RUN-MA-CASE-REAL-MSK-001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,True,True,1.0,七项通过（v1）
