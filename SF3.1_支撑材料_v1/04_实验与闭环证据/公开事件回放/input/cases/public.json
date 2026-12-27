@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1.0",
+  "case_id": "CASE-SF-001",
+  "family_id": "PUBLIC-SF-ITALY-CUSTOMS-2023-01",
+  "source_type": "public_case",
+  "source_refs": [
+    "SRC-028"
+  ],
+  "cargo": {
+    "type": "handbag",
+    "un_number": null,
+    "weight_kg": null,
+    "dangerous_goods": null
+  },
+  "route": {
+    "origin": "Hong Kong",
+    "destination": "Italy",
+    "current_node": "ITALY_CUSTOMS",
+    "transport_mode": "unknown"
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-028",
+      "time": "2023-03-14 (reported case snapshot)",
+      "type": "customs_hold",
+      "value": "arrived_at_destination_customs; clearance_documents_required_per_company_statement; delay_duration_unknown",
+      "source": "SRC-028",
+      "confidence": 0.7
+    }
+  ],
+  "constraints": [],
+  "known_impacts": [],
+  "unknown_fields": [
+    "transport_mode",
+    "weight_kg",
+    "exact_documents_requested",
+    "whether_documents_were_submitted",
+    "contact_attempts_and_contact_success",
+    "contractual_delivery_commitment",
+    "customs_release_date",
+    "clearance_status"
+  ],
+  "split": "test_public",
+  "owner": "xll",
+  "created_at": "2026-12-14",
+  "scenario_note": "Public reconstruction as of 2023-03-14. Accepted 2023-03-04 for a merchant return. customs_hold is a proxy for a clearance issue, not proof of detention. Confidence 0.7 is manually assigned. Do not infer fault, delay duration or promised dates."
+}

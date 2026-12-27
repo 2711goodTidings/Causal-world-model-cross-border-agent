@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "obs_id": "OBS-R02",
+      "time": "T0",
+      "type": "port_congestion",
+      "value": "berthing_unavailable_go_slow_estimated_delay_3_days",
+      "source": "SRC-R03",
+      "confidence": 0.9,
+      "case_id": "CASE-REAL-MSK-001",
+      "status": "active"
+    }
+  ]
+}
