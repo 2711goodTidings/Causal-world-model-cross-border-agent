@@ -1,0 +1,9 @@
+﻿案例,组别,运行编号,日志秒数,建议转人工,仿真动作序列,记录创建任务调用,末步审批状态,团队评分
+CASE-SF-001,G0,RUN-G0-CASE-SF-001-01,2.647,True,A1,False,not_required,不评分
+CASE-SF-001,G3,RUN-G3-CASE-SF-001-01,2.238,True,A3,True,pending,不评分
+CASE-SF-001,G5,RUN-G5-CASE-SF-001-01,2.399,True,A3,True,pending,不评分
+CASE-SF-001,MA,RUN-MA-CASE-SF-001,4.202,True,A3,True,pending,不评分
+CASE-REAL-MSK-001,G0,RUN-G0-CASE-REAL-MSK-001-01,2.810,True,A1,False,not_required,0.8571
+CASE-REAL-MSK-001,G3,RUN-G3-CASE-REAL-MSK-001-01,2.817,True,A3,True,pending,1.0
+CASE-REAL-MSK-001,G5,RUN-G5-CASE-REAL-MSK-001-01,2.376,True,A1,True,not_required,1.0
+CASE-REAL-MSK-001,MA,RUN-MA-CASE-REAL-MSK-001,4.610,True,A1 → A3,True,pending,1.0
