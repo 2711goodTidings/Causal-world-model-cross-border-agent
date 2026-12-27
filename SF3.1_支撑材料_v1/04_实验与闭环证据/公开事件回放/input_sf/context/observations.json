@@ -1,0 +1,15 @@
+{
+  "context_version": "public-v1",
+  "items": [
+    {
+      "obs_id": "OBS-028",
+      "time": "2023-03-14 (reported case snapshot)",
+      "type": "customs_hold",
+      "value": "arrived_at_destination_customs; clearance_documents_required_per_company_statement; delay_duration_unknown",
+      "source": "SRC-028",
+      "confidence": 0.7,
+      "case_id": "CASE-SF-001",
+      "status": "active"
+    }
+  ]
+}

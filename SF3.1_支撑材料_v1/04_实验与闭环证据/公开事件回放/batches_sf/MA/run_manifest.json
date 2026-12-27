@@ -1,0 +1,15 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature": 0.2,
+  "prompt_version": "ma-v3",
+  "cases": [
+    "CASE-SF-001"
+  ],
+  "groups": [
+    "MA"
+  ],
+  "failed": 0,
+  "succeeded": 1,
+  "elapsed_seconds": 4.202
+}
