@@ -1,0 +1,15 @@
+{
+  "mode": "deepseek",
+  "requests": [
+    "G0",
+    "G3",
+    "G5",
+    "MA_M1",
+    "MA_M2",
+    "MA_M3"
+  ],
+  "case": "CASE-REAL-MSK-001",
+  "commit": "4584c8b70b58d0c8c1770097fbc8d5ca23e128b3",
+  "same_case": true,
+  "blocked_terms_found": false
+}

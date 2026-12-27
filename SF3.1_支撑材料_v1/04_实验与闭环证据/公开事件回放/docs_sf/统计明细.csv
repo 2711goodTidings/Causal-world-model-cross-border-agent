@@ -1,0 +1,5 @@
+"案例","组别","运行编号","模型","温度","日志耗时秒","信号状态","处置单编号","建议转人工","输出主责","仿真动作","仿真创建待办","流程审批角色","仿真审批状态","轨迹步数"
+"CASE-SF-001","G0","RUN-G0-CASE-SF-001-01","deepseek-chat","0.2","2.647","suspected","A1","True","物流运营/清关负责人","A1","False",,"not_required","1"
+"CASE-SF-001","G3","RUN-G3-CASE-SF-001-01","deepseek-chat","0.2","2.238","suspected","A3","True","customs_manager","A3","True","dispatch_manager","pending","1"
+"CASE-SF-001","G5","RUN-G5-CASE-SF-001-01","deepseek-chat","0.2","2.399","suspected","A3","True","customs_manager","A3","True","dispatch_manager","pending","1"
+"CASE-SF-001","MA","RUN-MA-CASE-SF-001","deepseek-chat","0.2","4.202","confirmed","A3","True","customs_manager","A3","True","dispatch_manager","pending","1"
